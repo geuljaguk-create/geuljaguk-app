@@ -1666,6 +1666,28 @@ button:active,.theme-card:active,.mood-opt:active,.toc-tile:active,.settings-nav
 /* v11.121: 오늘의 마음 시작 화면 — 문장 아래 발자국 걸음 (처음 켤 때와 같은 움직임) */
 #intro .bf-steps{display:none}
 #intro.msg-mode .bf-steps{display:flex;justify-content:center;margin-top:26px}
+
+/* ===== v11.159: 프로필 — 묶음 카드 ===== */
+.pc-head{text-align:center;padding:4px 0 6px}
+.pc-av-wrap{position:relative;display:inline-block;cursor:pointer}
+.pc-av-wrap .pc-av{width:84px;height:84px;font-size:2.4rem;margin:0 auto}
+.pc-cam{position:absolute;right:-4px;bottom:-4px;width:30px;height:30px;border-radius:50%;background:#2e4a3b;color:#fff;font-size:.85rem;display:flex;align-items:center;justify-content:center;border:2px solid #f6f4ee}
+.pc-name{font-family:'Nanum Myeongjo',serif;font-weight:800;font-size:1.25rem;color:#1d2a22;margin-top:10px}
+.pc-name .nick-empty{font-family:inherit;font-size:.95rem;font-weight:600}
+.pc-lab{font-size:.8rem;font-weight:800;color:#2e4a3b;margin:18px 4px 6px;letter-spacing:.03em}
+.pc-card{background:#fff;border-radius:16px;overflow:hidden;border:1px solid rgba(29,42,34,.06)}
+.pc-row{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;padding:15px 16px;font-family:inherit;font-size:1rem;color:#1d2a22;background:none;border:none;border-top:1px solid #eef0ed;text-align:left;cursor:pointer}
+.pc-card>.pc-row:first-child{border-top:0}
+.pc-row:not(.is-static):active{background:#f3f5f2}
+.pc-row b{font-weight:600}
+.pc-row span{color:#6b7a70;font-size:.92rem;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.pc-row .pc-mini{width:22px;height:22px;border-radius:28%;object-fit:cover}
+.pc-row .pc-danger{color:#b5523b}
+.pc-pick{padding:4px 14px 12px;border-top:1px solid #eef0ed;background:#fafbf9}
+.pc-pick .avatar-grid{margin:10px 0 8px}
+.pc-hint{font-size:.8rem;color:#6b7a70;line-height:1.55;word-break:keep-all}
+.pc-page .privacy-link{margin-top:auto;padding-top:28px}
+
 </style>
 </head>
 <body class="font-default bg-image-mode">
@@ -4789,34 +4811,45 @@ function settingsLoginHTML() {
     <button type="button" class="privacy-link" onclick="openExternal(SHARE_BASE_URL + 'privacy/')">개인정보처리방침</button>`;
 }
 let draftAvatar = null, draftPhoto = null, draftThumb = null;
-function settingsProfileHTML() {
+function settingsProfileHTML() {   /* v11.159: 프로필 — 묶음 카드(내 정보 · 계정), 누르면 바로 바뀜 */
   const a = draftAvatar || (authUser && authUser.avatar) || '🌿';
   const photo = draftPhoto || authUser.photo || '';
-  const locked = nickLocked();
-  return `<div class="profile-page">
-    <div class="profile-edit-top">
-      <div class="profile-avatar big">${avatarHTML(a, photo, '🌿')}</div>
-    </div>
-    <div class="settings-section-label">닉네임</div>
-    <div class="nick-current">${authUser.name ? escapeHTML(authUser.name) : '<span class="nick-empty">아직 닉네임이 없어요</span>'}</div>
-    ${authUser.name ? '' : '<button type="button" class="nick-change-btn" onclick="openNickChange()">닉네임 정하기</button>'}
-    <div class="settings-section-label" style="margin-top:14px;">프로필 사진</div>
-    <div class="avatar-grid">
-      ${AVATARS.map(e => `<div class="avatar-opt ${e === a ? 'active' : ''}" onclick="pickAvatar('${e}')">${e}</div>`).join('')}
-      <label class="avatar-opt photo-opt ${a === 'photo' ? 'active' : ''}" onclick="return photoTap(event, 'settings')">
-        ${isSafePhoto(photo) ? `<img class="avatar-img" src="${photo}" alt="">` : '<span>📷</span>'}
-        <input type="file" accept="image/*" onchange="pickPhoto(this)" hidden>
+  const how = { kakao: '카카오', google: 'Google', email: '이메일', apple: 'Apple' }[authUser.provider] || '미리보기';
+  const cur = a === 'photo' && isSafePhoto(photo) ? `<img class="pc-mini" src="${photo}" alt="">` : (a === 'photo' ? '📷' : a);
+  const photoInput = `<input type="file" accept="image/*" onchange="pickPhoto(this)" hidden>`;
+  return `<div class="profile-page pc-page">
+    <div class="pc-head">
+      <label class="pc-av-wrap" onclick="return photoTap(event, 'settings')" aria-label="내 사진으로 바꾸기">
+        <div class="profile-avatar big pc-av">${avatarHTML(a, photo, '🌿')}</div>
+        <span class="pc-cam">📷</span>${photoInput}
       </label>
+      <div class="pc-name">${authUser.name ? escapeHTML(authUser.name) : '<span class="nick-empty">닉네임을 정해 주세요</span>'}</div>
     </div>
-    <div class="settings-hint" style="margin-top:-2px;word-break:keep-all;line-height:1.6;">📷 칸을 누르면<br>내 사진으로 프로필을 만들 수 있어요.</div>
-    <button type="button" class="login-submit" style="width:100%;margin-top:10px;" onclick="saveProfileForm()">저장하기</button>
-    <div class="account-actions">
-      <button type="button" class="logout-btn" onclick="askLogout()">로그아웃</button>
-      <button type="button" class="withdraw-btn" onclick="askDeleteAccount()">회원 탈퇴</button>
+    <div class="pc-lab">내 정보</div>
+    <div class="pc-card">
+      <button type="button" class="pc-row" onclick="openNickChange()"><b>닉네임</b><span>${authUser.name ? escapeHTML(authUser.name) : '정하기'} ›</span></button>
+      <button type="button" class="pc-row" onclick="toggleAvatarPick()"><b>프로필 사진</b><span>${cur} 바꾸기 ${avatarPickOpen ? '⌄' : '›'}</span></button>
+      ${avatarPickOpen ? `<div class="pc-pick">
+        <div class="avatar-grid">
+          ${AVATARS.map(e => `<div class="avatar-opt ${e === a ? 'active' : ''}" onclick="pickAvatar('${e}')">${e}</div>`).join('')}
+          <label class="avatar-opt photo-opt ${a === 'photo' ? 'active' : ''}" onclick="return photoTap(event, 'settings')">
+            ${isSafePhoto(photo) ? `<img class="avatar-img" src="${photo}" alt="">` : '<span>📷</span>'}${photoInput}
+          </label>
+        </div>
+        <div class="pc-hint">고르면 바로 바뀌어요. 📷 칸을 누르면 내 사진으로 만들 수 있어요.</div>
+      </div>` : ''}
+    </div>
+    <div class="pc-lab">계정</div>
+    <div class="pc-card">
+      <div class="pc-row is-static"><b>로그인 방식</b><span>${how}</span></div>
+      <button type="button" class="pc-row" onclick="askLogout()"><b>로그아웃</b><span>›</span></button>
+      <button type="button" class="pc-row" onclick="askDeleteAccount()"><b class="pc-danger">회원 탈퇴</b><span>›</span></button>
     </div>
     <button type="button" class="privacy-link" onclick="openExternal(SHARE_BASE_URL + 'privacy/')">개인정보처리방침</button>   <!-- v11.128: 개인정보처리방침은 프로필 메뉴 안으로 -->
     </div>`;
 }
+let avatarPickOpen = false;
+function toggleAvatarPick() { triggerHaptic(); avatarPickOpen = !avatarPickOpen; openSettingsModal('profile'); }
 function rerenderProfileKeepNick() { openSettingsModal(); }
 /* '닉네임 변경' 버튼: 한 달이 안 지났으면 안내, 지났으면 새 닉네임 입력 창 */
 function openNickChange() {
@@ -4852,7 +4885,17 @@ async function submitNickChange() {
     openSettingsModal('profile');
   } catch (e) { if (e && e.code === 'nick/taken') { setNickMsg('nickBad2', NICK_DUP_MSG); return; } showToast(/permission/i.test(e && e.code || '') ? '닉네임은 한 번 정하면 바꿀 수 없어요.' : '변경하지 못했어요. 잠시 후 다시 시도해 주세요.'); }
 }
-function pickAvatar(e) { triggerHaptic(); draftAvatar = e; rerenderProfileKeepNick(); }
+async function pickAvatar(e) {   /* v11.159: 고르면 바로 저장 */
+  triggerHaptic();
+  if (!(authUser.name || localStorage.getItem('nickname'))) { showToast('닉네임을 먼저 정해 주세요.'); openNickChange(); return; }
+  if (e === (authUser.avatar || '🌿')) return;
+  try {
+    await Auth.saveProfile(authUser.name || localStorage.getItem('nickname') || '', e, '', '');
+    draftAvatar = draftPhoto = draftThumb = null;
+    showToast('프로필 사진이 변경되었습니다 ✨');
+  } catch (err) { showToast('변경하지 못했어요. 잠시 후 다시 시도해 주세요.'); }
+  openSettingsModal('profile');
+}
 /* v11.79: 앱에서는 사진 칸을 누르면 기기 사진첩을 직접 열어 고름 (안드로이드 웹뷰 파일 선택 문제 회피) */
 const nativeCamera = () => window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform() && window.Capacitor.Plugins.Camera;
 async function nativePickPhoto() {
@@ -4914,7 +4957,7 @@ async function saveProfileForm() {
 }
 function openProfile() {
   triggerHaptic();
-  draftAvatar = draftPhoto = draftThumb = null;
+  draftAvatar = draftPhoto = draftThumb = null; avatarPickOpen = false;
   openSettingsModal(authUser ? 'profile' : 'login');
 }
 function askLogout() {
