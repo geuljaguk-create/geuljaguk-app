@@ -698,10 +698,11 @@ body.bg-book-mode .quote-text,body.bg-random-mode .quote-slide.r-book .quote-tex
 #infoModal a{color:#2e4a3b}
 #infoModal .notice-empty{text-align:center;color:#7c8a80;font-size:.92rem;padding:36px 0 30px}
 #infoModal .tip-list{padding:2px 0 6px}
+.privacy-link{display:block;margin:28px auto 4px;padding:6px 10px;border:0;background:none;font-family:inherit;font-size:.74rem;color:#94a3b8;text-decoration:underline;text-underline-offset:2px;cursor:pointer}   /* v11.158: 개인정보처리방침 — 작은 글씨, 맨 아래 */
 #infoModal .tip-sec{font-size:.8rem;font-weight:800;color:#2e4a3b;letter-spacing:.04em;margin:18px 2px 4px;padding-bottom:4px;border-bottom:1px solid #e3e6e1}
 .tip-d b{color:#2e4a3b}
 .tip-list .tip-d{word-break:keep-all}
-.tip-item{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:1.5px dotted #cbd3cc}
+#infoModal .tip-item{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:1.5px dotted #cbd3cc}
 #infoModal .tip-item:last-child{border-bottom:none}
 #infoModal .tip-ic{flex-shrink:0;width:34px;height:34px;border-radius:10px;background:#eef2ee;display:flex;align-items:center;justify-content:center;font-size:1.05rem}
 #infoModal .tip-t{font-family:'Gowun Batang',serif;font-weight:700;font-size:.98rem;color:#1d2a22;margin:2px 0 3px}
@@ -4794,7 +4795,7 @@ function settingsLoginHTML() {
       </div>
     </div>
     <div class="settings-hint" style="text-align:center;margin-top:14px;">로그인하면 이용약관 및 개인정보 처리방침에 동의하게 됩니다.</div>
-    <div class="settings-group" style="margin-top:16px;"><div class="settings-nav-row" onclick="openExternal(SHARE_BASE_URL + 'privacy/')"><span class="nav-icon">🔒</span><span class="nav-label">개인정보처리방침</span>${CHEVRON}</div></div>`;
+    <button type="button" class="privacy-link" onclick="openExternal(SHARE_BASE_URL + 'privacy/')">개인정보처리방침</button>`;
 }
 let draftAvatar = null, draftPhoto = null, draftThumb = null;
 function settingsProfileHTML() {
@@ -4822,7 +4823,7 @@ function settingsProfileHTML() {
       <button type="button" class="logout-btn" onclick="askLogout()">로그아웃</button>
       <button type="button" class="withdraw-btn" onclick="askDeleteAccount()">회원 탈퇴</button>
     </div>
-    <div class="settings-group" style="margin-top:16px;"><div class="settings-nav-row" onclick="openExternal(SHARE_BASE_URL + 'privacy/')"><span class="nav-icon">🔒</span><span class="nav-label">개인정보처리방침</span>${CHEVRON}</div></div>   <!-- v11.128: 개인정보처리방침은 프로필 메뉴 안으로 -->
+    <button type="button" class="privacy-link" onclick="openExternal(SHARE_BASE_URL + 'privacy/')">개인정보처리방침</button>   <!-- v11.128: 개인정보처리방침은 프로필 메뉴 안으로 -->
     </div>`;
 }
 function rerenderProfileKeepNick() { openSettingsModal(); }
