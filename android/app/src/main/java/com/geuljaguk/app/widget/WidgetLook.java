@@ -18,9 +18,9 @@ import org.json.JSONObject;
 /** 앱이 저장한 files/widget_look.json(배경 스타일·색)을 읽어 위젯 배경을 그림 */
 final class WidgetLook {
     String style = "default";
-    int frame = 0xFF2E4A3B;      // 기본 초록
-    int ink = 0xFF1D2A22;        // 글씨
-    int ink2 = 0xFF6B7A70;       // 작은 글씨
+    int frame = 0xFF6B4A32;      // 기본 갈색 (v11.166)
+    int ink = 0xFF2A211B;        // 글씨
+    int ink2 = 0xFF7E7166;       // 작은 글씨
     boolean dark = false;
     int base = 0xFFFBFAF6;
     JSONArray blobs = new JSONArray();
@@ -91,7 +91,7 @@ final class WidgetLook {
             }
             case "spring": {        // 스프링 수첩
                 p.setColor(0xFFFDFCF8); cv.drawRect(all, p);
-                p.setColor(0x382E4A3B); p.setStrokeWidth(dp);
+                p.setColor(0x386B4A32); p.setStrokeWidth(dp);
                 for (float y = 30 * dp; y < h; y += 22 * dp) cv.drawLine(0, y, w, y, p);
                 p.setColor(frame);
                 cv.drawRect(0, 0, w, 9 * dp, p);
@@ -122,7 +122,7 @@ final class WidgetLook {
             p.setShader(null);
             p.setStyle(Paint.Style.STROKE);
             p.setStrokeWidth(dp);
-            p.setColor(dark ? 0x33FFFFFF : 0x1F1D2A22);
+            p.setColor(dark ? 0x33FFFFFF : 0x1F2A211B);
             cv.drawRoundRect(new RectF(dp * 0.5f, dp * 0.5f, w - dp * 0.5f, h - dp * 0.5f), r, r, p);
         }
         return bm;

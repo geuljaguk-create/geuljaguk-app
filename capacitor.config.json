@@ -9,7 +9,7 @@
 	"plugins": {
 		"LocalNotifications": {
 			"smallIcon": "ic_stat_geuljaguk",
-			"iconColor": "#2E4A3B"
+			"iconColor": "#6B4A32"
 		},
 		"FirebaseAuthentication": {
 			"skipNativeAuth": true,
