@@ -26,6 +26,7 @@
 - 지금 꼭 지킬 문구 원칙: 설정이 바뀌는 안내는 '…되었습니다/했습니다', 그 밖은 원래 말투. 게시판 이름은 '명언 제작소'(코드 이름 board·posts).
 - `out/`에는 최근 APK만 남긴다(예전 test APK는 지움).
 
+- Play 앱 서명 키(2026-11-30 Play Console 표시 3개) SHA-1: B6:14:56:AD:…:02:06 / EE:8F:8E:02:…:B0:05 / DD:5A:C0:BF:…:52:3F — 카카오 키 해시 thRWrYzwihEKBnfL52WBhq5wAgY= · 7o+OAkjefDiov3bWaIqu0v7SsAU= · 3VrAv0e9aVoELKNYP3/nEphMUj8=. SHA-256은 tools/build_web.py SHA256 목록(assetlinks)에 있음.
 - 테스트 APK 서명 키는 `android/test-key/debug.keystore`로 고정(출시용 업로드 키 아님). 지문 SHA-1 D2:D1:FB:05:33:F7:8B:55:CF:A6:80:D7:E3:3A:62:AB:2C:48:23:E9 / 카카오 키 해시 0tH7BTP3i1XPpoDX4zpiqyxII+k= — Firebase·카카오 콘솔에 등록해야 테스트 APK에서 구글·카카오 로그인이 됨.
 
 ## 다음 앱 업데이트 때 사용자에게 먼저 꺼낼 것 (2026-11-29 사용자 요청)
