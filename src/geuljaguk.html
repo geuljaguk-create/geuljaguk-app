@@ -1729,7 +1729,8 @@ button:active,.theme-card:active,.mood-opt:active,.toc-tile:active,.settings-nav
 .bi-mark{font-family:'Nanum Myeongjo',serif;font-weight:800;font-size:3rem;line-height:1;height:30px;overflow:hidden;color:#c8b98c;margin:4px 0 -6px}
 .bi-name{font-size:.82rem;font-weight:700;color:#7d8f83;letter-spacing:.12em;margin:0 0 6px}
 .board-intro-box.bi-quote h3{font-family:'Nanum Myeongjo',serif;font-weight:800;font-size:1.45rem;line-height:1.5;color:#1d2a22;margin:0 0 10px}
-.board-intro-box.bi-quote .bi-sub{font-size:.9rem;color:#6b7a70;margin:0 0 14px}
+.board-intro-box.bi-quote .bi-sub{font-size:.92rem;color:#3d4a42;line-height:1.65;margin:0 0 10px;word-break:keep-all}
+.board-intro-box.bi-quote .bi-note{display:inline-block;font-size:.82rem;font-weight:700;color:#2e4a3b;background:#e9efe9;border-radius:999px;padding:5px 12px;margin:0 0 12px}
 .terms-sheet-wrap{position:fixed;inset:0;z-index:400;background:rgba(20,28,24,0);display:flex;align-items:flex-end;transition:background .2s}
 .terms-sheet-wrap.show{background:rgba(20,28,24,.45)}
 .terms-sheet{width:100%;max-width:520px;margin:0 auto;background:#fff;border-radius:24px 24px 0 0;padding:10px 22px calc(16px + env(safe-area-inset-bottom,0px));transform:translateY(100%);transition:transform .22s ease;max-height:92dvh;overflow-y:auto;color:#1d2a22}
@@ -6502,7 +6503,8 @@ function showBoardIntro() {
       <div class="bi-mark" aria-hidden="true">“</div>
       <div class="bi-name">명언 제작소</div>
       <h3 id="boardIntroT">나의 한 문장,<br>모두의 명언</h3>
-      <p class="bi-sub">하루에 한 번 쓸 수 있어요</p>
+      <p class="bi-sub">마음에 품은 나만의 명언을 쓰고,<br>다른 분의 명언에 공감하며<br>이야기를 나누는 곳이에요.</p>
+      <p class="bi-note">하루에 한 번 쓸 수 있어요</p>   <!-- v11.164: 무엇을 하는 곳인지 한 줄 설명 -->
       <button type="button" class="board-intro-btn" onclick="closeBoardIntro()">시작하기</button>
     </div></div>`);
 }
