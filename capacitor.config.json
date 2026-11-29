@@ -3,7 +3,7 @@
 	"appName": "글자국",
 	"webDir": "www",
 	"android": {
-		"backgroundColor": "#2E4A3B",
+		"backgroundColor": "#6B4A32",
 		"adjustMarginsForEdgeToEdge": "auto"
 	},
 	"plugins": {
@@ -21,6 +21,6 @@
 	},
 	"ios": {
 		"contentInset": "never",
-		"backgroundColor": "#2E4A3B"
+		"backgroundColor": "#6B4A32"
 	}
 }
