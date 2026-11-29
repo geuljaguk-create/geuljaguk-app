@@ -31,4 +31,4 @@
 
 ## 다음 앱 업데이트 때 사용자에게 먼저 꺼낼 것 (2026-11-29 사용자 요청)
 - **차단 기능 다시 넣기**: v11.95에서 차단 버튼이 빠져 지금은 다른 사람을 차단할 방법이 없음(`blockUser()`·차단 목록 화면은 코드에 남아 있음). 댓글·명언 길게 누르기 메뉴에 '이 사람 차단하기' 추가 → 넣은 뒤 Play Console 콘텐츠 등급 설문의 '사용자·콘텐츠 차단 기능'을 '아니요'→'예'로 바꾸라고 안내. iOS 출시 때는 필수.
-- 업로드 키는 `/home/claude/release/geuljaguk-upload-2026.jks`(alias upload, 비밀번호는 사용자에게 물어볼 것 — 파일에 적지 않음). 출시용 AAB: `GJ_KEYSTORE_*` 환경변수 + `GRADLE=gradle bash tools/build.sh release`, versionCode 81부터.
+- 업로드 키는 `/home/claude/release/geuljaguk-upload-2026.jks`(alias upload, 비밀번호는 사용자에게 물어볼 것 — 파일에 적지 않음). 출시용 AAB: `GJ_KEYSTORE_*` 환경변수 + `GRADLE=gradle bash tools/build.sh release`, versionCode 83부터(80·81·82 사용함, 81은 내부 테스트에 들어가 다시 못 씀).
