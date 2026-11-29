@@ -1764,6 +1764,9 @@ button:active,.theme-card:active,.mood-opt:active,.toc-tile:active,.settings-nav
 button,[role="button"],[role="tab"],.modal-list-item,.act-item,.avatar-opt{transition:scale .22s ease,filter .22s ease,box-shadow .22s ease}
 .is-press:is(.pc-row,.modal-list-item,.act-item,.sc-me){scale:1;filter:none;background-color:#f3ece3!important;box-shadow:inset 0 2px 6px rgba(42,33,27,.12)!important}   /* 카드 안 줄은 크기 그대로, 그림자만 */
 @media (prefers-reduced-motion: reduce){.is-press{scale:1}}
+/* v11.168: 처음 버튼 안내 — 건너뛰기 버튼 */
+.coach-skip{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:2;border:0;border-radius:999px;background:#6b4a32;color:#fff;font-family:inherit;font-size:1.02rem;font-weight:800;padding:14px 34px;box-shadow:0 8px 20px rgba(0,0,0,.3);cursor:pointer}
+.settings-hint b{font-weight:700;color:#4f4036}
 </style>
 </head>
 <body class="font-default bg-image-mode">
@@ -3278,12 +3281,16 @@ function showCoach(sl) {
     const txt = side === 'r' ? `← ${label}` : side === 'l' ? `${label} →` : side === 'br' ? `<span style="padding-right:${Math.round(r.width / 2) - 6}px">↑</span><br>${label}` : `↑<br>${label}`;
     return `<span class="coach-tip coach-${side}" style="${st}">${txt}</span>`;
   }).join('');
-  document.body.insertAdjacentHTML('beforeend', `<div id="coach" class="coach" role="dialog" aria-label="버튼 안내">${tips}</div>`);
+  /* 건너뛰기는 글상자와 아래 버튼들 사이 가운데에 (설명 글을 가리지 않게) */
+  const gb = sl.querySelector('.guide-btn'), lb = sl.querySelector('.memo-btn');
+  const gr = gb && gb.getBoundingClientRect(), lr = lb && lb.getBoundingClientRect();
+  const skipTop = gr && lr && lr.top - gr.bottom > 70 ? `top:${Math.round((gr.bottom + lr.top) / 2) - 25}px;bottom:auto` : '';
+  document.body.insertAdjacentHTML('beforeend', `<div id="coach" class="coach" role="dialog" aria-label="버튼 안내">${tips}<button type="button" class="coach-skip" id="coachSkip" style="${skipTop}">건너뛰기</button></div>`);   // v11.168: 건너뛰기를 눌러야 닫힘
   const c = document.getElementById('coach');
   /* 가운데 안내 상자는 글상자 아래, 아래쪽 버튼 위에 (전구 설명을 가리지 않게) */
   requestAnimationFrame(() => c.classList.add('show'));
   const done = () => { try { localStorage.setItem(COACH_KEY, '1'); localStorage.setItem('coachDone', '1'); } catch (e) {} c.classList.remove('show'); setTimeout(() => c.remove(), 250); };
-  c.addEventListener('click', done);
+  document.getElementById('coachSkip').addEventListener('click', e => { e.stopPropagation(); triggerHaptic(); done(); });
 }
 /* 명언을 몇 장 넘겨본 뒤 한 번만 알림 수신을 물어봄 */
 let maxSlideSeen = 0;
@@ -5940,6 +5947,7 @@ function settingsNotiHTML() {
       ${toggleRow('🔔 매일 알림 받기', isNotificationEnabled, 'toggleNotification', '정한 시간에 오늘의 한 줄이 와요')}
       ${toggleRow('💬 댓글 알림', isCommentPushOn, 'toggleCommentPush', '댓글에 답글이나 공감이 달리면')}
     </div>
+    <div class="settings-hint">알림이 안 오면 휴대폰 <b>설정 → 애플리케이션 → 글자국</b>에서<br>'알림'을 켜 주세요.</div>   <!-- v11.168: 댓글 알림 아래로 -->
     <div class="settings-section-label">알림 시간</div>
     <div class="settings-group nt-group ${isNotificationEnabled ? '' : 'is-off'}">
       ${times.length ? times.map(t => { const [ic, nm] = slot(t); return `<div class="nt-row"><span class="nt-ic">${ic}</span><span class="nt-time">${formatTime(t)}</span><span class="nt-slot">${nm}</span><button type="button" class="nt-del" aria-label="${formatTime(t)} 알림 지우기" title="지우기" onclick="removeNotiTime('${t}')"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>`; }).join('')
@@ -5953,7 +5961,6 @@ function settingsNotiHTML() {
     <div class="settings-group">
       ${toggleRow('📳 진동', isVibrationEnabled, 'toggleVibration')}
     </div>
-    <div class="settings-hint" style="margin-top:6px;">알림이 오지 않으면 휴대폰 설정 → 애플리케이션 → 글자국에서<br>'알림'이 켜져 있는지 확인해 주세요.</div>
   </div>`;
 }
 function settingsTextHTML() {
@@ -6518,7 +6525,7 @@ function showBoardIntro() {
       <div class="bi-mark" aria-hidden="true">“</div>
       <div class="bi-name">명언 제작소</div>
       <h3 id="boardIntroT">나의 한 문장,<br>모두의 명언</h3>
-      <p class="bi-sub">마음에 품은 나만의 명언을 쓰고,<br>다른 분의 명언에 공감하며<br>이야기를 나누는 곳이에요.</p>
+      <p class="bi-sub">살면서 얻은 한마디를 남기는 곳이에요.<br>다른 분들 글도 읽고, 공감도 눌러 보세요.</p>
       <p class="bi-note">하루에 한 번 쓸 수 있어요</p>   <!-- v11.164: 무엇을 하는 곳인지 한 줄 설명 -->
       <button type="button" class="board-intro-btn" onclick="closeBoardIntro()">시작하기</button>
     </div></div>`);
@@ -6684,7 +6691,6 @@ async function openBoardCompose(editId) {
     <div class="bpf" role="dialog" aria-label="${title}">
       <div class="bpf-top"><button type="button" class="bpf-cancel" onclick="closeBoardCompose()">취소</button><b>${title}</b><button type="button" class="bpf-send" id="bpSend" onclick="submitPost()" disabled>${pp ? '고치기' : '올리기'}</button></div>
       <div class="bpf-body">
-        ${!pp && !localStorage.getItem('boardFirstPostDone') ? '<div class="bpf-once">📅 명언 제작소에는<br>하루에 한 번 명언을 올릴 수 있어요.</div>' : ''}
         <div class="bpf-mark" aria-hidden="true">“</div>
         <textarea id="bpText" class="bpf-quote" rows="3" maxlength="${BOARD_MAX}" placeholder="오늘 마음에 남은&#10;한 문장을&#10;적어 주세요" oninput="onBoardInput()" aria-label="명언"></textarea>
         <div class="bpf-count" id="bpCount">0/${BOARD_MAX}</div>
