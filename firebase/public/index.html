@@ -1758,6 +1758,12 @@ button:active,.theme-card:active,.mood-opt:active,.toc-tile:active,.settings-nav
 .ts-ok:disabled{background:#d2cdc8;cursor:default}
 .ts-no{display:block;width:100%;margin-top:4px;padding:10px;border:0;background:none;font-family:inherit;font-size:.9rem;color:#7b726a;cursor:pointer}
 .ts-list li.one span{white-space:nowrap;font-size:min(.98rem,4.5vw);letter-spacing:-.01em}   /* v11.163 */
+/* ===== v11.167: 누름 효과 '도장 찍기' — 안쪽 그림자 + 살짝 어두워지고 조금 작아짐 ===== */
+.is-press{scale:.975;filter:brightness(.93) sepia(.14);box-shadow:inset 0 3px 9px rgba(42,33,27,.3)!important;transition:scale .12s ease,filter .12s ease,box-shadow .12s ease!important}
+.is-press:is(button,[role="button"],[role="tab"],.chip){background-image:radial-gradient(circle at var(--px,50%) var(--py,50%),rgba(255,236,210,.22),transparent 65%)}
+button,[role="button"],[role="tab"],.modal-list-item,.act-item,.avatar-opt{transition:scale .22s ease,filter .22s ease,box-shadow .22s ease}
+.is-press:is(.pc-row,.modal-list-item,.act-item,.sc-me){scale:1;filter:none;background-color:#f3ece3!important;box-shadow:inset 0 2px 6px rgba(42,33,27,.12)!important}   /* 카드 안 줄은 크기 그대로, 그림자만 */
+@media (prefers-reduced-motion: reduce){.is-press{scale:1}}
 </style>
 </head>
 <body class="font-default bg-image-mode">
@@ -7269,6 +7275,33 @@ function showIntroThen(fn, msg) {
     }, msg ? 1800 : 1300);
   });
 }
+/* v11.167: 모든 버튼 '도장 찍기' 누름 효과 — 누르는 동안 .is-press (최소 130ms 보이게), 스크롤·끌기면 취소 */
+(() => {
+  const SEL = 'button, [role="button"], [role="tab"], label.avatar-opt, .modal-list-item, .act-item, .tile-btn, .chip, a[onclick], div[onclick], span[onclick], li[onclick]';
+  let el = null, t0 = 0, sx = 0, sy = 0;
+  const pick = target => {
+    const e = target && target.closest && target.closest(SEL);
+    if (!e || e.disabled || e.getAttribute('aria-disabled') === 'true') return null;
+    const r = e.getBoundingClientRect();
+    if (r.height > 220 || r.width * r.height > 150000) return null;   // 글귀 화면처럼 큰 영역은 제외(넘기기 방해 안 함)
+    return e;
+  };
+  const off = (now) => {
+    if (!el) return; const e = el; el = null;
+    const left = now ? 0 : Math.max(0, 130 - (performance.now() - t0));
+    setTimeout(() => e.classList.remove('is-press'), left);
+  };
+  document.addEventListener('pointerdown', ev => {
+    if (ev.button > 0) return; off(true);
+    const e = pick(ev.target); if (!e) return;
+    const r = e.getBoundingClientRect();
+    e.style.setProperty('--px', (ev.clientX - r.left) + 'px'); e.style.setProperty('--py', (ev.clientY - r.top) + 'px');
+    el = e; t0 = performance.now(); sx = ev.clientX; sy = ev.clientY; e.classList.add('is-press');
+  }, { passive: true });
+  document.addEventListener('pointermove', ev => { if (el && (Math.abs(ev.clientX - sx) > 12 || Math.abs(ev.clientY - sy) > 12)) off(true); }, { passive: true });
+  ['pointerup', 'pointercancel'].forEach(t => document.addEventListener(t, () => off(false), { passive: true }));
+  document.addEventListener('scroll', () => off(true), { capture: true, passive: true });
+})();
 </script>
 
 </body>
