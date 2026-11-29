@@ -1713,6 +1713,26 @@ button:active,.theme-card:active,.mood-opt:active,.toc-tile:active,.settings-nav
 .sc-chev{font-style:normal;color:#a3aea7;font-size:1.15rem;line-height:1}
 .sc-row .notice-dot{position:static;display:inline-block;margin-left:6px;vertical-align:middle}
 .sc-foot{margin-top:auto;padding:26px 8px 6px;font-size:.72rem;color:#94a3b8;text-align:center;line-height:1.6;word-break:keep-all}
+/* ===== v11.161: 알림 설정 · 댓글 · 내 보관함도 묶음 카드 ===== */
+#settingsBody:has(.sn-page),#settingsBody:has(.scm-page){background:#f6f4ee}
+.sn-page{padding-top:2px}
+#settingsPanel .sn-page .settings-section-label{font-size:.8rem;font-weight:800;color:#2e4a3b;margin:18px 4px 6px;letter-spacing:.03em}
+#settingsPanel .sn-page .settings-section-label:first-child{margin-top:4px}
+#settingsPanel .sn-page .settings-group{background:#fff;border:1px solid rgba(29,42,34,.06);border-radius:16px;padding:0 16px;margin-bottom:6px}
+#settingsPanel .sn-page .settings-group .setting-toggle-row{border-bottom:1px solid #eef0ed}
+#settingsPanel .sn-page .settings-group .setting-toggle-row:last-child{border-bottom:0}
+.sn-page .settings-hint{margin:8px 4px 0}
+.scm-page{padding-top:2px}
+.scm-page .act-tabs,#infoModal.lib-mode .category-tabs{background:#e8ebe5;border-radius:999px;padding:4px;gap:4px;margin-bottom:14px}
+.scm-page .act-tabs button,#infoModal.lib-mode .cat-tab{background:transparent;border:none;color:#5f6b63;border-radius:999px;font-weight:700;font-size:.88rem;padding:10px 4px}
+.scm-page .act-tabs button.on,#infoModal.lib-mode .cat-tab.active{background:#fff;color:#2e4a3b;box-shadow:0 1px 4px rgba(29,42,34,.12)}
+.scm-page .act-item{border-color:rgba(29,42,34,.06);border-radius:16px;padding:14px 16px}
+.scm-page .comment-empty{background:#fff;border:1px solid rgba(29,42,34,.06);border-radius:16px;padding:28px 16px;text-align:center}
+#infoModal.lib-mode{background:#f6f4ee}
+#infoModal.lib-mode .modal-header{border-bottom-color:#e6e4dc}
+#infoModal.lib-mode .modal-list-item{background:#fff;border:1px solid rgba(29,42,34,.06)!important;border-radius:16px;padding:14px 16px!important;margin-bottom:8px}
+#infoModal.lib-mode .modal-list-item:active{background:#f3f5f2}
+#infoModal.lib-mode .remove-btn{flex:none}
 </style>
 </head>
 <body class="font-default bg-image-mode">
@@ -5203,6 +5223,7 @@ function closeModal() {
   document.getElementById('infoModal').classList.remove('compact', 'mood'); document.getElementById('modalBackdrop').classList.remove('show'); document.getElementById('infoModal').classList.remove('show'); document.getElementById('searchInput').style.display = 'none'; }
 function prepModal(title, withSearch = false) {
   closeSettingsPanel();   // 설정의 바로가기에서 열면 설정 패널은 닫고 목록을 띄움
+  document.getElementById('infoModal').classList.remove('lib-mode');
   document.getElementById('searchInput').style.display = withSearch ? 'block' : 'none';
   document.getElementById('categoryTabs').style.display = withSearch ? 'flex' : 'none';
   document.getElementById('modalTitle').innerText = title;
@@ -5344,6 +5365,7 @@ function openLibraryModal(tab = libraryTab) {
   triggerHaptic();
   libraryTab = tab;
   prepModal('내 보관함');
+  document.getElementById('infoModal').classList.add('lib-mode');   // v11.161: 묶음 카드 모양
   const tabs = document.getElementById('categoryTabs');
   tabs.style.display = 'grid';
   tabs.classList.add('split-tabs', 'three');
@@ -5790,9 +5812,10 @@ function settingsBlocksHTML() {
 function settingsCommentsHTML() {
   if (actTab === 'replied') actTab = 'mine';
   const tabs = [['mine', '내가 쓴 댓글'], ['liked', '공감한 댓글']];
-  return `
+  return `<div class="scm-page">   <!-- v11.161: 묶음 카드 -->
     <div class="act-tabs" role="tablist">${tabs.map(([k, l]) => `<button type="button" role="tab" aria-selected="${actTab === k}" class="${actTab === k ? 'on' : ''}" onclick="actTab='${k}'; openSettingsModal('comments')">${l}</button>`).join('')}</div>
-    <div id="actList" class="act-list">${actData ? actListHTML() : '<div class="comment-empty">불러오는 중…</div>'}</div>`;
+    <div id="actList" class="act-list">${actData ? actListHTML() : '<div class="comment-empty">불러오는 중…</div>'}</div>
+  </div>`;
 }
 function actListHTML() {
   const list = (actData[actTab] || []).filter(c => isPostKey(c.quoteId) || getQuote(c.quoteId));   // v11.106: 사라진 글귀에 달린 댓글은 목록에서 뺌 (v11.120: 자유게시판 글·댓글은 포함)
@@ -5877,7 +5900,8 @@ function settingsNotiHTML() {
   const times = notiTimes.slice().sort();
   const presets = NOTI_PRESETS.filter(t => !notiTimes.includes(t));
   const full = notiTimes.length >= NOTI_MAX;
-  return `
+  return `<div class="sn-page">   <!-- v11.161: 묶음 카드 -->
+    <div class="settings-section-label">알림 받기</div>
     <div class="settings-group">
       ${toggleRow('🔔 매일 알림 받기', isNotificationEnabled, 'toggleNotification', '정한 시간에 오늘의 한 줄이 와요')}
       ${toggleRow('💬 댓글 알림', isCommentPushOn, 'toggleCommentPush', '댓글에 답글이나 공감이 달리면')}
@@ -5895,7 +5919,8 @@ function settingsNotiHTML() {
     <div class="settings-group">
       ${toggleRow('📳 진동', isVibrationEnabled, 'toggleVibration')}
     </div>
-    <div class="settings-hint" style="margin-top:6px;">알림이 오지 않으면 휴대폰 설정 → 애플리케이션 → 글자국에서<br>'알림'이 켜져 있는지 확인해 주세요.</div>`;
+    <div class="settings-hint" style="margin-top:6px;">알림이 오지 않으면 휴대폰 설정 → 애플리케이션 → 글자국에서<br>'알림'이 켜져 있는지 확인해 주세요.</div>
+  </div>`;
 }
 function settingsTextHTML() {
   return `
