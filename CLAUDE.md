@@ -1,6 +1,6 @@
 # 글자국 — 작업 메모 (Claude용)
 
-- 앱 본체는 `src/geuljaguk.html` 한 파일. 기능 수정은 이 파일에서 하고, 버전 주석은 `v11.NNN:` 형식으로 남긴다 (현재 v11.171).
+- 앱 본체는 `src/geuljaguk.html` 한 파일. 기능 수정은 이 파일에서 하고, 버전 주석은 `v11.NNN:` 형식으로 남긴다 (현재 v11.172).
 - **APK·HTML 파일은 사용자가 요청할 때만 만들어 보낸다**(2026-11-28 사용자 지시). 평소 수정은 원본 고치기 → 점검 → 미리보기 업데이트 → git 커밋까지만. versionCode는 APK를 만들 때만 올린다.
 - APK를 만들 때는 사용자용·운영자용 두 가지를 **항상 같이** 만든다. 차이는 `const ADMIN_BUILD = true/false;` 한 줄뿐이며 `tools/prepare_www.py --admin` 이 바꿔 준다. 원본 HTML은 `false`(사용자용)로 둔다.
 - 배경음악 기능은 v11.123에서 제거했다(음악 탭·설정 줄·이용 팁·음악 파일 삭제, `bgmOn`은 항상 false). 되살리려면 v11.122의 git 기록에서 `bgmdata-*` 블록을 가져온다.
@@ -31,4 +31,4 @@
 
 ## 다음 앱 업데이트 때 사용자에게 먼저 꺼낼 것 (2026-11-29 사용자 요청)
 - **차단 기능 다시 넣기**: v11.95에서 차단 버튼이 빠져 지금은 다른 사람을 차단할 방법이 없음(`blockUser()`·차단 목록 화면은 코드에 남아 있음). 댓글·명언 길게 누르기 메뉴에 '이 사람 차단하기' 추가 → 넣은 뒤 Play Console 콘텐츠 등급 설문의 '사용자·콘텐츠 차단 기능'을 '아니요'→'예'로 바꾸라고 안내. iOS 출시 때는 필수.
-- 업로드 키는 `/home/claude/release/geuljaguk-upload-2026.jks`(alias upload, 비밀번호는 사용자에게 물어볼 것 — 파일에 적지 않음). 출시용 AAB: `GJ_KEYSTORE_*` 환경변수 + `GRADLE=gradle bash tools/build.sh release`, versionCode 83부터(80·81·82 사용함, 81은 내부 테스트에 들어가 다시 못 씀).
+- 업로드 키는 `/home/claude/release/geuljaguk-upload-2026.jks`(alias upload, 비밀번호는 사용자에게 물어볼 것 — 파일에 적지 않음). 출시용 AAB: `GJ_KEYSTORE_*` 환경변수 + `GRADLE=gradle bash tools/build.sh release`, versionCode 84부터(Play에 80·81·82 사용함, 83은 테스트 APK test84에 씀).

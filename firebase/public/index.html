@@ -1770,6 +1770,14 @@ button,[role="button"],[role="tab"],.modal-list-item,.act-item,.avatar-opt{trans
 /* v11.169: 내 명언 칸 */
 .act-post .act-ptext{font-family:'Nanum Myeongjo',serif;font-weight:800;font-size:1.02rem;line-height:1.6;color:#2a211b;margin:6px 0 2px;word-break:keep-all}
 .act-post .act-by{font-size:.8rem;color:#8b827b;margin-bottom:2px}
+/* v11.172: 운영자 등록 안내 */
+.adm-guide{background:#fff;border:1px solid rgba(42,33,27,.08);border-radius:16px;padding:18px 16px;color:#2a211b}
+.adm-guide-t{font-weight:800;margin:0 0 12px}
+.adm-uid{display:flex;align-items:center;gap:8px;background:#f5efe8;border-radius:12px;padding:10px 12px;margin-bottom:12px}
+.adm-uid span{font-size:.8rem;color:#7e7166;flex:none}
+.adm-uid code{flex:1;min-width:0;font-size:.8rem;word-break:break-all}
+.adm-uid button{flex:none;border:0;border-radius:999px;background:#6b4a32;color:#fff;font-family:inherit;font-weight:700;font-size:.8rem;padding:6px 12px}
+.adm-steps{margin:0 0 14px;padding-left:20px;font-size:.9rem;line-height:1.7;color:#4a3f37}
 </style>
 </head>
 <body class="font-default bg-image-mode">
@@ -3713,6 +3721,14 @@ let reportedItems = lsGet('reportedItems', []);
 /* v11.117: 앱을 두 가지로 만듦 — 일반 사용자용(ADMIN_BUILD=false): 운영자 기능이 아예 없음 / 운영자용(true): 운영자 계정이면 '신고 관리'·'운영자 삭제' */
 const ADMIN_BUILD = false;
 let isAdminUser = false;   // v11.104: 운영자면 설정에 '신고 관리'가 보임
+/* v11.172: 운영자 확인 — 로그인 직후·캐시 프로필로 들어온 경우 모두. 확인이 끝나면 열려 있는 설정 화면을 다시 그림 */
+function checkAdmin() {
+  if (!ADMIN_BUILD || !isServer()) return;
+  ServerStore.isAdmin().then(v => {
+    const changed = v !== isAdminUser; isAdminUser = v;
+    if (changed && typeof settingsPage !== 'undefined' && (settingsPage === 'main' || settingsPage === 'admin') && document.getElementById('settingsPanel')?.classList.contains('open')) openSettingsModal(settingsPage);
+  });
+}
 try { if (PREVIEW && ADMIN_BUILD) isAdminUser = true; } catch (e) {}   // 브라우저 미리보기에서는 화면 확인용으로 보이게
 function saveBlocks() { blockedUids = blockedUsers.map(b => b.uid); lsSet('blockedUsers', blockedUsers); lsSet('blockedUids', blockedUids); }
 let commentCounts = {};          // { quoteId: 개수 }
@@ -4593,6 +4609,7 @@ const Auth = {
       authUser = { ...cached, provider: this.providerOf(u), email: u.email || '' };
       lsSet('authUser', authUser); ServerStore.uid = u.uid;
       if (readOk && !exists) this.pushPendingProfile();   // 서버에 없으면 다시 올려 둠
+      checkAdmin();   // v11.172: 이 길로 들어와도 운영자 확인
       return;
     }
     authUser = { uid: u.uid, name: prof.nickname || '', avatar: prof.avatar || '🌿', photo: prof.photo || '', photoThumb: prof.photoThumb || '',
@@ -4601,7 +4618,7 @@ const Auth = {
     lsSet('authUser', authUser);
     ServerStore.uid = u.uid;
     this.claimNick();
-    if (ADMIN_BUILD) ServerStore.isAdmin().then(v => { isAdminUser = v; });
+    checkAdmin();
   },
   /* v11.99: 이미 쓰던 닉네임을 등록부에 올려 다른 사람이 같은 닉네임을 못 쓰게 (비어 있을 때만) */
   async claimNick() {
@@ -5518,7 +5535,7 @@ function settingsMainHTML() {
     <div class="pc-lab">커뮤니티</div>
     <div class="pc-card">
       ${row('💬', '내 댓글 · 명언', "openSettingsModal('comments')")}
-      ${isAdminUser ? row('🛡', '운영자 관리', "openSettingsModal('admin')") : ''}
+      ${isAdminUser || (ADMIN_BUILD && authUser) ? row('🛡', '운영자 관리', "openSettingsModal('admin')", isAdminUser ? '' : '등록 필요') : ''}
     </div>
     <div class="pc-lab">도움말</div>
     <div class="pc-card">
@@ -5805,8 +5822,18 @@ async function adminSetPick(postId) {
     if (settingsPage === 'admin') openSettingsModal();
   } catch (e) { showToast(`저장하지 못했어요. (${errCode(e)})`); }
 }
+function copyAdminUid(u) { try { navigator.clipboard.writeText(u); showToast('ID를 복사했어요.'); } catch (e) { showToast(u); } }
 function settingsAdminHTML() {
-  if (!isAdminUser) return '<div class="block-empty">운영자만 볼 수 있어요.</div>';
+  if (!isAdminUser) {   /* v11.172: 운영자용 앱인데 이 계정이 아직 운영자로 등록되지 않았을 때 — 등록 방법 안내 */
+    if (!ADMIN_BUILD || !authUser) return '<div class="block-empty">운영자만 볼 수 있어요.</div>';
+    const uid = ServerStore.uid || authUser.uid || '';
+    return `<div class="adm-guide">
+      <p class="adm-guide-t">이 계정은 아직 운영자로 등록되지 않았어요.</p>
+      <div class="adm-uid"><span>내 ID</span><code>${escapeHTML(uid)}</code><button type="button" onclick="copyAdminUid('${escapeHTML(uid)}')">복사</button></div>
+      <ol class="adm-steps"><li>Firebase 콘솔 → <b>Firestore Database</b></li><li><b>admins</b> 컬렉션 → <b>문서 추가</b></li><li>문서 ID에 위 <b>내 ID</b>를 붙여 넣고 저장(필드는 아무거나 하나)</li><li>앱을 껐다 켜거나 아래 버튼을 눌러 다시 확인</li></ol>
+      <button type="button" class="ts-ok" onclick="checkAdmin(); showToast('운영자 등록을 다시 확인했어요.')">다시 확인</button>
+    </div>`;
+  }
   return `<div class="adm-tabs" role="tablist">${ADMIN_TABS.map(([k, l]) => `<button type="button" role="tab" aria-selected="${adminTab === k}" class="${adminTab === k ? 'on' : ''}" onclick="setAdminTab('${k}')">${l}</button>`).join('')}</div>
     <div id="adminBody">${adminTabHTML()}</div>`;
 }
