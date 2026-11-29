@@ -1747,6 +1747,7 @@ button:active,.theme-card:active,.mood-opt:active,.toc-tile:active,.settings-nav
 .ts-ok{width:100%;padding:14px;border:0;border-radius:14px;background:#2e4a3b;color:#fff;font-family:inherit;font-size:1.02rem;font-weight:800;cursor:pointer}
 .ts-ok:disabled{background:#c9d1cb;cursor:default}
 .ts-no{display:block;width:100%;margin-top:4px;padding:10px;border:0;background:none;font-family:inherit;font-size:.9rem;color:#6b7a70;cursor:pointer}
+.ts-list li.one span{white-space:nowrap;font-size:min(.98rem,4.5vw);letter-spacing:-.01em}   /* v11.163 */
 </style>
 </head>
 <body class="font-default bg-image-mode">
@@ -4209,13 +4210,13 @@ const getNickname = () => (authUser && authUser.name) || localStorage.getItem('n
 function askTerms() {   /* v11.162: 아래에서 올라오는 '함께 지킬 약속' — 확인 표시를 해야 계속 */
   return new Promise(resolve => {
     const old = document.getElementById('termsSheet'); if (old) old.remove();
-    const rules = ['욕설·비방·혐오 표현은<br>쓸 수 없습니다.', '광고·홍보·도배 글은<br>올릴 수 없습니다.', '연락처 등 개인정보는<br>적을 수 없습니다.', '남의 글을 내 글처럼<br>올릴 수 없습니다.', '형식에 맞지 않거나 부적절한 글은<br>삭제될 수 있습니다.'];
+    const rules = ['욕설·비방·혐오 표현은 쓸 수 없습니다.', '광고·홍보·도배 글은 올릴 수 없습니다.', '연락처 등 개인정보는 적을 수 없습니다.', '남의 글을 내 글처럼 올릴 수 없습니다.', '형식에 맞지 않거나 부적절한 글은<br>삭제될 수 있습니다.'];
     document.body.insertAdjacentHTML('beforeend', `<div class="terms-sheet-wrap" id="termsSheet" role="dialog" aria-modal="true" aria-labelledby="termsT">
       <div class="terms-sheet">
         <div class="ts-grip"></div>
         <h3 id="termsT">함께 지킬 약속</h3>
         <p class="ts-lead">명언과 댓글을 쓰기 전에 한 번만 확인해 주세요.</p>
-        <ol class="ts-list">${rules.map((r, i) => `<li><i>${i + 1}</i><span>${r}</span></li>`).join('')}</ol>
+        <ol class="ts-list">${rules.map((r, i) => `<li${r.includes('<br>') ? '' : ' class="one"'}><i>${i + 1}</i><span>${r}</span></li>`).join('')}</ol>
         <button type="button" class="ts-check" id="termsChk" role="checkbox" aria-checked="false"><span class="ts-box">✓</span>위 내용을 확인했습니다</button>
         <button type="button" class="ts-ok" id="termsOk" disabled>계속하기</button>
         <button type="button" class="ts-no" id="termsNo">다음에 할게요</button>
