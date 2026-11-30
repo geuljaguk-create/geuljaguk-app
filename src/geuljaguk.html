@@ -1772,7 +1772,8 @@ button,[role="button"],[role="tab"],.modal-list-item,.act-item,.avatar-opt{trans
 </style>
 </head>
 <body class="font-default bg-image-mode">
-<div id="intro" role="img" aria-label="글자국 — 매일 한 걸음, 마음에 새기는 문장"><div class="in-cover" aria-hidden="true"><i class="in-frame"></i><i class="in-ribbon"></i></div><div class="in-orn">― 하루 한 줄 ―</div><img id="introIcon" alt=""><div class="in-name">글자국</div><div class="in-line">매일 한 걸음, 마음에 새기는 문장</div><div class="in-gate" id="introGate"></div></div>
+<!-- v11.174: role="img" 제거 — 안에 있는 로그인 버튼·닉네임 입력칸이 화면 낭독기·자동 테스트에 그대로 읽히도록 -->
+<div id="intro"><div class="in-cover" aria-hidden="true"><i class="in-frame"></i><i class="in-ribbon"></i></div><div class="in-orn">― 하루 한 줄 ―</div><img id="introIcon" alt=""><div class="in-name">글자국</div><div class="in-line">매일 한 걸음, 마음에 새기는 문장</div><div class="in-gate" id="introGate"></div></div>
 <script>/* v11.56: 안전장치 — 아래 코드가 멈춰도 시작 화면에 갇히지 않게 */setTimeout(function(){var i=document.getElementById("intro");if(i&&!i.classList.contains("gone")&&!i.classList.contains("gate")&&!window.__introHideAt){i.classList.add("hide");setTimeout(function(){i.classList.add("gone")},500);}},6000);</script>
 <div class="progress-container"><div class="progress-bar" id="progressBar"></div></div>
 <div class="modal-backdrop" id="modalBackdrop" onclick="closeModal()"></div>

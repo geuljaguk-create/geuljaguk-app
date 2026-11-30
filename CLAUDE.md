@@ -1,6 +1,6 @@
 # 글자국 — 작업 메모 (Claude용)
 
-- 앱 본체는 `src/geuljaguk.html` 한 파일. 기능 수정은 이 파일에서 하고, 버전 주석은 `v11.NNN:` 형식으로 남긴다 (현재 v11.173).
+- 앱 본체는 `src/geuljaguk.html` 한 파일. 기능 수정은 이 파일에서 하고, 버전 주석은 `v11.NNN:` 형식으로 남긴다 (현재 v11.174).
 - **APK·HTML 파일은 사용자가 요청할 때만 만들어 보낸다**(2026-11-28 사용자 지시). 평소 수정은 원본 고치기 → 점검 → 미리보기 업데이트 → git 커밋까지만. versionCode는 APK를 만들 때만 올린다.
 - APK를 만들 때는 사용자용·운영자용 두 가지를 **항상 같이** 만든다. 차이는 `const ADMIN_BUILD = true/false;` 한 줄뿐이며 `tools/prepare_www.py --admin` 이 바꿔 준다. 원본 HTML은 `false`(사용자용)로 둔다.
 - 배경음악 기능은 v11.123에서 제거했다(음악 탭·설정 줄·이용 팁·음악 파일 삭제, `bgmOn`은 항상 false). 되살리려면 v11.122의 git 기록에서 `bgmdata-*` 블록을 가져온다.
@@ -32,5 +32,5 @@
 ## 다음 앱 업데이트 때 사용자에게 먼저 꺼낼 것 (2026-11-29 사용자 요청)
 - **차단 기능 다시 넣기**: v11.95에서 차단 버튼이 빠져 지금은 다른 사람을 차단할 방법이 없음(`blockUser()`·차단 목록 화면은 코드에 남아 있음). 댓글·명언 길게 누르기 메뉴에 '이 사람 차단하기' 추가 → 넣은 뒤 Play Console 콘텐츠 등급 설문의 '사용자·콘텐츠 차단 기능'을 '아니요'→'예'로 바꾸라고 안내. iOS 출시 때는 필수.
 - **코드 최적화(R8) 켜기**: Play Console '다음 출시 버전을 위한 발견 항목'에서 DEX 난독화 비율 4%(기준 25%), 해결 기한 2027년 2월. `android/app/build.gradle` release의 `minifyEnabled false` → `true`(+`shrinkResources true`), `proguard-rules.pro`에 Capacitor·카카오·위젯·Firebase 보존 규칙 추가 후 AAB로 로그인·위젯·공유 전부 점검.
-- v11.173(15분 넘게 쉬었다 오면 첫 화면으로)은 원본에 들어가 있음 → 다음 AAB에 함께 나감.
+- v11.173(15분 넘게 쉬었다 오면 첫 화면으로)·v11.174(시작 화면 role=img 제거 — LuneTest 로그인 테스트 막힘 해결)는 원본에 들어가 있음 → 다음 AAB에 함께 나감.
 - 업로드 키는 `/home/claude/release/geuljaguk-upload-2026.jks`(alias upload, 비밀번호는 사용자에게 물어볼 것 — 파일에 적지 않음). 출시용 AAB: `GJ_KEYSTORE_*` 환경변수 + `GRADLE=gradle bash tools/build.sh release`, versionCode 84부터(Play에 80·81·82 사용함, 83은 테스트 APK test84에 씀).
