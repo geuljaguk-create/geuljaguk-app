@@ -7028,6 +7028,32 @@ if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App
   });
 }
 
+/* v11.173: 15분 넘게 백그라운드에 있다가 돌아오면 열린 창을 닫고 첫 화면으로 — 글을 쓰던 중이면 그대로 둠 */
+const RESUME_RESET_MS = 15 * 60 * 1000;
+let hiddenAt = 0;
+function resetToHomeAfterAway() {
+  const intro = document.getElementById('intro');
+  if (intro && !intro.classList.contains('gone')) return;   // 첫 실행 안내·로그인 화면은 그대로
+  if (document.getElementById('termsSheet') || document.getElementById('bpCompose') || document.querySelector('.coach-skip')) return;
+  const typing = [...document.querySelectorAll('textarea, input[type=text], input[type=email], input:not([type])')].some(el => el.value && el.value.trim() && el.offsetParent !== null && el.id !== 'searchInput' && !el.closest('#modalSearch'));
+  if (typing) return;   // 메모·댓글·닉네임 등 쓰던 글이 있으면 건드리지 않음
+  try {
+    closeCatPicker(); closeMemoConfirm(); closeColorPicker();
+    if (document.getElementById('infoModal').classList.contains('show')) closeModal();
+    if (document.getElementById('commentSheet').classList.contains('open')) closeComments();
+    if (document.getElementById('boardPage').classList.contains('open')) closeBoard();
+    if (document.getElementById('settingsPanel').classList.contains('open')) closeSettingsPanel();
+    if (typeof closeOpenGuides === 'function') closeOpenGuides();
+    const ac = document.getElementById('appContainer');
+    if (ac && ac.scrollTop > 40) scrollToHome();
+  } catch (e) { console.warn('[글자국] 첫 화면으로 돌아가기 실패', e); }
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { hiddenAt = Date.now(); return; }
+  if (hiddenAt && Date.now() - hiddenAt >= RESUME_RESET_MS) resetToHomeAfterAway();
+  hiddenAt = 0;
+});
+
 /* ===== 초기화 ===== */
 const PAPER_SVG = "<svg xmlns='http://www.w3.org/2000/svg' width='600' height='900'><filter id='f' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='0.009 0.013' numOctaves='5' seed='11' result='n'/><feDiffuseLighting in='n' lighting-color='#ffffff' surfaceScale='7'><feDistantLight azimuth='225' elevation='68'/></feDiffuseLighting><feComponentTransfer><feFuncR type='linear' slope='1.12'/><feFuncG type='linear' slope='1.12'/><feFuncB type='linear' slope='1.12'/></feComponentTransfer></filter><rect width='100%' height='100%' filter='url(#f)'/></svg>";
 document.documentElement.style.setProperty('--paper-crumple', 'url("data:image/svg+xml,' + encodeURIComponent(PAPER_SVG) + '")');
