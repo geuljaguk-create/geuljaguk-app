@@ -1154,6 +1154,8 @@ body.kb-open .modal.show{top:calc(var(--vvt,0px) + max(12px, env(safe-area-inset
 .comment-hint{text-align:center;font-size:.75rem;color:#94a3b8;padding:14px 0 6px}
 .cmenu p{margin-bottom:8px}
 .cmenu-quote{font-size:.85rem;color:#64748b;background:#f6f4f3;border-radius:10px;padding:8px 10px;margin:0 0 12px;text-align:left;word-break:keep-all;line-height:1.5}
+.cmenu-danger{color:#b3261e;border-color:#f0c9c5}
+.err-box b{font-size:1rem}.err-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.err-btn{flex:1 1 auto;padding:10px 12px;border-radius:12px;border:1px solid #d9cfc4;background:#fff;color:#6b4a32;font:inherit;font-size:.9rem;font-weight:700;text-align:center;text-decoration:none;cursor:pointer}.err-btn-sub{color:#8a7f76;font-weight:600;flex:0 0 auto}
 .cmenu-btn{display:block;width:100%;padding:12px;margin-top:8px;border-radius:12px;border:1px solid #e8e5e2;background:#fff;color:#2a211b;font-family:inherit;font-size:.95rem;font-weight:600;cursor:pointer}
 .cmenu-btn:disabled{opacity:.5}
 .cmenu-btn.cmenu-cancel{background:#f5f3f1;border-color:transparent;color:#64748b}
@@ -1781,7 +1783,8 @@ button,[role="button"],[role="tab"],.modal-list-item,.act-item,.avatar-opt{trans
 </style>
 </head>
 <body class="font-default bg-image-mode">
-<div id="intro" role="img" aria-label="글자국 — 매일 한 걸음, 마음에 새기는 문장"><div class="in-cover" aria-hidden="true"><i class="in-frame"></i><i class="in-ribbon"></i></div><div class="in-orn">― 하루 한 줄 ―</div><img id="introIcon" alt=""><div class="in-name">글자국</div><div class="in-line">매일 한 걸음, 마음에 새기는 문장</div><div class="in-gate" id="introGate"></div></div>
+<!-- v11.174: role="img" 제거 — 안에 있는 로그인 버튼·닉네임 입력칸이 화면 낭독기·자동 테스트에 그대로 읽히도록 -->
+<div id="intro"><div class="in-cover" aria-hidden="true"><i class="in-frame"></i><i class="in-ribbon"></i></div><div class="in-orn">― 하루 한 줄 ―</div><img id="introIcon" alt=""><div class="in-name">글자국</div><div class="in-line">매일 한 걸음, 마음에 새기는 문장</div><div class="in-gate" id="introGate"></div></div>
 <script>/* v11.56: 안전장치 — 아래 코드가 멈춰도 시작 화면에 갇히지 않게 */setTimeout(function(){var i=document.getElementById("intro");if(i&&!i.classList.contains("gone")&&!i.classList.contains("gate")&&!window.__introHideAt){i.classList.add("hide");setTimeout(function(){i.classList.add("gone")},500);}},6000);</script>
 <div class="progress-container"><div class="progress-bar" id="progressBar"></div></div>
 <div class="modal-backdrop" id="modalBackdrop" onclick="closeModal()"></div>
@@ -1873,6 +1876,36 @@ button,[role="button"],[role="tab"],.modal-list-item,.act-item,.avatar-opt{trans
 <div class="toast" id="toast">알림 메시지</div>
 
 <script>
+/* ===== v11.175: 오류 기록 — 그냥 넘기던 오류를 이 기기에 최근 30개까지 남김 (같은 오류는 횟수만 늘림)
+   설정 → 문의사항에서 '오류 기록'을 복사·이메일로 보낼 수 있음. 서버로는 보내지 않음(사용자가 직접 보낼 때만) ===== */
+const ERR_KEY = 'errLog', ERR_MAX = 30, APP_BUILD = 'v11.175';
+let errLogMem = null, errSaveTimer = null;
+function errLogAll() {
+  if (!errLogMem) { try { const a = JSON.parse(localStorage.getItem(ERR_KEY) || '[]'); errLogMem = Array.isArray(a) ? a : []; } catch (_) { errLogMem = []; } }
+  return errLogMem;
+}
+function logErr(where, e) {
+  try {
+    const msg = String((e && (e.code || e.message)) || e || '알 수 없음').slice(0, 160);
+    const a = errLogAll(), key = where + '|' + msg, now = Date.now();
+    const hit = a.find(x => x.k === key);
+    if (hit) { hit.n = (hit.n || 1) + 1; hit.t = now; } else { a.push({ k: key, w: String(where).slice(0, 40), m: msg, t: now, n: 1, v: APP_BUILD }); if (a.length > ERR_MAX) a.splice(0, a.length - ERR_MAX); }
+    if (window.__glDebug) console.warn('[글자국 오류]', where, e);
+    clearTimeout(errSaveTimer);
+    errSaveTimer = setTimeout(() => { try { localStorage.setItem(ERR_KEY, JSON.stringify(errLogMem)); } catch (_) {} }, 1500);
+  } catch (_) {}
+}
+function clearErrLog() { errLogMem = []; try { localStorage.removeItem(ERR_KEY); } catch (_) {} }
+function errLogText() {
+  const a = errLogAll().slice().sort((x, y) => y.t - x.t);
+  const pad = n => String(n).padStart(2, '0');
+  const fmt = t => { const d = new Date(t); return `${d.getMonth() + 1}/${d.getDate()} ${pad(d.getHours())}:${pad(d.getMinutes())}`; };
+  return `[글자국 오류 기록] ${APP_BUILD} · ${navigator.userAgent.replace(/^.*?\(([^)]*)\).*$/, '$1').slice(0, 60)}\n` +
+    (a.length ? a.map(x => `${fmt(x.t)} ${x.w}: ${x.m}${x.n > 1 ? ` (${x.n}번)` : ''}`).join('\n') : '기록 없음');
+}
+window.addEventListener('error', ev => { if (ev && ev.message && !/^Script error/.test(ev.message)) logErr('화면', ev.error || ev.message); });
+window.addEventListener('unhandledrejection', ev => logErr('처리 안 된 작업', ev && ev.reason));
+
 /* ===== 설정 상수 (배포 전 교체) ===== */
 const APP_VERSION = '1.0';
 const CONTACT_EMAIL = 'geuljaguk@gmail.com';  // 문의 받을 이메일
@@ -2376,7 +2409,7 @@ const LINE_MOOD = {"잠이 안 오시나요? 이 글 하나 읽고 주무세요"
 function pickMoodQuote(line) {
   const ids = (MOOD_QUOTES[LINE_MOOD[line] || 'comfort'] || []).filter(id => getQuote(id));
   if (!ids.length) return pickTodayQuote().id;
-  let seen = []; try { seen = JSON.parse(localStorage.getItem('todaySeen') || '[]'); } catch (e) {}
+  let seen = []; try { seen = JSON.parse(localStorage.getItem('todaySeen') || '[]'); } catch (e) { logErr('seen', e); }
   const fresh = ids.filter(id => !seen.includes(id));
   return pickRandom(fresh.length ? fresh : ids);
 }
@@ -2454,7 +2487,7 @@ const MOOD_PICKS = {"tired": [2007, 2023, 2025, 2022, 2038, 2057, 2117, 2140, 21
 let moodQ = MOOD_QS[0];
 let moodAsked = false;          // 이번 실행에서 이미 물어봤는지
 const moodCheckOn = true;   // v11.41: 오늘의 마음은 항상 켜짐 (설정에서 끄는 메뉴 제거)
-try { localStorage.removeItem('moodCheck'); } catch (e) {}
+try { localStorage.removeItem('moodCheck'); } catch (e) { logErr('moodCheckOn', e); }
 let moodPick = { opt: null, quoteId: 0 };
 function moodOpts(list, sel, fn) {
   /* v11.107: 아이콘은 위에 따로, 이름은 아래에 (칸마다 모양이 고르게) */
@@ -2481,7 +2514,7 @@ function renderMood(step) {
       <div class="mood-foot"><button type="button" class="mood-link back" onclick="renderMood(1)">‹ 다시 고르기</button><span></span></div></div>`;
   }
 }
-const markMoodSeen = id => { try { let seen = JSON.parse(localStorage.getItem('todaySeen') || '[]').filter(x => x !== id); seen.push(id); localStorage.setItem('todaySeen', JSON.stringify(seen.slice(-40))); } catch (e) {} };
+const markMoodSeen = id => { try { let seen = JSON.parse(localStorage.getItem('todaySeen') || '[]').filter(x => x !== id); seen.push(id); localStorage.setItem('todaySeen', JSON.stringify(seen.slice(-40))); } catch (e) { logErr('markMoodSeen', e); } };
 function pickByMood() {
   const o = moodQ.opts.find(x => x.k === moodPick.opt) || moodQ.opts[0];
   const fromMood = m => (MOOD_QUOTES[m] || []).filter(id => getQuote(id));
@@ -2489,14 +2522,14 @@ function pickByMood() {
   let pool = (MOOD_PICKS[o.k] || []).filter(id => getQuote(id));   // v11.121: 직접 고른 목록이 먼저
   if (pool.length < 3) pool = [...new Set([...pool, ...fromMood(o.mood), ...fromCat(o.cats || [])])];
   if (!pool.length) pool = baseQuotes.map(q => q.id);
-  let seen = []; try { seen = JSON.parse(localStorage.getItem('todaySeen') || '[]'); } catch (e) {}
+  let seen = []; try { seen = JSON.parse(localStorage.getItem('todaySeen') || '[]'); } catch (e) { logErr('seen', e); }
   const fresh = pool.filter(id => !seen.includes(id) && id !== moodPick.quoteId);
   return pickRandom(fresh.length ? fresh : pool);
 }
 function chooseMood(k) {
   triggerHaptic(); moodPick.opt = k; renderMood(1);
   setTimeout(() => {
-    moodPick.quoteId = pickByMood(); try { localStorage.setItem('lastMood', JSON.stringify({ q: moodQ.k, opt: k, at: Date.now() })); } catch (e) {}
+    moodPick.quoteId = pickByMood(); try { localStorage.setItem('lastMood', JSON.stringify({ q: moodQ.k, opt: k, at: Date.now() })); } catch (e) { logErr('chooseMood', e); }
     if (isOffline) { renderMood(2); return; }   // 인터넷이 없을 때만 창 안에서 바로 보여 줌
     /* v11.115: 미리보기 창 없이 글자국 화면('당신을 위한 글을 찾고 있어요')을 거쳐 바로 글귀로 */
     const id = moodPick.quoteId; markMoodSeen(id); closeModal();
@@ -2508,11 +2541,11 @@ function openMoodQuote() { if (needOnline()) return; const id = moodPick.quoteId
 function skipMood() { closeModal(); if (isOffline) return; goTodayQuote(); }
 function openMoodCheck() {
   triggerHaptic(); moodAsked = true; moodPick = { opt: null, quoteId: 0 };
-  let last = ''; try { last = localStorage.getItem('moodSetLast') || ''; } catch (e) {}
+  let last = ''; try { last = localStorage.getItem('moodSetLast') || ''; } catch (e) { logErr('last', e); }
   const evening = new Date().getHours() >= 17;   // '오늘 하루는 어땠나요?'는 저녁(오후 5시~자정)에만
   const qs = MOOD_QS.filter(x => !x.evening || evening);
   moodQ = pickRandom(qs.filter(x => x.k !== last)) || qs[0];
-  try { localStorage.setItem('moodSetLast', moodQ.k); } catch (e) {}
+  try { localStorage.setItem('moodSetLast', moodQ.k); } catch (e) { logErr('evening', e); }
   prepModal('오늘의 마음'); document.getElementById('modalContent').innerHTML = '';
   document.getElementById('infoModal').classList.add('mood');
   renderMood(1); showModalElement();
@@ -2525,7 +2558,7 @@ function goTodayQuote() {
   try {
     let seen = JSON.parse(localStorage.getItem('todaySeen') || '[]').filter(x => x !== id);
     seen.push(id); localStorage.setItem('todaySeen', JSON.stringify(seen.slice(-40)));
-  } catch (e) {}
+  } catch (e) { logErr('goTodayQuote', e); }
   showIntroThen(() => scrollToQuote(id));
   todayPick.quoteId = 0;   // 다음에 누르면 같은 문구라도 다른 명언
 }
@@ -2587,7 +2620,7 @@ function randomTodayBg(slotName) {
   const prev = localStorage.getItem('lastTodayBg');
   const choices = all.length > 1 ? all.filter(u => u !== prev) : all;   // 직전 사진은 피해서
   const u = choices.length ? pickRandom(choices) : '';
-  try { localStorage.setItem('lastTodayBg', u); } catch (e) {}
+  try { localStorage.setItem('lastTodayBg', u); } catch (e) { logErr('choices', e); }
   return u;
 }
 
@@ -2702,10 +2735,10 @@ function applySky() {
   const slot = skyPreview ? skyPreview[0] : skySlotNow();
   const list = SKY_THEMES[slot];
   if (!skyPreview && skyRoll.slot !== slot) {
-    let last = -1; try { last = +(JSON.parse(localStorage.getItem('skyLast') || '{}')[slot]); } catch (e) {}
+    let last = -1; try { last = +(JSON.parse(localStorage.getItem('skyLast') || '{}')[slot]); } catch (e) { logErr('list', e); }
     const opts = list.map((_, i) => i).filter(i => i !== last);
     skyRoll = { slot, idx: opts[Math.floor(Math.random() * opts.length)] };
-    try { const m = JSON.parse(localStorage.getItem('skyLast') || '{}'); m[slot] = skyRoll.idx; localStorage.setItem('skyLast', JSON.stringify(m)); } catch (e) {}
+    try { const m = JSON.parse(localStorage.getItem('skyLast') || '{}'); m[slot] = skyRoll.idx; localStorage.setItem('skyLast', JSON.stringify(m)); } catch (e) { logErr('list', e); }
   }
   const t = list[skyPreview ? skyPreview[1] : skyRoll.idx];
   const v = { '--sky1': t.sky[0], '--sky2': t.sky[1], '--sky3': t.sky[2], '--h1': t.hills[0], '--h2': t.hills[1], '--h3': t.hills[2],
@@ -2730,7 +2763,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) { ro
 /* ===== 상태 ===== */
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k) || d); } catch (e) { return JSON.parse(d); } };
 if ((() => { try { return localStorage.getItem('quotesVersion'); } catch (e) { return null; } })() !== QUOTES_VERSION) {
-  try { localStorage.removeItem('bookmarkedQuotes'); localStorage.removeItem('sharedQuotes'); localStorage.removeItem('memos'); localStorage.setItem('quotesVersion', QUOTES_VERSION); } catch (e) {}
+  try { localStorage.removeItem('bookmarkedQuotes'); localStorage.removeItem('sharedQuotes'); localStorage.removeItem('memos'); localStorage.setItem('quotesVersion', QUOTES_VERSION); } catch (e) { logErr('load', e); }
 }
 let bookmarks = load('bookmarkedQuotes', '[]');
 let sharedQuotes = load('sharedQuotes', '[]');
@@ -2740,10 +2773,10 @@ try {
   const b2 = bookmarks.filter(has), s2 = sharedQuotes.filter(has);
   if (b2.length !== bookmarks.length) { bookmarks = b2; localStorage.setItem('bookmarkedQuotes', JSON.stringify(b2)); }
   if (s2.length !== sharedQuotes.length) { sharedQuotes = s2; localStorage.setItem('sharedQuotes', JSON.stringify(s2)); }
-} catch (e) {}
+} catch (e) { logErr('has', e); }
 let currentFont = localStorage.getItem('appFont') || 'myeongjo';
-try { if (!localStorage.getItem('fontReset1198')) { localStorage.setItem('fontReset1198', '1'); localStorage.setItem('appFont', 'myeongjo'); currentFont = 'myeongjo'; } } catch (e) {}   // v11.98: 기본 글씨체를 나눔명조로 맞춤   // v11.21: 처음 실행 기본 글씨체 = 나눔명조
-try { if (!localStorage.getItem('lookReset1117')) { localStorage.setItem('lookReset1117', '1'); localStorage.setItem('fontScale', '100'); localStorage.setItem('bgStyleMode', 'image'); localStorage.setItem('appFont', 'myeongjo'); localStorage.setItem('quoteTextColor', '#ffffff'); currentFont = 'myeongjo'; } } catch (e) {}   // v11.117: 기본 모양(사진·나눔명조·글씨 100%)으로 한 번 맞춤
+try { if (!localStorage.getItem('fontReset1198')) { localStorage.setItem('fontReset1198', '1'); localStorage.setItem('appFont', 'myeongjo'); currentFont = 'myeongjo'; } } catch (e) { logErr('currentFont', e); }   // v11.98: 기본 글씨체를 나눔명조로 맞춤   // v11.21: 처음 실행 기본 글씨체 = 나눔명조
+try { if (!localStorage.getItem('lookReset1117')) { localStorage.setItem('lookReset1117', '1'); localStorage.setItem('fontScale', '100'); localStorage.setItem('bgStyleMode', 'image'); localStorage.setItem('appFont', 'myeongjo'); localStorage.setItem('quoteTextColor', '#ffffff'); currentFont = 'myeongjo'; } } catch (e) { logErr('currentFont', e); }   // v11.117: 기본 모양(사진·나눔명조·글씨 100%)으로 한 번 맞춤
 let fontScale = Math.min(150, Math.max(80, parseInt(localStorage.getItem('fontScale') || '100') || 100));
 let currentCategoryFilter = '';
 let currentBgStyle = localStorage.getItem('bgStyleMode') || 'image';   // v11.109: 처음 실행 기본 = 사진
@@ -2753,7 +2786,7 @@ const WEIGHT_ORDER = ['300', 'auto', '700'];
 const fontWeight = 'auto';   // v11.20: 글씨 굵기 설정 삭제 → 항상 글씨체 기본 굵기
 let isBoxHidden = localStorage.getItem('hideQuoteBox') === 'true';
 let currentTextColor = localStorage.getItem('quoteTextColor') || '#ffffff';   // v11.109: 기본 하얀 글씨
-try { if (!localStorage.getItem('lookReset1109')) { localStorage.setItem('lookReset1109', '1'); localStorage.setItem('bgStyleMode', 'image'); localStorage.setItem('appFont', 'myeongjo'); localStorage.setItem('quoteTextColor', '#ffffff'); currentBgStyle = 'image'; currentFont = 'myeongjo'; currentTextColor = '#ffffff'; } } catch (e) {}   // 출시 전 기본 모양으로 한 번 맞춤   // v9.2 기본: 블랙 (메모장은 밝은 배경이라 흰 글씨를 쓸 수 없음)
+try { if (!localStorage.getItem('lookReset1109')) { localStorage.setItem('lookReset1109', '1'); localStorage.setItem('bgStyleMode', 'image'); localStorage.setItem('appFont', 'myeongjo'); localStorage.setItem('quoteTextColor', '#ffffff'); currentBgStyle = 'image'; currentFont = 'myeongjo'; currentTextColor = '#ffffff'; } } catch (e) { logErr('currentTextColor', e); }   // 출시 전 기본 모양으로 한 번 맞춤   // v9.2 기본: 블랙 (메모장은 밝은 배경이라 흰 글씨를 쓸 수 없음)
 const boxOpacity = 65;   // v11.78: 밝은 배경에서도 글씨가 잘 보이게 더 진하게   // v11.14: 박스 투명도 조절 기능 삭제 → 기본 진하기로 고정(%)
 /* v6.8: 알림은 사용자가 직접 켜야 활성화 (첫 실행 시 권한 팝업 없음) */
 let isNotificationEnabled = localStorage.getItem('appNotification') === 'true';
@@ -2765,13 +2798,13 @@ const IS_APP = !!(window.Capacitor && window.Capacitor.isNativePlatform && windo
 const PREVIEW = !IS_APP;
 if (PREVIEW && !authUser) {
   authUser = { uid: 'local-me', name: localStorage.getItem('nickname') || '미리보기', avatar: '🌿', photo: '', photoThumb: '', nickSetAt: 0, provider: 'preview', email: '' };
-  try { localStorage.setItem('authUser', JSON.stringify(authUser)); } catch (e) {}
+  try { localStorage.setItem('authUser', JSON.stringify(authUser)); } catch (e) { logErr('PREVIEW', e); }
 }
 let notiTime = /^\d{2}:\d{2}$/.test(localStorage.getItem('notiTime') || '') ? localStorage.getItem('notiTime') : '08:00';
 /* v11.87: 알림 시간을 여러 개(최대 5개) — 예전 한 개 설정은 그대로 옮겨 옴 */
 const NOTI_MAX = 5;
-let notiTimes = (() => { try { const a = JSON.parse(localStorage.getItem('notiTimes') || 'null'); if (Array.isArray(a)) { const v = a.filter(t => /^\d{2}:\d{2}$/.test(t)); if (v.length) return [...new Set(v)].sort().slice(0, NOTI_MAX); } } catch (e) {} return [notiTime]; })();
-const saveNotiTimes = () => { notiTimes = [...new Set(notiTimes)].sort().slice(0, NOTI_MAX); try { localStorage.setItem('notiTimes', JSON.stringify(notiTimes)); localStorage.setItem('notiTime', notiTimes[0] || '08:00'); } catch (e) {} };
+let notiTimes = (() => { try { const a = JSON.parse(localStorage.getItem('notiTimes') || 'null'); if (Array.isArray(a)) { const v = a.filter(t => /^\d{2}:\d{2}$/.test(t)); if (v.length) return [...new Set(v)].sort().slice(0, NOTI_MAX); } } catch (e) { logErr('notiTimes', e); } return [notiTime]; })();
+const saveNotiTimes = () => { notiTimes = [...new Set(notiTimes)].sort().slice(0, NOTI_MAX); try { localStorage.setItem('notiTimes', JSON.stringify(notiTimes)); localStorage.setItem('notiTime', notiTimes[0] || '08:00'); } catch (e) { logErr('saveNotiTimes', e); } };
 const notiTimesText = () => notiTimes.map(formatTime).join(', ');
 /* '08:00' → '오전 8:00' */
 function formatTime(t) {
@@ -2779,7 +2812,7 @@ function formatTime(t) {
   return `${h < 12 ? '오전' : '오후'} ${h % 12 === 0 ? 12 : h % 12}:${String(m).padStart(2, '0')}`;
 }
 let isVibrationEnabled = localStorage.getItem('vibration') === 'true';   // v11.103: 기본 꺼짐 (알림 설정에서 켜기)
-try { if (!localStorage.getItem('vibDefaultOff')) { localStorage.setItem('vibDefaultOff', '1'); localStorage.setItem('vibration', 'false'); isVibrationEnabled = false; } } catch (e) {}
+try { if (!localStorage.getItem('vibDefaultOff')) { localStorage.setItem('vibDefaultOff', '1'); localStorage.setItem('vibration', 'false'); isVibrationEnabled = false; } } catch (e) { logErr('isVibrationEnabled', e); }
 
 const MENU_SVG = '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="13" height="13" rx="2.5"></rect><rect x="12" y="11" width="9" height="9" rx="2"></rect></svg>';   // v11.99: 읽기 설정 = 큰 네모(왼쪽)·작은 네모(오른쪽) 겹침
 const GEAR_SVG = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>';
@@ -2827,7 +2860,7 @@ function syncWidgetLook() {
     if (st === 'system') o.dark = systemIsDark();
     if (st === 'gradient') { const g = GRADIENTS[currentGradient] || GRADIENTS.sky; o.base = g.base; o.blobs = g.blobs; }
     if (st === 'solid') { const c = SOLID_COLORS[currentSolid] || SOLID_COLORS.white; o.base = c.base; o.blobs = []; o.dark = !c.light; }
-    try { await FS.writeFile({ path: 'widget_look.json', data: JSON.stringify(o), directory: 'DATA', encoding: 'utf8' }); } catch (e) {}
+    try { await FS.writeFile({ path: 'widget_look.json', data: JSON.stringify(o), directory: 'DATA', encoding: 'utf8' }); } catch (e) { logErr('syncWidgetLook', e); }
   }, 400);
 }
 function applyVisualSettings() {
@@ -2915,7 +2948,7 @@ function fitNear() {
   for (let k = Math.max(0, i - 2); k <= Math.min(kids.length - 1, i + 3); k++) if (kids[k].dataset.filled) fitSlide(kids[k]);
 }
 function alignNotepadLines() {
-  try { fitNear(); } catch (e) {}
+  try { fitNear(); } catch (e) { logErr('alignNotepadLines', e); }
   const slides = Array.from(document.querySelectorAll('.quote-slide'));
   slides.forEach(s => { const w = s.querySelector('.quote-box-wrapper'); if (w) w.style.transform = ''; });
   /* v9.6: 랜덤 배경이면 메모장이 뽑힌 슬라이드만, 글씨체도 슬라이드마다 달라서 줄 간격을 슬라이드별로 계산 */
@@ -3143,8 +3176,8 @@ const notiAllIds = () => notiIds().concat(Array.from({ length: NOTI_DAYS * 10 },
 const NOTI_CHANNEL = 'daily_line_sound';   // v11.99: 소리 나는 새 채널 (채널은 한 번 만들면 소리 설정을 못 바꿔서 새로 만듦)
 const NOTI_SOUND = 'geuljaguk_chime.wav';
 async function ensureNotiChannel(LN) {
-  try { if (LN.createChannel) await LN.createChannel({ id: NOTI_CHANNEL, name: '오늘의 한 줄', description: '매일 정한 시간에 오는 명언 알림', importance: 4, visibility: 1, vibration: true, lights: true, sound: NOTI_SOUND }); } catch (e) {}
-  try { if (LN.deleteChannel) await LN.deleteChannel({ id: 'daily_line' }); } catch (e) {}   // 소리 없던 예전 채널 정리
+  try { if (LN.createChannel) await LN.createChannel({ id: NOTI_CHANNEL, name: '오늘의 한 줄', description: '매일 정한 시간에 오는 명언 알림', importance: 4, visibility: 1, vibration: true, lights: true, sound: NOTI_SOUND }); } catch (e) { logErr('ensureNotiChannel', e); }
+  try { if (LN.deleteChannel) await LN.deleteChannel({ id: 'daily_line' }); } catch (e) { logErr('ensureNotiChannel', e); }   // 소리 없던 예전 채널 정리
 }
 /* v11.132: 쓰지 않던 정확한 알람 권한 요청(askExactAlarm) 삭제 — 매니페스트에서 권한을 뺐으므로 */
 /* v11.121: 알림에는 명언 전체 대신, 시간대에 맞는 짧은 안내 문구 (공통 10가지 + 시간대별 2가지씩) */
@@ -3225,7 +3258,7 @@ async function setNotification(on) {
     isNotificationEnabled = false;
     localStorage.setItem('appNotification', false);
     const LN = getLN();
-    if (LN) { try { await LN.cancel({ notifications: notiAllIds() }); } catch (e) {} }
+    if (LN) { try { await LN.cancel({ notifications: notiAllIds() }); } catch (e) { logErr('setNotification', e); } }
     showToast('알림이 비활성화되었습니다.');
   }
   if (document.getElementById('settingsPanel').classList.contains('open')) openSettingsModal();  // 실패 시 토글 원위치
@@ -3300,7 +3333,7 @@ function showCoach(sl) {
   const c = document.getElementById('coach');
   /* 가운데 안내 상자는 글상자 아래, 아래쪽 버튼 위에 (전구 설명을 가리지 않게) */
   requestAnimationFrame(() => c.classList.add('show'));
-  const done = () => { try { localStorage.setItem(COACH_KEY, '1'); localStorage.setItem('coachDone', '1'); } catch (e) {} c.classList.remove('show'); setTimeout(() => c.remove(), 250); };
+  const done = () => { try { localStorage.setItem(COACH_KEY, '1'); localStorage.setItem('coachDone', '1'); } catch (e) { logErr('done', e); } c.classList.remove('show'); setTimeout(() => c.remove(), 250); };
   document.getElementById('coachSkip').addEventListener('click', e => { e.stopPropagation(); triggerHaptic(); done(); });
 }
 /* 명언을 몇 장 넘겨본 뒤 한 번만 알림 수신을 물어봄 */
@@ -3360,11 +3393,11 @@ container.addEventListener('scroll', () => {
   if (idx >= 1) maybeShowCoach();
 });
 
-try { localStorage.removeItem('pageTurn'); } catch (e) {}   // v11.62: 책장 넘김 효과 제거
+try { localStorage.removeItem('pageTurn'); } catch (e) { logErr('idx', e); }   // v11.62: 책장 넘김 효과 제거
 
 function toggleVibration() {
   isVibrationEnabled = !isVibrationEnabled;
-  try { localStorage.setItem('vibration', isVibrationEnabled); } catch (e) {}
+  try { localStorage.setItem('vibration', isVibrationEnabled); } catch (e) { logErr('toggleVibration', e); }
   triggerHaptic();   // 켤 때 한 번 울려서 알려줌
   openSettingsModal('noti');
   showToast(isVibrationEnabled ? '진동이 켜졌습니다' : '진동이 꺼졌습니다');
@@ -3428,7 +3461,7 @@ container.addEventListener('touchend', async () => {
   ptrBusy = true; triggerHaptic();
   const p = document.getElementById('ptr'); p.classList.add('spin'); ptrShow(64, true);
   const t0 = Date.now();
-  try { await refreshHome(); } catch (e) {}
+  try { await refreshHome(); } catch (e) { logErr('jobs', e); }
   setTimeout(() => { p.classList.remove('spin'); ptrShow(0, true); ptrBusy = false; showToast('새로고침했어요'); }, Math.max(0, 600 - (Date.now() - t0)));
 });
 container.addEventListener('touchcancel', () => { if (ptrY0 !== null) { ptrY0 = null; if (!ptrBusy) ptrShow(0, true); } });
@@ -3451,7 +3484,7 @@ function setOffline(off) {
     if (document.getElementById('settingsPanel').classList.contains('open')) closeSettingsPanel();
   }
   if (was !== off && was !== undefined) showToast(off ? '인터넷 연결이 끊겼어요.' : '다시 연결되었어요 🙂');
-  if (!off && was) { try { initCommunity(); refreshCommentCounts(); renderTopComment(); } catch (e) {} }
+  if (!off && was) { try { initCommunity(); refreshCommentCounts(); renderTopComment(); } catch (e) { logErr('was', e); } }
 }
 window.addEventListener('online', () => setOffline(false));
 window.addEventListener('offline', () => setOffline(true));
@@ -3713,10 +3746,10 @@ function timeAgo(at) {
 }
 const lsGet = (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } };
 const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
-let blockedUids = [];   // v11.95: 차단 기능 삭제
-try { localStorage.removeItem('blockedUids'); localStorage.removeItem('blockedUsers'); } catch (e) {}
+/* v11.175: 차단 기능 다시 넣음 — 댓글·명언을 꾹 누르면 '이 사람 차단하기'. 차단 목록은 이 기기에 저장(설정 → 신고·차단 관리에서 해제) */
 /* v11.88: 차단·신고 목록을 이름·내용과 함께 기억 → 설정에서 하나씩 해제 */
-let blockedUsers = [];
+let blockedUsers = (() => { const a = lsGet('blockedUsers', []); return Array.isArray(a) ? a.filter(b => b && b.uid) : []; })();
+let blockedUids = blockedUsers.map(b => b.uid);
 let reportedItems = lsGet('reportedItems', []);
 /* v11.117: 앱을 두 가지로 만듦 — 일반 사용자용(ADMIN_BUILD=false): 운영자 기능이 아예 없음 / 운영자용(true): 운영자 계정이면 '신고 관리'·'운영자 삭제' */
 const ADMIN_BUILD = false;
@@ -3729,7 +3762,7 @@ function checkAdmin() {
     if (changed && typeof settingsPage !== 'undefined' && (settingsPage === 'main' || settingsPage === 'admin') && document.getElementById('settingsPanel')?.classList.contains('open')) openSettingsModal(settingsPage);
   });
 }
-try { if (PREVIEW && ADMIN_BUILD) isAdminUser = true; } catch (e) {}   // 브라우저 미리보기에서는 화면 확인용으로 보이게
+try { if (PREVIEW && ADMIN_BUILD) isAdminUser = true; } catch (e) { logErr('checkAdmin', e); }   // 브라우저 미리보기에서는 화면 확인용으로 보이게
 function saveBlocks() { blockedUids = blockedUsers.map(b => b.uid); lsSet('blockedUsers', blockedUsers); lsSet('blockedUids', blockedUids); }
 let commentCounts = {};          // { quoteId: 개수 }
 let commentCache = [];           // 지금 열린 댓글 창의 댓글들
@@ -3861,7 +3894,7 @@ const ServerStore = {
       });
     };
     sub(query(col, where('quoteId', '==', qid), orderBy('createdAt', 'desc'), limit(n)), false);
-    return () => { stopped = true; if (unsub) { try { unsub(); } catch (e) {} } };
+    return () => { stopped = true; if (unsub) { try { unsub(); } catch (e) { logErr('watch', e); } } };
   },
   async add(qid, text, author, parentId = '') {
     const { collection, doc, serverTimestamp, writeBatch, increment } = this.fs;
@@ -3907,7 +3940,7 @@ const ServerStore = {
       tx.update(ref, { reportCount: (d.reportCount || 0) + 1, reportedBy: arrayUnion(this.uid) });
     });
     if (already) throw Object.assign(new Error('already'), { code: 'already' });
-    try { await addDoc(collection(this.db, 'reports'), { commentId: c.id, quoteId: c.quoteId, text: c.text, uid: this.uid, at: serverTimestamp() }); } catch (e) {}
+    try { await addDoc(collection(this.db, 'reports'), { commentId: c.id, quoteId: c.quoteId, text: c.text, uid: this.uid, at: serverTimestamp() }); } catch (e) { logErr('report', e); }
   },
   async unreport(c) {
     const { doc, runTransaction, arrayRemove } = this.fs;
@@ -3973,7 +4006,7 @@ const ServerStore = {
     const replies = mine.filter(c => c.parentId).slice(0, 30);
     const pids = [...new Set(replies.map(c => c.parentId))];
     const parents = {};
-    await Promise.all(pids.map(async id => { try { const s = await getDoc(doc(this.db, 'comments', id)); if (s.exists()) parents[id] = this.norm(s); } catch (e) {} }));
+    await Promise.all(pids.map(async id => { try { const s = await getDoc(doc(this.db, 'comments', id)); if (s.exists()) parents[id] = this.norm(s); } catch (e) { logErr('activity', e); } }));
     const replied = replies.map(c => ({ ...c, parent: parents[c.parentId] || { author: '', text: '삭제된 댓글이에요' } }));
     return { mine, liked, replied };
   },
@@ -4020,7 +4053,7 @@ async function refreshCommentCounts() {
     document.querySelectorAll('.comment-count[data-qid]').forEach(el => refreshCountFor(+el.dataset.qid, true));
     return;
   }
-  try { commentCounts = await Community.counts(); } catch (e) {}
+  try { commentCounts = await Community.counts(); } catch (e) { logErr('refreshCommentCounts', e); }
   document.querySelectorAll('.comment-count[data-qid]').forEach(el => { el.innerText = commentBadge(+el.dataset.qid); });
 }
 const commentBadge = qid => { const n = commentCounts[qid] || 0; return n ? (n > 99 ? '99+' : n) : ''; };
@@ -4050,7 +4083,7 @@ function openComments(qid) {
 /* v11.114: 실시간 댓글 — 창이 열려 있는 동안만 */
 let commentUnsub = null;
 let commentLimit = 30, commentHasMore = false;   // v11.122: 지금 받아 둔 댓글 수 / 더 있는지
-function stopCommentWatch() { if (commentUnsub) { try { commentUnsub(); } catch (e) {} commentUnsub = null; } }
+function stopCommentWatch() { if (commentUnsub) { try { commentUnsub(); } catch (e) { logErr('stopCommentWatch', e); } commentUnsub = null; } }
 function startCommentWatch(qid) {
   stopCommentWatch();
   try {
@@ -4151,7 +4184,7 @@ let commentSort = localStorage.getItem('commentSort') === 'likes' ? 'likes' : 'r
 function setCommentSort(k) {
   if (k === commentSort) return;
   triggerHaptic(); commentSort = k;
-  try { localStorage.setItem('commentSort', k); } catch (e) {}
+  try { localStorage.setItem('commentSort', k); } catch (e) { logErr('setCommentSort', e); }
   renderComments(); document.getElementById('commentList').scrollTop = 0;
 }
 function renderComments() {
@@ -4221,7 +4254,7 @@ function startEdit(id) {
   chip.classList.add('show');
   const input = document.getElementById('commentInput');
   input.value = c.text; input.placeholder = '수정할 내용을 적어 주세요'; onCommentInput(input);
-  input.focus(); const n = input.value.length; try { input.setSelectionRange(n, n); } catch (e) {}
+  input.focus(); const n = input.value.length; try { input.setSelectionRange(n, n); } catch (e) { logErr('input', e); }
 }
 function startReply(id) {
   const c = findComment(id); if (!c) return;
@@ -4317,7 +4350,7 @@ async function submitComment() {
   { const lim = postLimitMsg(); if (lim) { showToast(lim); return; } }
   if (!localStorage.getItem('communityTermsAgreed') && !(await askTerms())) return;
   let nick = getNickname();
-  if (!nick) { nick = await askNickname(); if (!nick) return; if (authUser) { try { await Auth.saveProfile(nick, authUser.avatar || '🌿', authUser.photo || '', authUser.photoThumb || ''); } catch (e) {} } }
+  if (!nick) { nick = await askNickname(); if (!nick) return; if (authUser) { try { await Auth.saveProfile(nick, authUser.avatar || '🌿', authUser.photo || '', authUser.photoThumb || ''); } catch (e) { logErr('nick', e); } } }
   sending = true; document.getElementById('commentSend').disabled = true;
   try {
     const parent = replyTo ? replyTo.parentId : '';
@@ -4333,7 +4366,7 @@ async function submitComment() {
     if (!wasReply) document.getElementById('commentList').scrollTop = 0;
     showToast(wasReply ? '답글을 남겼어요 💬' : '댓글이 등록되었어요 💬');
     renderTopComment();
-    if (!localStorage.getItem('pushAsked')) { try { localStorage.setItem('pushAsked', '1'); } catch (e) {} setTimeout(() => Push.sync(true), 1200); }   // v11.111: 첫 댓글 뒤 알림 권한
+    if (!localStorage.getItem('pushAsked')) { try { localStorage.setItem('pushAsked', '1'); } catch (e) { logErr('nick', e); } setTimeout(() => Push.sync(true), 1200); }   // v11.111: 첫 댓글 뒤 알림 권한
   } catch (e) { const mm = /permission/i.test(errCode(e)) ? await mutedMsg() : ''; if (mm) { showToast(mm); sending = false; onCommentInput(input); return; } showToast(/permission/i.test(errCode(e)) ? '글은 10초에 한 번 남길 수 있어요.\n잠시 후 다시 남겨 주세요.' : '등록하지 못했어요.\n잠시 후 다시 시도해 주세요.'); }
   sending = false; onCommentInput(input);
 }
@@ -4404,32 +4437,51 @@ async function reportComment(id) {
   showToast('신고한 댓글은 검토 후\n삭제 처리됩니다.');
   renderTopComment();
 }
-function blockUser(id) {
-  closeMemoConfirm();
+function blockUser(id) {   // 댓글 메뉴에서
   const c = findComment(id); if (!c || c.mine) return;
+  blockAuthor(c.authorUid, c.author);
+}
+/* v11.175: 차단 — 확인 한 번 더 받고, 그 사람의 댓글·명언을 이 기기에서 모두 숨김 */
+function confirmBlock(btn, uid, name) {
   triggerHaptic();
-  if (!blockedUids.includes(c.authorUid)) { blockedUsers.push({ uid: c.authorUid, name: c.author || '', at: Date.now() }); saveBlocks(); }
+  const box = btn && btn.closest('.cmenu'); if (!box || !uid) return;
+  box.innerHTML = `<p><b>${escapeHTML(name || '이 사용자')}</b>님을 차단할까요?</p>
+    <div class="cmenu-quote">차단하면 이 사람의 댓글과 명언이<br>더 이상 보이지 않아요.<br>설정 → 신고·차단 관리에서 언제든 해제할 수 있어요.</div>
+    <button type="button" class="cmenu-btn cmenu-danger" onclick="blockAuthor('${escapeHTML(uid)}', this.dataset.n)" data-n="${escapeHTML(name || '')}">🚫 차단하기</button>
+    <button type="button" class="cmenu-btn cmenu-cancel" onclick="closeMemoConfirm()">취소</button>`;
+}
+function blockAuthor(uid, name) {
+  closeMemoConfirm();
+  if (!uid || (authUser && ServerStore.user && ServerStore.user() && ServerStore.user().uid === uid)) return;
+  triggerHaptic();
+  if (!blockedUids.includes(uid)) { blockedUsers.push({ uid, name: name || '', at: Date.now() }); saveBlocks(); }
   commentCache = commentCache.filter(isVisible);
-  if (currentCommentQuote != null) commentCounts[currentCommentQuote] = commentCache.length;
-  renderComments(); renderTopComment();
-  showToast(`${c.author}님의 댓글이\n더 이상 보이지 않아요.`);
+  if (currentCommentQuote != null && commentCache) commentCounts[currentCommentQuote] = commentCache.length;
+  try { if (document.getElementById('commentSheet').classList.contains('open')) renderComments(); } catch (e) { logErr('block/comments', e); }
+  if (typeof boardPosts !== 'undefined') {
+    boardPosts = boardPosts.filter(isVisible);
+    const pv = document.getElementById('postViewer'); if (pv && pv.querySelector(`.pv-slide`) && ![...pv.querySelectorAll('.pv-slide')].some(sl => boardPosts.some(p => p.id === sl.dataset.pid))) closePostViewer(true);
+    try { if (document.getElementById('boardPage').classList.contains('open')) renderBoard(); } catch (e) { logErr('block/board', e); }
+  }
+  renderTopComment();
+  showToast(`${name || '이 사용자'}님을 차단했습니다.\n이 사람의 글이 더 이상 보이지 않아요.`);
 }
 function unblockUser(uid) {
   triggerHaptic();
   const b = blockedUsers.find(x => x.uid === uid);
-  blockedUsers = blockedUsers.filter(x => x.uid !== uid); saveBlocks();
+  blockedUsers = blockedUsers.filter(x => x.uid !== uid); saveBlocks(); boardLoaded = false;
   showToast(`${(b && b.name) || '이 사용자'}님의 차단을 해제했습니다.`); openSettingsModal('blocks'); renderTopComment();
 }
-function unblockAll() { blockedUsers = []; saveBlocks(); showToast('차단을 모두 해제했습니다.'); openSettingsModal(); }
+function unblockAll() { blockedUsers = []; saveBlocks(); boardLoaded = false; showToast('차단을 모두 해제했습니다.'); openSettingsModal(); }
 async function unreportComment(id) {
   triggerHaptic();
   const r = reportedItems.find(x => x.id === id);
-  if (r) { try { await Community.unreport({ id, quoteId: r.quoteId }); } catch (e) {} }
+  if (r) { try { await Community.unreport({ id, quoteId: r.quoteId }); } catch (e) { logErr('unreportComment', e); } }
   reportedItems = reportedItems.filter(x => x.id !== id); lsSet('reportedItems', reportedItems);
   lsSet('reportedIds', lsGet('reportedIds', []).filter(x => x !== id));
   showToast('신고를 취소했어요.\n이 댓글이 다시 보여요.'); openSettingsModal('blocks'); renderTopComment();
 }
-/* v11.95: 다른 사람 댓글을 꾹 누르면 신고 창 (차단 기능은 없앰) */
+/* v11.95: 다른 사람 댓글을 꾹 누르면 신고 창 → v11.175: 차단도 다시 */
 function openCommentMenu(id) {
   const c = findComment(id); if (!c) return;
   const sheet = document.getElementById('commentSheet'); if (!sheet) return;
@@ -4459,6 +4511,7 @@ function showReportMenu(c, id, sheet) {
       <p><b>${escapeHTML(c.author || '익명')}</b>님의 댓글</p>
       <div class="cmenu-quote">${escapeHTML(c.text.length > 60 ? c.text.slice(0, 60) + '…' : c.text)}</div>
       <button type="button" class="cmenu-btn" ${done ? 'disabled' : ''} onclick="reportComment('${id}')">🚨 ${done ? '이미 신고한 댓글이에요' : '신고하기'}</button>
+      ${c.authorUid ? `<button type="button" class="cmenu-btn" onclick="confirmBlock(this, '${escapeHTML(c.authorUid)}', '${escapeHTML((c.author || '').replace(/'/g, ''))}')">🚫 이 사람 차단하기</button>` : ''}
       ${isAdminUser ? `<button type="button" class="cmenu-btn cmenu-admin" onclick="adminDeleteFromSheet('${id}')">🛡 운영자 삭제</button>` : ''}
       <button type="button" class="cmenu-btn cmenu-cancel" onclick="closeMemoConfirm()">취소</button>
     </div></div>`);
@@ -4531,7 +4584,7 @@ async function renderTopComment() {
   } catch (e) { pick = null; }
   if (lab) lab.textContent = pick ? '오늘의 추천 명언' : '가장 많이 공감한 명언';   // v11.140
   /* v11.128: '오늘의 BEST 명언' — 오늘 올라온 글 중 공감이 가장 많은 글 (같으면 최근 글) */
-  if (!pick) try { pick = (await getBoard().latest(20)).filter(isVisible).filter(x => !lsGet('reportedIds', []).includes('post_' + x.id)).filter(x => x.at >= todayStart()).sort((a, b) => b.likes - a.likes || b.at - a.at)[0] || null; } catch (e) {}
+  if (!pick) try { pick = (await getBoard().latest(20)).filter(isVisible).filter(x => !lsGet('reportedIds', []).includes('post_' + x.id)).filter(x => x.at >= todayStart()).sort((a, b) => b.likes - a.likes || b.at - a.at)[0] || null; } catch (e) { logErr('lab', e); }
   topCommentQid = null;
   if (!pick) {
     card.classList.remove('has');
@@ -4585,7 +4638,7 @@ const Auth = {
   async attach(auth, authM) {   // ServerStore.init에서 호출
     this.auth = auth; this.m = authM;
     await this.syncProfile();
-    setTimeout(() => { try { Push.sync(!localStorage.getItem('pushAsked2')); } catch (e) {} }, 2500);   // v11.114: 로그인된 기기는 처음 한 번 알림 권한을 물어 알림 주소 등록
+    setTimeout(() => { try { Push.sync(!localStorage.getItem('pushAsked2')); } catch (e) { logErr('attach', e); } }, 2500);   // v11.114: 로그인된 기기는 처음 한 번 알림 권한을 물어 알림 주소 등록
   },
   user() { return this.auth && this.auth.currentUser; },
   async anon() {   // 익명 로그인이 꺼져 있어도 멈추지 않게
@@ -4627,7 +4680,7 @@ const Auth = {
       const { doc, getDoc, setDoc, serverTimestamp } = ServerStore.fs;
       const nref = doc(ServerStore.db, 'nicknames', nickKey(authUser.name));
       const s = await getDoc(nref); if (!s.exists()) await setDoc(nref, { uid: u.uid, at: serverTimestamp() });
-    } catch (e) {}
+    } catch (e) { logErr('claimNick', e); }
   },
   /* 서버 저장이 실패했던 프로필을 조용히 다시 올림 */
   async pushPendingProfile() {
@@ -4731,10 +4784,10 @@ const Auth = {
     await this.m.signInWithCustomToken(this.auth, r.data.customToken);
   },
   async kakaoLogout() {
-    try { const K = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.KakaoLoginPlugin; if (K && authUser && authUser.provider === 'kakao') await withTimeout(K.goLogout(), 4000, 'kakao/logout-timeout'); } catch (e) {}
+    try { const K = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.KakaoLoginPlugin; if (K && authUser && authUser.provider === 'kakao') await withTimeout(K.goLogout(), 4000, 'kakao/logout-timeout'); } catch (e) { logErr('kakaoLogout', e); }
   },
   async logout() {
-    try { await Push.clear(); } catch (e) {}   // v11.111
+    try { await Push.clear(); } catch (e) { logErr('logout', e); }   // v11.111
     await this.kakaoLogout();
     if (this.auth) { await this.m.signOut(this.auth); await this.anon(); }
     authUser = null; localStorage.removeItem('authUser');
@@ -4754,8 +4807,8 @@ const Auth = {
       }
       if (viaServer) {
         await this.kakaoLogout();
-        try { await this.m.signOut(this.auth); } catch (e) {}
-        try { await this.anon(); } catch (e) {}
+        try { await this.m.signOut(this.auth); } catch (e) { logErr('deleteAccount', e); }
+        try { await this.anon(); } catch (e) { logErr('deleteAccount', e); }
         authUser = null; localStorage.removeItem('authUser'); localStorage.removeItem('nickname');
         return;
       }
@@ -4768,13 +4821,13 @@ const Auth = {
       try {
         const { updateDoc, arrayRemove, increment } = ServerStore.fs;
         const liked = await getDocs(query(collection(ServerStore.db, 'comments'), where('likedBy', 'array-contains', u.uid)));
-        for (const d of liked.docs) { try { await updateDoc(d.ref, { likedBy: arrayRemove(u.uid), likeCount: increment(-1) }); } catch (e) {} }
+        for (const d of liked.docs) { try { await updateDoc(d.ref, { likedBy: arrayRemove(u.uid), likeCount: increment(-1) }); } catch (e) { logErr('deleteAccount', e); } }
         const rep = await getDocs(query(collection(ServerStore.db, 'comments'), where('reportedBy', 'array-contains', u.uid)));
-        for (const d of rep.docs) { try { await updateDoc(d.ref, { reportedBy: arrayRemove(u.uid), reportCount: increment(-1) }); } catch (e) {} }
-      } catch (e) {}
-      try { await deleteDoc(doc(ServerStore.db, 'users', u.uid)); } catch (e) {}
-      try { await deleteDoc(doc(ServerStore.db, 'rate', u.uid)); } catch (e) {}   // v11.122
-      try { if (authUser && authUser.name) await deleteDoc(doc(ServerStore.db, 'nicknames', nickKey(authUser.name))); } catch (e) {}   // 닉네임 다시 쓸 수 있게
+        for (const d of rep.docs) { try { await updateDoc(d.ref, { reportedBy: arrayRemove(u.uid), reportCount: increment(-1) }); } catch (e) { logErr('deleteAccount', e); } }
+      } catch (e) { logErr('deleteAccount', e); }
+      try { await deleteDoc(doc(ServerStore.db, 'users', u.uid)); } catch (e) { logErr('deleteAccount', e); }
+      try { await deleteDoc(doc(ServerStore.db, 'rate', u.uid)); } catch (e) { logErr('deleteAccount', e); }   // v11.122
+      try { if (authUser && authUser.name) await deleteDoc(doc(ServerStore.db, 'nicknames', nickKey(authUser.name))); } catch (e) { logErr('deleteAccount', e); }   // 닉네임 다시 쓸 수 있게
       await this.kakaoLogout();
       try { await this.m.deleteUser(u); }   // 로그인한 지 오래되면 requires-recent-login → 데이터는 이미 지웠으니 로그아웃만
       catch (e) { if (!/requires-recent-login/.test(String(e && e.code))) throw e; try { await this.m.signOut(this.auth); } catch (e2) {} }
@@ -4838,7 +4891,7 @@ async function afterLogin() {
 let loginBusy = false;
 async function ensureServer() {
   if (!hasServerConfig() || isServer()) return true;
-  try { await initCommunity(); } catch (e) {}
+  try { await initCommunity(); } catch (e) { logErr('ensureServer', e); }
   if (isServer()) return true;
   if (!document.getElementById('introGate') || !document.getElementById('intro').classList.contains('gate')) showToast(`서버에 연결하지 못했어요. 인터넷 연결을 확인해 주세요. (${lastServerErr || '연결 실패'})`);
   return false;
@@ -5076,7 +5129,7 @@ function askLogout() {
   showModalElement();
 }
 async function doLogout() {
-  try { await Auth.logout(); } catch (e) {}
+  try { await Auth.logout(); } catch (e) { logErr('doLogout', e); }
   closeModal();
   showToast('로그아웃되었습니다.');
   refreshCommentCounts(); renderTopComment();
@@ -5129,7 +5182,7 @@ const BGM_TRACKS = {   // v11.39: 4곡만 · 192kbps 고음질 (원본에서 다
 };
 const BGM_CREDITS = '새소리: kvgarlic (CC0)<br>그 외: Moodist (Pixabay·CC0)';
 let bgmOn = false;   // v11.123: 배경음악 기능 제거 (켜는 곳 없음)
-try { localStorage.removeItem('bgmOn'); } catch (e) {}
+try { localStorage.removeItem('bgmOn'); } catch (e) { logErr('bgmOn', e); }
 let bgmTrack = BGM_TRACKS[localStorage.getItem('bgmTrack')] ? localStorage.getItem('bgmTrack') : 'fire';
 let bgmVolume = Math.min(100, Math.max(0, parseInt(localStorage.getItem('bgmVolume') || '50') || 50));
 let bgmBuffers = {}, bgmLoadToken = 0;
@@ -5146,7 +5199,7 @@ function noiseBuffer(ctx, seconds, brown) {
 }
 function stopBgmNodes() {
   clearInterval(bgmTimer); bgmTimer = null;
-  bgmNodes.forEach(n => { try { n.stop && n.stop(); } catch (e) {} try { n.disconnect(); } catch (e) {} });
+  bgmNodes.forEach(n => { try { n.stop && n.stop(); } catch (e) { logErr('stopBgmNodes', e); } try { n.disconnect(); } catch (e) { logErr('stopBgmNodes', e); } });
   bgmNodes = [];
   if (bgmAudioEl) { bgmAudioEl.pause(); bgmAudioEl = null; }
 }
@@ -5215,7 +5268,7 @@ function startBgm() {
   try {
     if (!audioCtx) {
       const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false;
-      try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}   // 아이폰 무음 스위치가 켜져 있어도 음악처럼 재생
+      try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { logErr('startBgm', e); }   // 아이폰 무음 스위치가 켜져 있어도 음악처럼 재생
       audioCtx = new AC(); bgmMaster = audioCtx.createGain(); bgmMaster.connect(audioCtx.destination);
     }
     if (audioCtx.state === 'suspended') audioCtx.resume();
@@ -5299,7 +5352,7 @@ const emptyItem = msg => `<div class='modal-list-item' style='cursor:default;jus
 let noticeCache = lsGet('noticeCache', []);
 async function syncNotices(force) {
   if (!force && localStorage.getItem('noticeDay') === kstDay(Date.now())) return;
-  try { noticeCache = await AdminOps.getNotices(); lsSet('noticeCache', noticeCache); localStorage.setItem('noticeDay', kstDay(Date.now())); } catch (e) {}
+  try { noticeCache = await AdminOps.getNotices(); lsSet('noticeCache', noticeCache); localStorage.setItem('noticeDay', kstDay(Date.now())); } catch (e) { logErr('syncNotices', e); }
 }
 const hasNewNotice = () => noticeCache.length > 0 && (noticeCache[0].at || 0) > (+localStorage.getItem('noticeSeenAt') || 0);
 async function openNoticeModal() {
@@ -5502,8 +5555,21 @@ function openContactModal() {
     <div class='modal-list-item' style='cursor:default;display:block;'>
       ${lines.length ? lines.join('<br>') + '<br>' : '문의 채널을 준비하고 있습니다.<br>'}
       <small>궁금하신 점이나 서비스 제안이 있다면 언제든 연락해 주세요.</small>
-    </div>`;
+    </div>
+    ${errLogAll().length ? `<div class='modal-list-item err-box' style='cursor:default;display:block;'>
+      <b>🧾 앱 오류 기록 (${errLogAll().length}건)</b><br>
+      <small>앱이 이상하게 동작했다면, 문의할 때 이 기록을 함께 보내 주세요. 원인을 빨리 찾을 수 있어요.<br>기록에는 오류 내용과 기기 종류만 들어 있어요.</small>
+      <div class='err-btns'>
+        ${emailReady() ? `<a class='err-btn' href="mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('[글자국] 오류 문의')}&body=${encodeURIComponent('어떤 상황에서 문제가 생겼는지 적어 주세요:\n\n\n' + errLogText())}">이메일로 보내기</a>` : ''}
+        <button type='button' class='err-btn' onclick='copyErrLog()'>기록 복사</button>
+        <button type='button' class='err-btn err-btn-sub' onclick='clearErrLog(); openContactModal(); showToast("오류 기록을 지웠습니다.")'>지우기</button>
+      </div></div>` : ''}`;
   showModalElement();
+}
+async function copyErrLog() {   // v11.175
+  const t = errLogText();
+  try { await navigator.clipboard.writeText(t); showToast('오류 기록을 복사했습니다.'); }
+  catch (e) { logErr('copyErrLog', e); showToast('복사하지 못했어요.'); }
 }
 
 /* ===== 설정 (메인 → 배경 / 글씨 하위 화면) ===== */
@@ -5535,6 +5601,7 @@ function settingsMainHTML() {
     <div class="pc-lab">커뮤니티</div>
     <div class="pc-card">
       ${row('💬', '내 댓글 · 명언', "openSettingsModal('comments')")}
+      ${row('🚫', '신고·차단 관리', "openSettingsModal('blocks')", blockedUsers.length ? `차단 ${blockedUsers.length}명` : '')}
       ${isAdminUser || (ADMIN_BUILD && authUser) ? row('🛡', '운영자 관리', "openSettingsModal('admin')", isAdminUser ? '' : '등록 필요') : ''}
     </div>
     <div class="pc-lab">도움말</div>
@@ -5671,7 +5738,7 @@ const AdminOps = {
 async function syncBadWords() {
   const today = kstDay(Date.now());
   if (isServer() && localStorage.getItem('badWordsDay') === today) return;
-  try { BAD_EXTRA = (await AdminOps.getWords()).map(w => String(w).toLowerCase()); localStorage.setItem('badWordsExtra', JSON.stringify(BAD_EXTRA)); localStorage.setItem('badWordsDay', today); } catch (e) {}
+  try { BAD_EXTRA = (await AdminOps.getWords()).map(w => String(w).toLowerCase()); localStorage.setItem('badWordsExtra', JSON.stringify(BAD_EXTRA)); localStorage.setItem('badWordsDay', today); } catch (e) { logErr('today', e); }
 }
 let adminTab = 'today', adminData = {};
 const ADMIN_TABS = [['today', '📊 오늘'], ['recent', '🆕 최근 글'], ['reports', '🚨 신고'], ['mutes', '🔇 글쓰기 정지'], ['notice', '📢 공지'], ['words', '🚫 금칙어'], ['pick', '📌 추천'], ['logs', '📜 기록']];   // v11.152: 최근 글·글쓰기 정지·공지 추가
@@ -5878,7 +5945,7 @@ function settingsBlocksHTML() {
     <div class="settings-section-label">신고한 댓글 ${rp.length ? `(${rp.length})` : ''}</div>
     <div class="settings-group block-list">${rp.length ? rp.map(r => `<div class="block-row"><span class="block-text"><b>${escapeHTML(r.author || '익명')}</b><br>${escapeHTML(r.text.length > 50 ? r.text.slice(0, 50) + '…' : r.text)}</span><button type="button" class="block-undo" onclick="unreportComment('${escapeHTML(r.id)}')">신고 취소</button></div>`).join('')
       : '<div class="block-empty">신고한 댓글이 없어요.</div>'}</div>
-    <div class="settings-hint">다른 사람의 댓글을 꾹 누르면<br>신고하거나 차단할 수 있어요.<br>해제하면 그 댓글과 사용자가 다시 보여요.</div>`;
+    <div class="settings-hint">다른 사람의 댓글이나 명언을 꾹 누르면<br>신고하거나 차단할 수 있어요.<br>차단을 해제하면 그 사람의 글이 다시 보여요.</div>`;
 }
 function settingsCommentsHTML() {
   if (actTab === 'replied') actTab = 'mine';
@@ -5916,7 +5983,7 @@ async function loadMyActivity() {
     actData.posts = (pa.mine || []).slice().sort(byAt);   // v11.169: 내가 쓴 명언은 따로
     actData.mine = (actData.mine || []).sort(byAt);
     actData.liked = (actData.liked || []).concat(pa.liked).sort(byAt);
-  } catch (e) {}
+  } catch (e) { logErr('loadMyActivity', e); }
   const el = document.getElementById('actList'); if (el && settingsPage === 'comments') el.innerHTML = actListHTML();
 }
 function goActComment(qid) {
@@ -5929,7 +5996,7 @@ function goActComment(qid) {
 /* v11.116: 배경은 작은 미리보기 그림으로 고르고, 이름은 그림 아래에 */
 function bgThumbStyle(k) {
   if (k === 'image') {
-    let u = ''; try { const sl = document.querySelectorAll('.quote-slide')[currentSlideIndex()]; const q = sl && getQuote(+sl.dataset.qid); u = q ? bgOf(q) : ''; } catch (e) {}
+    let u = ''; try { const sl = document.querySelectorAll('.quote-slide')[currentSlideIndex()]; const q = sl && getQuote(+sl.dataset.qid); u = q ? bgOf(q) : ''; } catch (e) { logErr('bgThumbStyle', e); }
     if (!u) { const q = baseQuotes[0]; u = q ? bgOf(q) : ''; }
     return `background:linear-gradient(rgba(0,0,0,.28),rgba(0,0,0,.28))${u ? `,url('${u}') center/cover` : ''},${FALLBACK_GRADIENT}`;
   }
@@ -6181,7 +6248,7 @@ async function drawWatermark(ctx, W, H, k, style, solid) {
   const pad = Math.round(16 * k), size = Math.round(18 * k);
   const name = '글자국', fpx = Math.round(10.5 * k);
   const font = `700 ${fpx}px 'Gowun Batang', serif`;
-  try { await document.fonts.load(font, name); } catch (e) {}
+  try { await document.fonts.load(font, name); } catch (e) { logErr('font', e); }
   ctx.save();
   ctx.font = font; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
   const right = W - inset - pad, cy = H - inset - pad - size / 2;
@@ -6201,7 +6268,7 @@ async function drawWatermark(ctx, W, H, k, style, solid) {
       ctx.arcTo(x, y + size, x, y, r); ctx.arcTo(x, y, x + size, y, r); ctx.closePath();
       ctx.fillStyle = '#fbfaf6'; ctx.fill(); ctx.shadowColor = 'transparent'; ctx.clip();
       ctx.drawImage(img, x, y, size, size);
-    } catch (e) {}
+    } catch (e) { logErr('icon', e); }
   }
   ctx.restore();
 }
@@ -6220,7 +6287,7 @@ async function makeQuotePNG(q) {
   if (style === 'image') {
     ctx.fillStyle = diagGradient(ctx, W, H, [[0, '#1e293b'], [1, '#0f172a']]); ctx.fillRect(0, 0, W, H);
     const u = bgOf(q);
-    if (u) { try { drawCover(ctx, await loadImg(u + '&cors=1', true), W, H); } catch (e) {} }
+    if (u) { try { drawCover(ctx, await loadImg(u + '&cors=1', true), W, H); } catch (e) { logErr('lineH', e); } }
     const ov = ctx.createLinearGradient(0, 0, 0, H);
     ov.addColorStop(0, 'rgba(0,0,0,.35)'); ov.addColorStop(.45, 'rgba(0,0,0,.12)'); ov.addColorStop(1, 'rgba(0,0,0,.5)');
     ctx.fillStyle = ov; ctx.fillRect(0, 0, W, H);
@@ -6257,7 +6324,7 @@ async function makeQuotePNG(q) {
     ctx.fillStyle = (getComputedStyle(document.documentElement).getPropertyValue('--frame') || '').trim() || '#3b342e'; ctx.fillRect(0, 0, W, Math.round(25 * k));
     const sh = ctx.createLinearGradient(0, 25 * k, 0, 32 * k); sh.addColorStop(0, 'rgba(0,0,0,.12)'); sh.addColorStop(1, 'rgba(0,0,0,0)');
     ctx.fillStyle = sh; ctx.fillRect(0, 25 * k, W, 7 * k);
-    try { const coil = await loadImg(COIL_SVG); for (let x = 10 * k; x < W - 10 * k - 1; x += 30 * k) ctx.drawImage(coil, x, 0, 30 * k, 70 * k); } catch (e) {}
+    try { const coil = await loadImg(COIL_SVG); for (let x = 10 * k; x < W - 10 * k - 1; x += 30 * k) ctx.drawImage(coil, x, 0, 30 * k, 70 * k); } catch (e) { logErr('lineH', e); }
   } else if (style === 'gradient') {
     const g = GRADIENTS[L.gradient];
     ctx.fillStyle = g.base; ctx.fillRect(0, 0, W, H);
@@ -6277,7 +6344,7 @@ async function makeQuotePNG(q) {
   const qFont = `${weightOf(f)} ${fontPx}px ${f.family}`;
   const aPx = Math.round(.92 * 16 * k);
   const aFont = `600 ${aPx}px 'Pretendard Variable', Pretendard, sans-serif`;
-  try { await Promise.all([document.fonts.load(qFont, q.text), document.fonts.load(aFont, q.author)]); } catch (e) {}
+  try { await Promise.all([document.fonts.load(qFont, q.text), document.fonts.load(aFont, q.author)]); } catch (e) { logErr('aFont', e); }
   ctx.font = qFont;
   const lines = wrapLines(ctx, q.text, W * .76);
   const ruled = style === 'notepad' || style === 'oldpaper' || style === 'spring';
@@ -6301,7 +6368,7 @@ async function makeQuotePNG(q) {
         ctx.restore();
       }
     }
-  } catch (e) {}
+  } catch (e) { logErr('blockH', e); }
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   ctx.fillStyle = L.color;
   if (style === 'image') { ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 24; ctx.shadowOffsetY = 4; }
@@ -6539,7 +6606,7 @@ const ServerBoard = {
       tx.update(ref, { reportCount: (d.reportCount || 0) + 1, reportedBy: arrayUnion(this.uid) });
     });
     if (already) throw Object.assign(new Error('already'), { code: 'already' });
-    try { await addDoc(collection(this.db, 'reports'), { commentId: 'post_' + pp.id, postId: pp.id, quoteId: 0, text: pp.text.slice(0, 200), uid: this.uid, at: serverTimestamp() }); } catch (e) {}
+    try { await addDoc(collection(this.db, 'reports'), { commentId: 'post_' + pp.id, postId: pp.id, quoteId: 0, text: pp.text.slice(0, 200), uid: this.uid, at: serverTimestamp() }); } catch (e) { logErr('report', e); }
   },
   async adminDelete(pp) { return this.remove(pp); }
 };
@@ -6574,7 +6641,7 @@ function closeBoardIntro() {
 /* v11.122: 요금 줄이기 — 게시글은 최신 20개씩, 댓글 수는 화면에 받은 글만 하나씩 셈 (전에는 모든 글귀·게시글의 기록을 통째로 읽음) */
 let boardLimit = 20, boardHasMore = false;
 function startBoardWatch() {
-  if (boardUnsub) { try { boardUnsub(); } catch (e) {} boardUnsub = null; }
+  if (boardUnsub) { try { boardUnsub(); } catch (e) { logErr('startBoardWatch', e); } boardUnsub = null; }
   try {
     boardUnsub = getBoard().watch((list, err, size) => {
       if (!list) { boardErr = true; console.warn('[글자국] 게시판 불러오기 실패', err && err.code); renderBoard(); return; }
@@ -6595,7 +6662,7 @@ function loadMorePosts() {
 function closeBoard() {
   closeBoardCompose(); closeMemoConfirm(); closePostViewer(true);
   document.getElementById('boardPage').classList.remove('open');
-  if (boardUnsub) { try { boardUnsub(); } catch (e) {} boardUnsub = null; }
+  if (boardUnsub) { try { boardUnsub(); } catch (e) { logErr('closeBoard', e); } boardUnsub = null; }
   renderTopComment();
 }
 function setBoardSort(k) { if (k === boardSort) return; triggerHaptic(); boardSort = k; renderBoard(); document.getElementById('boardList').scrollTop = 0; }
@@ -6605,7 +6672,7 @@ const VIEW_ICON = { two: '<svg viewBox="0 0 24 24" width="18" height="18" aria-h
   one: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="17" height="7" rx="1.6"/></svg>' };
 function toggleBoardView() {
   triggerHaptic(); boardView = boardView === 'two' ? 'one' : 'two';
-  try { localStorage.setItem('boardView', boardView); } catch (e) {}
+  try { localStorage.setItem('boardView', boardView); } catch (e) { logErr('toggleBoardView', e); }
   renderBoard(); const b = document.getElementById('boardList'); if (b) b.scrollTop = 0;
 }
 function renderBoard() {
@@ -6679,7 +6746,7 @@ function closePostViewer(now) {
 }
 async function openPostComments(id) {
   let pp = findPost(id);
-  if (!pp) { try { pp = await getBoard().get(id); } catch (e) {} if (!pp) { showToast('삭제된 명언이에요.'); return; } boardPosts = boardPosts.filter(x => x.id !== id).concat(pp); }
+  if (!pp) { try { pp = await getBoard().get(id); } catch (e) { logErr('openPostComments', e); } if (!pp) { showToast('삭제된 명언이에요.'); return; } boardPosts = boardPosts.filter(x => x.id !== id).concat(pp); }
   /* v11.126: 슬라이드 보기에서 댓글을 열면 명언은 위에 그대로 보이고, 댓글 창은 아래 절반에서 열림 (위쪽 명언 상자 없음) */
   const pv = document.getElementById('postViewer');
   if (pv) {
@@ -6710,7 +6777,7 @@ async function postedToday() {
     const d = await withTimeout(getDoc(doc(ServerStore.db, 'postDay', ServerStore.uid)), 6000, 'firestore/timeout');
     const last = d.exists() && d.data().last && d.data().last.toMillis ? d.data().last.toMillis() : 0;
     if (last && kstDay(last) === today) { lsSet('postDay', today); return true; }
-  } catch (e) {}
+  } catch (e) { logErr('today', e); }
   return false;
 }
 async function openBoardCompose(editId) {
@@ -6743,7 +6810,7 @@ async function openBoardCompose(editId) {
   const t = document.getElementById('bpText');
   if (pp) { t.value = pp.text; document.getElementById('bpNote').value = pp.note || ''; if (pp.note) showNoteField(true); }
   onBoardInput();
-  setTimeout(() => { t.focus(); const n = t.value.length; try { t.setSelectionRange(n, n); } catch (e) {} }, 120);
+  setTimeout(() => { t.focus(); const n = t.value.length; try { t.setSelectionRange(n, n); } catch (e) { logErr('title', e); } }, 120);
 }
 function showNoteField(quiet) {
   const w = document.getElementById('bpNoteWrap'); if (!w) return;
@@ -6798,7 +6865,7 @@ async function submitPost() {
   { const lim = postLimitMsg(); if (lim) { showToast(lim); return; } }
   if (!localStorage.getItem('communityTermsAgreed') && !(await askTerms())) return;
   let nick = getNickname();
-  if (!nick) { nick = await askNickname(); if (!nick) return; if (authUser) { try { await Auth.saveProfile(nick, authUser.avatar || '🌿', authUser.photo || '', authUser.photoThumb || ''); } catch (e) {} } }
+  if (!nick) { nick = await askNickname(); if (!nick) return; if (authUser) { try { await Auth.saveProfile(nick, authUser.avatar || '🌿', authUser.photo || '', authUser.photoThumb || ''); } catch (e) { logErr('nick', e); } } }
   boardSending = true; onBoardInput();
   try {
     await B.add(text, nick, by, note);
@@ -6806,8 +6873,8 @@ async function submitPost() {
     notePost(); triggerHaptic(); closeBoardCompose();
     boardSort = 'recent'; renderBoard(); document.getElementById('boardList').scrollTop = 0;
     showToast('명언이 등록되었어요 📝');
-    try { localStorage.setItem('boardFirstPostDone', '1'); } catch (e) {}   // v11.155: 첫 글을 올린 뒤에는 '하루 한 번' 안내를 숨김
-    if (!localStorage.getItem('pushAsked')) { try { localStorage.setItem('pushAsked', '1'); } catch (e) {} setTimeout(() => Push.sync(true), 1200); }
+    try { localStorage.setItem('boardFirstPostDone', '1'); } catch (e) { logErr('nick', e); }   // v11.155: 첫 글을 올린 뒤에는 '하루 한 번' 안내를 숨김
+    if (!localStorage.getItem('pushAsked')) { try { localStorage.setItem('pushAsked', '1'); } catch (e) { logErr('nick', e); } setTimeout(() => Push.sync(true), 1200); }
   } catch (e) { const mm = /permission/i.test(errCode(e)) ? await mutedMsg() : ''; if (mm) { showToast(mm); boardSending = false; onBoardInput(); return; } showToast(/permission/i.test(errCode(e)) ? (await postedToday() ? DAILY_MSG : '글은 10초에 한 번 남길 수 있어요.\n잠시 후 다시 남겨 주세요.') : '등록하지 못했어요.\n잠시 후 다시 시도해 주세요.'); }
   boardSending = false; onBoardInput();
 }
@@ -6834,12 +6901,13 @@ async function deletePost(id, asAdmin) {
   try { await (asAdmin ? getBoard().adminDelete(pp) : getBoard().remove(pp)); boardPosts = boardPosts.filter(x => x.id !== id); renderBoard(); showToast(asAdmin ? '운영자 권한으로 삭제했어요.' : '명언을 삭제했어요.'); }
   catch (e) { showToast(`삭제하지 못했어요. (${errCode(e)})`); }
 }
-function openPostMenu(id) {   // 남의 글 길게 누르기 → 신고
+function openPostMenu(id) {   // 남의 글 길게 누르기 → 신고 · 차단(v11.175)
   const pp = findPost(id); if (!pp || pp.mine) return;
   const done = pp.reportedByMe || lsGet('reportedIds', []).includes('post_' + id);
   boardMenu(`<p><b>${escapeHTML(pp.author || '익명')}</b>님의 명언</p>
     <div class="cmenu-quote">${escapeHTML(pp.text.length > 60 ? pp.text.slice(0, 60) + '…' : pp.text)}</div>
     <button type="button" class="cmenu-btn" ${done ? 'disabled' : ''} onclick="reportPost('${id}')">🚨 ${done ? '이미 신고한 명언이에요' : '신고하기'}</button>
+    ${pp.authorUid ? `<button type="button" class="cmenu-btn" onclick="confirmBlock(this, '${escapeHTML(pp.authorUid)}', '${escapeHTML((pp.author || '').replace(/'/g, ''))}')">🚫 이 사람 차단하기</button>` : ''}
     ${isAdminUser ? `<button type="button" class="cmenu-btn cmenu-admin" onclick="adminSetPick('${id}')">📌 오늘의 추천으로 고정</button><button type="button" class="cmenu-btn cmenu-admin" onclick="deletePost('${id}', true)">🛡 운영자 삭제</button>` : ''}
     <button type="button" class="cmenu-btn cmenu-cancel" onclick="closeMemoConfirm()">취소</button>`);
 }
@@ -6872,7 +6940,7 @@ function notifyServer(kind, id) {
   try {
     const fns = ServerStore.fnM.getFunctions(ServerStore.app, 'asia-northeast3');
     ServerStore.fnM.httpsCallable(fns, 'notify')({ kind, id }).catch(e => console.warn('[글자국] 알림 보내기 실패', e && e.code));
-  } catch (e) {}
+  } catch (e) { logErr('notifyServer', e); }
 }
 function openPostFromPush(pid) {
   if (!pid) return;
@@ -6888,12 +6956,12 @@ const Push = {
   ready: false, token: '',
   async init() {
     const FM = getFM(); if (!FM || this.ready) return; this.ready = true;
-    try { await FM.createChannel({ id: 'comment_alerts', name: '댓글 알림', description: '내 댓글에 달린 답글과 공감', importance: 4, sound: 'geuljaguk_chime', vibration: true, visibility: 1 }); } catch (e) {}
+    try { await FM.createChannel({ id: 'comment_alerts', name: '댓글 알림', description: '내 댓글에 달린 답글과 공감', importance: 4, sound: 'geuljaguk_chime', vibration: true, visibility: 1 }); } catch (e) { logErr('init', e); }
     try {
       FM.addListener('tokenReceived', e => { if (e && e.token) { this.token = e.token; this.save(); } });
       FM.addListener('notificationReceived', e => { const n = (e && e.notification) || {}; if (n.title) showToast(n.body ? `${n.title}\n${n.body}` : n.title); });
       FM.addListener('notificationActionPerformed', e => { const d = (e && e.notification && e.notification.data) || {}; const q = String(d.qid || ''); if (q.startsWith('p_')) openPostFromPush(q.slice(2)); else openCommentFromPush(+q, d.type === 'reply' ? d.cid : ''); });
-    } catch (e) {}
+    } catch (e) { logErr('init', e); }
   },
   me() { const u = Auth.user && Auth.user(); return u && !u.isAnonymous ? u : null; },
   /* askPerm: 처음 댓글을 쓴 뒤에만 권한을 물어봄 (로그인 때는 이미 허용된 경우에만 토큰 등록) */
@@ -6903,7 +6971,7 @@ const Push = {
     if (isCommentPushOn) {
       try {
         let p = await FM.checkPermissions();
-        if (p.receive !== 'granted' && askPerm) { try { localStorage.setItem('pushAsked2', '1'); } catch (e) {} p = await FM.requestPermissions(); }
+        if (p.receive !== 'granted' && askPerm) { try { localStorage.setItem('pushAsked2', '1'); } catch (e) { logErr('sync', e); } p = await FM.requestPermissions(); }
         if (p.receive !== 'granted') return;
         const t = await FM.getToken(); this.token = (t && t.token) || '';
       } catch (e) { return; }
@@ -6916,18 +6984,18 @@ const Push = {
   },
   async clear() {   // 로그아웃: 이 기기로 더 보내지 않게
     const u = this.me(); if (!u || !isServer()) return;
-    try { const { doc, deleteDoc } = ServerStore.fs; await withTimeout(deleteDoc(doc(ServerStore.db, 'pushTokens', u.uid)), 4000, 'push/timeout'); } catch (e) {}
+    try { const { doc, deleteDoc } = ServerStore.fs; await withTimeout(deleteDoc(doc(ServerStore.db, 'pushTokens', u.uid)), 4000, 'push/timeout'); } catch (e) { logErr('clear', e); }
   }
 };
 function openCommentFromPush(qid, replyParent) {
   if (!qid || !getQuote(qid)) return;
   openQuoteFromOutside(qid);
   const wait = () => { const intro = document.getElementById('intro'); return intro && !intro.classList.contains('gone') ? 2100 : 800; };
-  setTimeout(() => { try { if (!needGate()) { if (replyParent) { openReplies.add(replyParent); focusReplyOf = replyParent; } openComments(qid); } } catch (e) {} }, wait());
+  setTimeout(() => { try { if (!needGate()) { if (replyParent) { openReplies.add(replyParent); focusReplyOf = replyParent; } openComments(qid); } } catch (e) { logErr('wait', e); } }, wait());
 }
 async function toggleCommentPush() {
   isCommentPushOn = !isCommentPushOn;
-  try { localStorage.setItem('commentPush', isCommentPushOn); } catch (e) {}
+  try { localStorage.setItem('commentPush', isCommentPushOn); } catch (e) { logErr('toggleCommentPush', e); }
   triggerHaptic();
   openSettingsModal('noti');
   showToast(isCommentPushOn ? '댓글 알림이 켜졌습니다' : '댓글 알림이 꺼졌습니다');
@@ -6935,7 +7003,7 @@ async function toggleCommentPush() {
 }
 /* 앱이 설치된 사람이 링크를 열면(딥링크) 그 명언으로 바로 이동 */
 function handleDeepLink(url) {
-  try { const u = new URL(url), m = u.pathname.match(/\/q\/(\d+)/); const id = +(u.searchParams.get('s') || (m && m[1])); if (id && getQuote(id)) openQuoteFromOutside(id); } catch (e) {}
+  try { const u = new URL(url), m = u.pathname.match(/\/q\/(\d+)/); const id = +(u.searchParams.get('s') || (m && m[1])); if (id && getQuote(id)) openQuoteFromOutside(id); } catch (e) { logErr('handleDeepLink', e); }
 }
 if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App) {
   window.Capacitor.Plugins.App.addListener('appUrlOpen', ev => handleDeepLink(ev.url));
@@ -6976,7 +7044,7 @@ function showToast(msg) {
 if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App) {
   window.Capacitor.Plugins.App.addListener('appStateChange', ({ isActive }) => {
     if (!audioCtx) return;
-    try { if (!isActive) audioCtx.suspend(); else if (bgmOn && bgmPlaying) audioCtx.resume(); } catch (e) {}
+    try { if (!isActive) audioCtx.suspend(); else if (bgmOn && bgmPlaying) audioCtx.resume(); } catch (e) { logErr('showToast', e); }
   });
 }
 /* v11.56: 키보드 높이 계산 — 레이아웃이 줄어들지 않는 기기(iOS, 안드로이드 15 전체 화면)에서 입력칸이 키보드에 가리지 않게 */
@@ -7037,6 +7105,32 @@ if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App
   });
 }
 
+/* v11.173: 15분 넘게 백그라운드에 있다가 돌아오면 열린 창을 닫고 첫 화면으로 — 글을 쓰던 중이면 그대로 둠 */
+const RESUME_RESET_MS = 15 * 60 * 1000;
+let hiddenAt = 0;
+function resetToHomeAfterAway() {
+  const intro = document.getElementById('intro');
+  if (intro && !intro.classList.contains('gone')) return;   // 첫 실행 안내·로그인 화면은 그대로
+  if (document.getElementById('termsSheet') || document.getElementById('bpCompose') || document.querySelector('.coach-skip')) return;
+  const typing = [...document.querySelectorAll('textarea, input[type=text], input[type=email], input:not([type])')].some(el => el.value && el.value.trim() && el.offsetParent !== null && el.id !== 'searchInput' && !el.closest('#modalSearch'));
+  if (typing) return;   // 메모·댓글·닉네임 등 쓰던 글이 있으면 건드리지 않음
+  try {
+    closeCatPicker(); closeMemoConfirm(); closeColorPicker();
+    if (document.getElementById('infoModal').classList.contains('show')) closeModal();
+    if (document.getElementById('commentSheet').classList.contains('open')) closeComments();
+    if (document.getElementById('boardPage').classList.contains('open')) closeBoard();
+    if (document.getElementById('settingsPanel').classList.contains('open')) closeSettingsPanel();
+    if (typeof closeOpenGuides === 'function') closeOpenGuides();
+    const ac = document.getElementById('appContainer');
+    if (ac && ac.scrollTop > 40) scrollToHome();
+  } catch (e) { console.warn('[글자국] 첫 화면으로 돌아가기 실패', e); }
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { hiddenAt = Date.now(); return; }
+  if (hiddenAt && Date.now() - hiddenAt >= RESUME_RESET_MS) resetToHomeAfterAway();
+  hiddenAt = 0;
+});
+
 /* ===== 초기화 ===== */
 const PAPER_SVG = "<svg xmlns='http://www.w3.org/2000/svg' width='600' height='900'><filter id='f' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='0.009 0.013' numOctaves='5' seed='11' result='n'/><feDiffuseLighting in='n' lighting-color='#ffffff' surfaceScale='7'><feDistantLight azimuth='225' elevation='68'/></feDiffuseLighting><feComponentTransfer><feFuncR type='linear' slope='1.12'/><feFuncG type='linear' slope='1.12'/><feFuncB type='linear' slope='1.12'/></feComponentTransfer></filter><rect width='100%' height='100%' filter='url(#f)'/></svg>";
 document.documentElement.style.setProperty('--paper-crumple', 'url("data:image/svg+xml,' + encodeURIComponent(PAPER_SVG) + '")');
@@ -7060,7 +7154,7 @@ if (!shareViewMode) {
   if (isNotificationEnabled) scheduleDailyNotifications(false);   // 이미 허용된 경우에만 30일치 갱신 (팝업 없음)
   if (shareViewId && isNativeApp()) handleDeepLink(location.href);
   /* v11.90: 앱이 링크로 처음 실행된 경우 그 글귀로 */
-  try { const A = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App; if (A && A.getLaunchUrl) A.getLaunchUrl().then(r => { if (r && r.url) handleDeepLink(r.url); }).catch(() => {}); } catch (e) {}
+  try { const A = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App; if (A && A.getLaunchUrl) A.getLaunchUrl().then(r => { if (r && r.url) handleDeepLink(r.url); }).catch(() => {}); } catch (e) { logErr('PAPER_SVG', e); }
 }
 
 /* ===== v11.66: 로그인해야 들어갈 수 있음 — 시작 화면(로고·이름·문장) 아래에 로그인 버튼 ===== */
@@ -7230,7 +7324,7 @@ function openWelcomeGuide() {
     <div class="wg-more">더 자세한 내용은 설정 → 이용 팁에 있어요.</div>
     <button type="button" class="share-option-btn primary wg-start" onclick="closeModal()">시작하기</button>`;
   showModalElement();
-  try { localStorage.setItem('welcomeGuideSeen', '1'); } catch (e) {}
+  try { localStorage.setItem('welcomeGuideSeen', '1'); } catch (e) { logErr('openWelcomeGuide', e); }
 }
 function toggleGateEmail() {
   triggerHaptic();
@@ -7246,7 +7340,7 @@ function showGate() {
   intro.classList.remove('gone', 'hide', 'gate-email-open');
   intro.classList.add('gate', 'cover-look');
   renderGate();
-  try { document.getElementById('appContainer').scrollTop = 0; } catch (e) {}
+  try { document.getElementById('appContainer').scrollTop = 0; } catch (e) { logErr('intro', e); }
 }
 function hideGate() {
   if (pendingQuoteId) { const id = pendingQuoteId; pendingQuoteId = null; setTimeout(() => scrollToQuote(id), 900); }
@@ -7260,7 +7354,7 @@ function enterAfterLogin() {
   if (needProfile()) { showGate(); return; }   // v11.69: 닉네임·사진을 정하는 화면으로
   const fromGate = hideGate();
   if (fromGate) applyFirstLoginLook();
-  setTimeout(() => { try { Push.sync(!localStorage.getItem('pushAsked2')); } catch (e) {} }, 1500);
+  setTimeout(() => { try { Push.sync(!localStorage.getItem('pushAsked2')); } catch (e) { logErr('fromGate', e); } }, 1500);
   if (!fromGate) openSettingsModal('main');
 }
 /* v11.111: 계정마다 첫 로그인 후 한 번은 기본 모양(사진 배경·나눔명조·흰 글씨)으로 시작 */
@@ -7273,7 +7367,7 @@ function applyFirstLoginLook() {
     localStorage.setItem('bgStyleMode', 'image'); localStorage.setItem('appFont', 'myeongjo'); localStorage.setItem('quoteTextColor', '#ffffff'); localStorage.setItem('fontScale', '100');
     applyFontClass();
     applyVisualSettings();
-  } catch (e) {}
+  } catch (e) { logErr('applyFirstLoginLook', e); }
 }
 
 /* v11.40: 시작 화면 — 아이콘은 홈 아이콘을 그대로 쓰고, 최소 1초 보여준 뒤 홈으로 */
@@ -7309,7 +7403,7 @@ function showIntroThen(fn, msg) {
   intro.querySelectorAll('img,.in-name,.in-line').forEach(e => { e.style.animation = 'none'; void e.offsetWidth; e.style.animation = ''; });
   requestAnimationFrame(() => {
     intro.classList.remove('hide');
-    setTimeout(() => { try { fn(); } catch (e) {} }, 120);   // 시작 화면 뒤에서 미리 글귀로 이동
+    setTimeout(() => { try { fn(); } catch (e) { logErr('lineEl', e); } }, 120);   // 시작 화면 뒤에서 미리 글귀로 이동
     setTimeout(() => {
       window.__introHideAt = performance.now();
       intro.classList.add('hide');

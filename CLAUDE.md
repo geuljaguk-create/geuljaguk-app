@@ -18,6 +18,13 @@
 - App Check(Play Integrity)는 앱에 들어가 있지만 Firebase 콘솔에서 '적용'은 꺼 둔다. 켜면 스토어 설치본이 아닌 APK(테스트용·GitHub 빌드)는 서버 접속이 막힌다.
 - `firebase/deploy-windows.bat`는 반드시 CRLF 줄바꿈 유지(.gitattributes). 파이썬 등으로 고칠 때 LF로 바뀌면 윈도우에서 명령이 깨진다. zip을 보내기 전 `file`로 'CRLF line terminators' 확인.
 
+## 반복 작업은 스크립트로 (2026-12-04) — 순서를 손으로 다시 짜지 말 것
+- 출시용 AAB: `GJ_KEYSTORE_PASSWORD='(사용자에게 받기)' bash tools/release/aab.sh` → 점검·versionCode+1·빌드·서명 확인·커밋까지. 결과 `out/글자국-v1.0-<번호>-출시용.aab`. 출시 노트는 CHANGELOG에서 지난 AAB 이후 내용으로 `<ko-KR>` 형식.
+- 테스트 APK 둘: `bash tools/release/test_apk.sh` → `out/글자국-v1.0-test<번호>-{사용자용,운영자용}.apk`.
+- 미리보기: `bash tools/release/preview.sh` → 그다음 get_artifact로 version 확인 후 publish_files(slug f896c03a-0822-46bb-96c1-3c6a0d7bdd91, mode patch, as index.html, path out/preview/index.html).
+- Firebase zip: `bash tools/release/firebase_zip.sh` (명언이 바뀌었으면 `--full`).
+- 점검을 건너뛰어야 할 때만 `SKIP_QA=1`.
+
 ## 작업 방식 (2026-11-28 사용자 지시 — 속도)
 - APK·HTML·Firebase zip은 **요청할 때만** 만든다. 서버·웹이 바뀌면 "재배포 필요"만 알리고, zip은 재배포 직전 요청 시 한 번.
 - 점검: 문구·색만 바꾼 경우 `python3 tools/smoke_test.py`만. 기능·화면 구조를 바꾼 경우에만 전체 기능 점검(Playwright 시나리오).
