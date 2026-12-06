@@ -1062,6 +1062,28 @@ body.kb-open .comment-sheet.open{bottom:var(--kb,0px);height:calc(100dvh - var(-
 
 
 
+
+/* v11.183: 명언 제작소 — 책 속표지 카드 */
+#boardList.book-wall .nw-grid{gap:22px 12px;padding-bottom:12px;align-items:stretch}
+#boardList.book-wall.one-col .nw-grid{gap:24px}
+#boardList .bp-card.bk-card{position:relative;margin:0;border:0;background:#fffdf7;border-radius:6px;padding:20px 14px 14px;min-height:150px;display:flex;flex-direction:column;align-items:center;text-align:center;
+  box-shadow:0 1px 0 #d8cfc2,0 8px 20px rgba(60,40,20,.10);cursor:pointer}
+#boardList .bp-card.bk-card:before{content:'';position:absolute;inset:7px;border:1px solid #dccdb8;border-radius:3px;pointer-events:none}
+.bk-text{flex:1;display:flex;align-items:center;justify-content:center;font-family:'Nanum Myeongjo',serif;font-weight:800;font-size:1rem;line-height:1.6;color:#2a211b;word-break:keep-all;overflow-wrap:anywhere;padding:4px 2px}
+.bk-by{margin-top:10px;font-family:'Gowun Batang',serif;font-weight:700;font-size:.8rem;color:#2a211b;border-bottom:1.2px solid #2a211b;padding:0 8px 2px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bk-story{margin-top:6px;font-size:.72rem;color:#9a7b5e}
+.bk-time{align-self:flex-start;margin-top:8px;font-size:.7rem;color:#a2968b;padding-left:2px}
+.bk-seal{position:absolute;right:10px;bottom:-12px;width:34px;height:34px;border-radius:50%!important;border:2px solid #a0442c;background:#fbf2ec;display:flex;align-items:center;justify-content:center;font-size:1rem;transform:rotate(-8deg);overflow:hidden;z-index:1}
+.bk-seal img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.bk-seal>*{border-radius:50%!important}
+#boardList.one-col .bp-card.bk-card{padding:24px 22px 16px;min-height:0}
+#boardList.one-col .bk-text{font-size:1.18rem;line-height:1.65}
+#boardList.one-col .bk-by{font-size:.9rem;margin-top:12px}
+#boardList.one-col .bk-story{font-size:.8rem}
+#boardList.one-col .bk-time{font-size:.78rem}
+#boardList.one-col .bk-seal{width:42px;height:42px;font-size:1.2rem;right:16px;bottom:-14px}
+#boardList .bp-card.bk-card .nw-mine,#boardList .bp-card.bk-card .nw-rep{top:12px;left:13px;z-index:1}
+#boardList .bp-card.bk-card .nw-more{top:8px;right:8px;z-index:1}
 /* v11.180: 알림 시간 — 큰 글씨 목록 + 휠 */
 .nt2 .nt-row{padding:12px 2px;gap:12px}
 .nt2 .nt-ic{font-size:1.25rem}
@@ -1958,7 +1980,7 @@ button,[role="button"],[role="tab"],.modal-list-item,.act-item,.avatar-opt{trans
 <script>
 /* ===== v11.175: 오류 기록 — 그냥 넘기던 오류를 이 기기에 최근 30개까지 남김 (같은 오류는 횟수만 늘림)
    설정 → 문의사항에서 '오류 기록'을 복사·이메일로 보낼 수 있음. 서버로는 보내지 않음(사용자가 직접 보낼 때만) ===== */
-const ERR_KEY = 'errLog', ERR_MAX = 30, APP_BUILD = 'v11.182';
+const ERR_KEY = 'errLog', ERR_MAX = 30, APP_BUILD = 'v11.183';
 let errLogMem = null, errSaveTimer = null;
 function errLogAll() {
   if (!errLogMem) { try { const a = JSON.parse(localStorage.getItem(ERR_KEY) || '[]'); errLogMem = Array.isArray(a) ? a : []; } catch (_) { errLogMem = []; } }
@@ -6890,20 +6912,18 @@ function renderBoard() {
   if (!boardPosts.length) { box.innerHTML = `<div class="bp-empty">📝<br>아직 올라온 명언이 없어요.<br><b>오늘의 첫 명언을 남겨 보세요!</b></div>`; return; }
   const list = boardPosts.slice().sort(boardSort === 'likes' ? (a, b) => b.likes - a.likes || b.at - a.at : (a, b) => b.at - a.at);
   const st = box.scrollTop;
-  /* v11.149: 쪽지 벽 — 색깔 쪽지를 두 줄로 붙인 모양. 누르면 크게 보기, 길게 누르면 신고(남의 글) */
-  const NOTE_COLORS = ['y', 'gr', 'b', 'p'];
-  box.classList.add('note-wall');
+  /* v11.149: 쪽지 벽 → v11.183: '책 속표지' 카드 — 가운데 명조체 명언, 밑줄 친 작성자 이름, 모서리에 프로필 사진 도장. 누르면 크게 보기, 길게 누르면 신고(남의 글) */
+  box.classList.add('note-wall', 'book-wall');
   box.classList.toggle('one-col', boardView === 'one');
-  box.innerHTML = '<div class="nw-grid">' + list.map((pp, k) => {
-    const col = NOTE_COLORS[(k + (pp.id.charCodeAt(0) || 0)) % NOTE_COLORS.length], tilt = ((pp.id.charCodeAt(pp.id.length - 1) || 0) % 5) - 2;
-    return `<div class="bp-card nw-note nw-${col} ${pp.mine ? 'is-mine' : ''}" id="bp-${pp.id}" data-pid="${pp.id}" style="--tilt:${tilt * 0.7}deg" onclick="if(!event.target.closest('button'))openPostViewer('${pp.id}')">
-      <div class="nw-tape" aria-hidden="true"></div>
+  box.innerHTML = '<div class="nw-grid">' + list.map(pp => {
+    return `<div class="bp-card bk-card ${pp.mine ? 'is-mine' : ''}" id="bp-${pp.id}" data-pid="${pp.id}" onclick="if(!event.target.closest('button'))openPostViewer('${pp.id}')">
       ${pp.mine ? `<button type="button" class="bp-more nw-more" aria-label="내 명언 메뉴" onclick="openMyPostMenu('${pp.id}')"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>` : ''}
       ${pp.mine ? '<span class="nw-mine">내 명언</span>' : ''}${pp.reportedByMe ? '<span class="nw-rep">⚠ 신고됨</span>' : ''}
-      <div class="nw-text">${escapeHTML(pp.text).replace(/\n/g, '<br>')}</div>
-      ${pp.note ? '<div class="nw-story">📖 담긴 이야기가 있어요</div>' : ''}
-      <div class="nw-foot"><span class="nw-who">${escapeHTML(pp.author || '익명')}<small>${timeAgo(pp.at)}${pp.edited ? ' · 수정됨' : ''}</small></span>
-        <!-- v11.182: 목록 카드의 공감·댓글 버튼 제거 — 글을 눌러 크게 본 화면에서 이용 --></div>
+      <div class="bk-text">${escapeHTML(pp.text).replace(/\n/g, '<br>')}</div>
+      <div class="bk-by">${escapeHTML(pp.author || '익명')}</div>
+      ${pp.note ? '<div class="bk-story">📖 담긴 이야기가 있어요</div>' : ''}
+      <div class="bk-time">${timeAgo(pp.at)}${pp.edited ? ' · 수정됨' : ''}</div>
+      <div class="bk-seal" aria-hidden="true">${avatarHTML(pp.avatar || '🌿', pp.photo || '', '🌿')}</div>
     </div>`;
   }).join('') + '</div>' + (boardHasMore ? `<button type="button" class="load-more" id="boardMore" onclick="loadMorePosts()">${boardSort === 'likes' ? '명언 더 보기' : '이전 명언 더 보기'}</button>` : '');
   box.scrollTop = st;
