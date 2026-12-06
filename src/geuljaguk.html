@@ -5620,7 +5620,7 @@ function settingsMainHTML() {
     </div>
     <div class="pc-lab">커뮤니티</div>
     <div class="pc-card">
-      ${row('💬', '내 댓글 · 명언', "openSettingsModal('comments')")}
+      ${row('💬', '작성한 글', "openSettingsModal('comments')")}
       ${row('🚫', '신고·차단 관리', "openSettingsModal('blocks')", blockedUsers.length ? `차단 ${blockedUsers.length}명` : '')}
       ${isAdminUser || (ADMIN_BUILD && authUser) ? row('🛡', '운영자 관리', "openSettingsModal('admin')", isAdminUser ? '' : '등록 필요') : ''}
     </div>
@@ -6120,7 +6120,7 @@ function openSettingsModal(page) {
   if (settingsPage === 'bgm') settingsPage = 'main';   // v11.123: 음악 화면 없음
   if (settingsScope === 'read' && ['bg', 'text'].includes(settingsPage)) { readTab = settingsPage; settingsPage = 'main'; }   // 읽기 창 안에서는 탭으로
   const prev = moved ? 0 : body.scrollTop;
-  const titles = { main: '⚙ 설정', bg: '배경', text: '글씨', noti: '알림 설정', bgm: '배경음악', login: '로그인', profile: '프로필 수정', comments: '내 댓글 · 명언', blocks: '신고·차단 관리', admin: '운영자 관리' };
+  const titles = { main: '⚙ 설정', bg: '배경', text: '글씨', noti: '알림 설정', bgm: '배경음악', login: '로그인', profile: '프로필 수정', comments: '작성한 글', blocks: '신고·차단 관리', admin: '운영자 관리' };
   if (settingsPage === 'profile' && !authUser) settingsPage = 'login';
   document.getElementById('settingsTitle').innerText = settingsPage === 'main' && settingsScope === 'read' ? '읽기 설정' : titles[settingsPage];
   document.getElementById('settingsBackBtn').style.display = settingsPage === 'main' ? 'none' : 'flex';
