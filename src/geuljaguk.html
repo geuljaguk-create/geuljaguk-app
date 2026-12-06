@@ -1900,7 +1900,8 @@ button,[role="button"],[role="tab"],.modal-list-item,.act-item,.avatar-opt{trans
 #homeHeader[class] .toc-best .tc-best-label{font-size:.72rem!important;color:#a2968b!important;font-weight:700}
 #homeHeader[class] .toc-best .toc-sub.has,#homeHeader[class].dawn-home .toc-best .toc-sub.has{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin-top:16px!important;text-align:center}
 #homeHeader[class] .toc-best .toc-sub.has .tc-text{font-family:'Nanum Myeongjo','Gowun Batang',serif!important;font-weight:800!important;font-size:1.1rem!important;line-height:1.6!important;text-align:center;color:#2a211b}
-#homeHeader[class] .toc-best .toc-sub.has .tc-by{justify-content:center!important;gap:8px!important;margin-top:8px!important;font-size:.8rem!important}
+#homeHeader[class] .toc-best .toc-sub.has .tc-by{position:relative;justify-content:center!important;gap:8px!important;margin-top:8px!important;font-size:.8rem!important}
+#homeHeader[class] .toc-best .toc-sub.has .tc-likes{position:absolute;right:0;top:0}   /* v11.192: 공감 수는 오른쪽 끝, 이름은 가운데 */
 #homeHeader[class] .toc-best .toc-sub.has .tc-likes,#homeHeader[class].dawn-home .toc-best .toc-sub.has .tc-likes{color:#b5523b!important;font-weight:700}
 #homeHeader[class] .toc-best .toc-sub:not(.has),#homeHeader[class].dawn-home .toc-best .toc-sub:not(.has){margin-top:14px!important;background:#faf6ee!important;border:1.5px dashed #dccdb8!important;border-radius:12px!important}
 #homeHeader[class] .toc-best .tc-best-label{display:inline;width:auto;margin:0 0 0 auto;text-align:right;white-space:nowrap}
@@ -2003,7 +2004,7 @@ button,[role="button"],[role="tab"],.modal-list-item,.act-item,.avatar-opt{trans
 <script>
 /* ===== v11.175: 오류 기록 — 그냥 넘기던 오류를 이 기기에 최근 30개까지 남김 (같은 오류는 횟수만 늘림)
    설정 → 문의사항에서 '오류 기록'을 복사·이메일로 보낼 수 있음. 서버로는 보내지 않음(사용자가 직접 보낼 때만) ===== */
-const ERR_KEY = 'errLog', ERR_MAX = 30, APP_BUILD = 'v11.191';
+const ERR_KEY = 'errLog', ERR_MAX = 30, APP_BUILD = 'v11.192';
 let errLogMem = null, errSaveTimer = null;
 function errLogAll() {
   if (!errLogMem) { try { const a = JSON.parse(localStorage.getItem(ERR_KEY) || '[]'); errLogMem = Array.isArray(a) ? a : []; } catch (_) { errLogMem = []; } }
