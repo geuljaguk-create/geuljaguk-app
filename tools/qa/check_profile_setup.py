@@ -30,7 +30,7 @@ with sync_playwright() as p:
         pg.evaluate("()=>gpPick('🌙')"); pg.wait_for_timeout(500)
         if not tag:
             check('이름이 그대로 남음(도장 고른 뒤)', pg.input_value('#gpNick')=='달빛산책')
-            check('도장에 고른 그림', '🌙' in pg.inner_text('.gpb-seal'))
+            check('도장에 고른 그림', pg.locator('.gpb-seal svg.av-art').count()==1)
             check('이름+도장이면 버튼 켜짐', ready())
         shot('2-입력')
         pg.evaluate("()=>gpSubmit()"); pg.wait_for_timeout(600)
