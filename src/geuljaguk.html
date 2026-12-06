@@ -1059,6 +1059,35 @@ body.bg-oldpaper-mode .quote-box-wrapper,body.bg-spring-mode .quote-box-wrapper{
 body.kb-open .comment-sheet.open{bottom:var(--kb,0px);height:calc(100dvh - var(--kb,0px) - max(24px, env(safe-area-inset-top,0px)));max-height:none}
 /* 프로필 사진: 동그라미 대신 둥근 네모 */
 .profile-avatar,.comment-avatar,.gp-preview{border-radius:28%!important}
+
+/* v11.176: 프로필 만들기 — 책의 지은이 */
+#intro.gate.gate-profile{padding-top:calc(max(34px,calc(env(safe-area-inset-top,0px) + 14px)) + 10px)}
+#intro.gate.gate-profile .in-gate{width:min(320px,calc(100vw - 56px))}
+.gpb-kicker{text-align:center;font-family:SUIT,sans-serif;font-weight:700;font-size:.8rem;letter-spacing:.42em;color:#6b4a32;padding-left:.42em}
+.gpb-page{position:relative;margin-top:14px;background:#fffdf7;border-radius:6px;padding:26px 22px 26px;box-shadow:0 1px 0 #d8cfc2,0 14px 30px rgba(60,40,20,.12);text-align:center}
+.gpb-page:before{content:'';position:absolute;inset:9px;border:1px solid #d9c9b3;border-radius:3px;pointer-events:none}
+.gpb-title{font-family:'Nanum Myeongjo','Gowun Batang',serif;font-weight:800;font-size:1.42rem;line-height:1.45;color:#2a211b}
+.gpb-orn{color:#b89a7a;margin:10px 0 12px;letter-spacing:.4em}
+.gpb-by{display:block;font-family:'Nanum Myeongjo','Gowun Batang',serif;color:#8a7f76;font-size:.95rem}
+.gpb-name{display:block;width:calc(100% - 60px);margin:4px auto 0;border:0;border-bottom:1.5px solid #2a211b;background:transparent;border-radius:0;text-align:center;
+  font-family:'Gowun Batang',serif;font-weight:700;font-size:1.55rem;color:#2a211b;padding:4px 0 6px;outline:none}
+.gpb-name::placeholder{color:#c4b8ab;font-weight:400;font-size:1.2rem}
+.gpb-name:focus{border-bottom-color:#6b4a32;box-shadow:0 2px 0 #6b4a32}
+.gpb-rule{margin-top:8px;font-size:.78rem;color:#a2968b;font-family:SUIT,sans-serif}
+.gpb-page .nick-bad{margin-top:4px}
+.gpb-seal{position:absolute;right:16px;bottom:-18px;z-index:1;margin:0;width:52px;height:54px;border-radius:50%!important;border:2px dashed #d9c3b8;color:#c9ada0;display:flex;align-items:center;justify-content:center;font-size:1.55rem;transform:rotate(-8deg);background:#fffdf7;overflow:hidden}
+.gpb-seal span{font-family:'Gowun Batang',serif;font-size:.78rem;font-weight:700;letter-spacing:.1em}
+.gpb-seal.on{border:2px solid #a0442c;background:#fbf2ec;animation:gpbSeal .35s cubic-bezier(.3,1.6,.5,1)}
+.gpb-seal img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+@keyframes gpbSeal{0%{transform:rotate(-8deg) scale(1.35);opacity:.3}100%{transform:rotate(-8deg) scale(1);opacity:1}}
+.gpb-sub{margin-top:28px;text-align:center;font-size:.9rem;color:#8a7f76;word-break:keep-all}
+.gp-label.gpb-label{margin-top:16px;display:flex;justify-content:space-between;align-items:baseline}
+.gp-label.gpb-label small{font-weight:500;color:#8a7f76;font-size:.8rem}
+.gpb-avs .gp-av{border-radius:50%}
+.gpb-avs .gp-av.on{border-color:#a0442c;box-shadow:0 0 0 3px rgba(160,68,44,.14);background:#fffdf7}
+#intro.cover-look .gpb-page{padding:20px 18px 16px}
+#intro.cover-look .gpb-title{font-size:1.25rem}
+@media (max-height:700px){.gpb-page{padding:18px 18px 18px}.gpb-title{font-size:1.2rem}.gpb-orn{margin:6px 0 8px}.gpb-seal{width:44px;height:44px;right:12px;bottom:-14px}.gpb-sub{margin-top:20px}.gp-label.gpb-label{margin-top:10px}}
 .profile-avatar .avatar-img,.comment-avatar .avatar-img,.gp-preview img{border-radius:inherit}
 /* 홈: 오늘의 공감 한마디만 둥근 상자 안에 */
 #homeHeader .toc-row.toc-best{background:rgba(255,255,255,.92);border:1px solid rgba(42,33,27,.08);border-radius:18px;padding:14px 14px 12px;margin:6px 0 8px;box-shadow:0 4px 14px rgba(42,33,27,.07)}
@@ -1869,7 +1898,7 @@ button,[role="button"],[role="tab"],.modal-list-item,.act-item,.avatar-opt{trans
 <script>
 /* ===== v11.175: 오류 기록 — 그냥 넘기던 오류를 이 기기에 최근 30개까지 남김 (같은 오류는 횟수만 늘림)
    설정 → 문의사항에서 '오류 기록'을 복사·이메일로 보낼 수 있음. 서버로는 보내지 않음(사용자가 직접 보낼 때만) ===== */
-const ERR_KEY = 'errLog', ERR_MAX = 30, APP_BUILD = 'v11.175';
+const ERR_KEY = 'errLog', ERR_MAX = 30, APP_BUILD = 'v11.176';
 let errLogMem = null, errSaveTimer = null;
 function errLogAll() {
   if (!errLogMem) { try { const a = JSON.parse(localStorage.getItem(ERR_KEY) || '[]'); errLogMem = Array.isArray(a) ? a : []; } catch (_) { errLogMem = []; } }
@@ -7173,24 +7202,30 @@ function renderGate() {
 function renderProfileStep(g) {
   const nick = (document.getElementById('gpNick') || {}).value || '';
   const a = gp.avatar;
+  /* v11.176: 프로필 만들기 = '책의 지은이' — 책 속표지에 지은이로 내 이름, 장서인(도장)으로 사진 */
   g.innerHTML = `
-    <div class="gp-head">프로필을 만들어 주세요</div>
-    <div class="gp-sub">글자국에서 쓸 닉네임과 사진을 정하면<br>바로 시작할 수 있어요.</div>
-    <div class="gp-preview">${a ? avatarHTML(a, gp.photo, '🌿') : '<span class="gp-q">?</span>'}</div>
-    <label class="gp-label" for="gpNick">닉네임 <small>(2~${NICK_MAX}자)</small></label>
-    <input type="text" id="gpNick" class="gp-input" maxlength="${NICK_MAX}" placeholder="예: 아침햇살" value="${escapeHTML(nick)}" oninput="gpCheck()" autocomplete="off" data-nick-msg="gpBad">
-    <div class="nick-bad" id="gpBad" role="alert"></div>
-    <div class="gp-label">프로필 사진</div>
-    <div class="gp-avatars">
-      ${AVATARS.map(e => `<button type="button" class="gp-av ${e === a ? 'on' : ''}" onclick="gpPick('${e}')">${e}</button>`).join('')}
-      <label class="gp-av photo ${a === 'photo' ? 'on' : ''}" onclick="return photoTap(event, 'gp')">${isSafePhoto(gp.photo) ? `<img src="${gp.photo}" alt="">` : '📷'}<input type="file" accept="image/*" onchange="gpPhoto(this)" hidden></label>
+    <div class="gpb-kicker">나의 첫 페이지</div>
+    <div class="gpb-page">
+      <div class="gpb-title">나의 한 문장,<br>모두의 명언</div>
+      <div class="gpb-orn" aria-hidden="true">· · ·</div>
+      <label class="gpb-by" for="gpNick">지은이</label>
+      <input type="text" id="gpNick" class="gpb-name" maxlength="${NICK_MAX}" placeholder="이름을 써 주세요" value="${escapeHTML(nick)}" oninput="gpCheck()" autocomplete="off" data-nick-msg="gpBad">
+      <div class="gpb-rule">2~${NICK_MAX}자 · 한글, 영문, 숫자</div>
+      <div class="nick-bad" id="gpBad" role="alert"></div>
+      <div class="gpb-seal ${a ? 'on' : ''}" aria-label="고른 장서인">${a ? avatarHTML(a, gp.photo, '🌿') : '<span>도장</span>'}</div>
     </div>
-    <div class="gp-hint">📷 칸을 누르면 내 사진으로 만들 수 있어요.</div>
+    <div class="gpb-sub">이 이름으로 명언과 댓글이 남아요.</div>
+    <div class="gp-label gpb-label">장서인(도장) 고르기 <small>📷 내 사진도 돼요</small></div>
+    <div class="gp-avatars gpb-avs">
+      ${AVATARS.map(e => `<button type="button" class="gp-av ${e === a ? 'on' : ''}" onclick="gpPick('${e}')" aria-label="${e} 도장">${e}</button>`).join('')}
+      <label class="gp-av photo ${a === 'photo' ? 'on' : ''}" onclick="return photoTap(event, 'gp')" aria-label="내 사진으로 도장 만들기">${isSafePhoto(gp.photo) ? `<img src="${gp.photo}" alt="">` : '📷'}<input type="file" accept="image/*" onchange="gpPhoto(this)" hidden></label>
+    </div>
     <div id="gpConfirm" class="gp-confirm" style="display:none;"></div>
-    <button type="button" id="gpGo" class="gate-btn gp-go" onclick="gpSubmit()">시작하기</button>
+    <button type="button" id="gpGo" class="gate-btn gp-go" onclick="gpSubmit()">${GP_GO_TXT}</button>
     <button type="button" class="gp-logout" onclick="doLogout()">다른 계정으로 로그인</button>`;
   gpCheck();
 }
+const GP_GO_TXT = '첫 페이지 시작하기';
 /* 받침에 맞춰 '으로/로' (받침 없거나 ㄹ 받침이면 '로') */
 function roJosa(w) {
   const c = w.charCodeAt(w.length - 1);
@@ -7249,7 +7284,7 @@ function gpCheck() {
   const btn = document.getElementById('gpGo'); if (!btn) return;
   btn.classList.toggle('ready', !gpNickError(v) && !!gp.avatar);
   showNickBad('gpBad', v, () => { const b = document.getElementById('gpGo'); if (b) b.classList.toggle('ready', !gpNickError(v) && !!gp.avatar); });
-  const c = document.getElementById('gpConfirm'); if (c && c.style.display !== 'none') { c.style.display = 'none'; gp.confirm = false; btn.textContent = '시작하기'; }
+  const c = document.getElementById('gpConfirm'); if (c && c.style.display !== 'none') { c.style.display = 'none'; gp.confirm = false; btn.textContent = GP_GO_TXT; }
 }
 function gpPick(e) { triggerHaptic(); gp.avatar = e; renderProfileStep(document.getElementById('introGate')); }
 async function gpPhoto(input) {
@@ -7285,7 +7320,7 @@ async function gpSubmit() {
   } catch (e) {
     hideBuffer();
     const code = errCode(e);
-    if (code === 'nick/taken') { btn.disabled = false; gp.confirm = false; btn.textContent = '시작하기'; const cc = document.getElementById('gpConfirm'); if (cc) cc.style.display = 'none'; nickTakenCache[nickKey(v)] = true; setNickMsg('gpBad', NICK_DUP_MSG); gpCheck(); return; }
+    if (code === 'nick/taken') { btn.disabled = false; gp.confirm = false; btn.textContent = GP_GO_TXT; const cc = document.getElementById('gpConfirm'); if (cc) cc.style.display = 'none'; nickTakenCache[nickKey(v)] = true; setNickMsg('gpBad', NICK_DUP_MSG); gpCheck(); return; }
     if (/permission/i.test(code)) {   // 규칙에 막힘 → 들어가지 않고 이유를 보여줌
       btn.disabled = false;
       showToast(`서버에 저장할 권한이 없어요. Firestore 보안 규칙을 확인해 주세요. (${code})`);
