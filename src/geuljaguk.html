@@ -1958,7 +1958,7 @@ button,[role="button"],[role="tab"],.modal-list-item,.act-item,.avatar-opt{trans
 <script>
 /* ===== v11.175: 오류 기록 — 그냥 넘기던 오류를 이 기기에 최근 30개까지 남김 (같은 오류는 횟수만 늘림)
    설정 → 문의사항에서 '오류 기록'을 복사·이메일로 보낼 수 있음. 서버로는 보내지 않음(사용자가 직접 보낼 때만) ===== */
-const ERR_KEY = 'errLog', ERR_MAX = 30, APP_BUILD = 'v11.181';
+const ERR_KEY = 'errLog', ERR_MAX = 30, APP_BUILD = 'v11.182';
 let errLogMem = null, errSaveTimer = null;
 function errLogAll() {
   if (!errLogMem) { try { const a = JSON.parse(localStorage.getItem(ERR_KEY) || '[]'); errLogMem = Array.isArray(a) ? a : []; } catch (_) { errLogMem = []; } }
@@ -6903,7 +6903,7 @@ function renderBoard() {
       <div class="nw-text">${escapeHTML(pp.text).replace(/\n/g, '<br>')}</div>
       ${pp.note ? '<div class="nw-story">📖 담긴 이야기가 있어요</div>' : ''}
       <div class="nw-foot"><span class="nw-who">${escapeHTML(pp.author || '익명')}<small>${timeAgo(pp.at)}${pp.edited ? ' · 수정됨' : ''}</small></span>
-        <span class="nw-acts"><button type="button" class="${pp.liked ? 'on' : ''}" aria-label="공감" onclick="likePost('${pp.id}')">${pp.liked ? '♥' : '♡'} ${pp.likes}</button><button type="button" aria-label="댓글" onclick="openPostComments('${pp.id}')">💬 ${postCommentCount(pp)}</button></span></div>
+        <!-- v11.182: 목록 카드의 공감·댓글 버튼 제거 — 글을 눌러 크게 본 화면에서 이용 --></div>
     </div>`;
   }).join('') + '</div>' + (boardHasMore ? `<button type="button" class="load-more" id="boardMore" onclick="loadMorePosts()">${boardSort === 'likes' ? '명언 더 보기' : '이전 명언 더 보기'}</button>` : '');
   box.scrollTop = st;

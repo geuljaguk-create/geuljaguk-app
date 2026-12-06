@@ -56,6 +56,9 @@ CLAUDE.md에서 옮겨 온 버전별 기록. 새 기록은 여기 아래에 덧�
 - v11.171: 앱 아이콘을 갈색 새 디자인으로(갈색 바탕 + 크림색 쪽지·따옴표·압정). 안드로이드 런처 아이콘(적응형 전경·배경 #6B4A32·round), 시작 화면(splash), 홈 머리 로고, 웹 og-icon 모두 교체. capacitor backgroundColor #6B4A32. 스토어 그림은 out/store-assets/(앱아이콘-512, 그래픽이미지-1024x500, 스크린샷 1~6, 만드는 html 포함).
 - v11.172: 운영자용 앱에서 설정의 '운영자 관리'가 안 보이던 문제 — 프로필을 휴대폰 저장본으로 불러오는 경우 운영자 확인(admins/{uid})을 건너뛰던 것 고침(checkAdmin()), 확인이 늦게 끝나도 열린 설정 화면을 다시 그림. 운영자용 앱에서 로그인했지만 아직 운영자로 등록 안 된 계정은 '운영자 관리 · 등록 필요' → 내 ID 복사 + 등록 방법 + 다시 확인 버튼.
 
+## v11.182 (2026-12-06)
+- 명언 제작소 목록 카드에서 공감(♡)·댓글(💬) 버튼 제거 — 글을 눌러 크게 본 화면에서 이용.
+
 ## v11.181 (2026-12-06)
 - 알림 소리: 글자국 자체 차임 → 휴대폰 기본 알림음. 새 채널 daily_line_v3 / comment_alerts_v2(예전 daily_line·daily_line_sound·comment_alerts 정리), geuljaguk_chime.wav 삭제, 매니페스트 기본 채널 comment_alerts_v2. 서버(functions)도 channelId comment_alerts_v2·sound default → **Firebase 재배포 필요**.
 - 알림 문구가 갤럭시 S22에서 잘리던 문제: 제목은 시간대 이름(☀️ 아침의 한 줄 등, 10자 안팎), 본문은 한 줄(16자 안팎), 펼치면 안내 문장까지(largeBody). 댓글 알림 제목·본문도 짧게.
