@@ -7487,7 +7487,7 @@ function renderProfileStep(g) {
       <div class="nick-bad" id="gpBad" role="alert"></div>
       <div class="gpb-seal ${a ? 'on' : ''}" aria-label="고른 프로필 사진">${a ? avatarHTML(a, gp.photo, '🌿') : '<span>사진</span>'}</div>
     </div>
-    <div class="gpb-sub">이 이름으로 명언과 댓글이 남아요.</div>
+    <div class="gpb-sub">글자국에서 사용할 닉네임이에요.</div>
     <div class="gp-label gpb-label">프로필 사진 선택</div>
     <div class="gp-avatars gpb-avs">
       ${AVATARS.map(e => `<button type="button" class="gp-av ${e === a ? 'on' : ''}" onclick="gpPick('${e}')" aria-label="${AV_NAME[e] || e} 프로필 사진">${avArt(e) || e}</button>`).join('')}
