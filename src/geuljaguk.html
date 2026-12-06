@@ -1898,7 +1898,7 @@ button,[role="button"],[role="tab"],.modal-list-item,.act-item,.avatar-opt{trans
 <script>
 /* ===== v11.175: 오류 기록 — 그냥 넘기던 오류를 이 기기에 최근 30개까지 남김 (같은 오류는 횟수만 늘림)
    설정 → 문의사항에서 '오류 기록'을 복사·이메일로 보낼 수 있음. 서버로는 보내지 않음(사용자가 직접 보낼 때만) ===== */
-const ERR_KEY = 'errLog', ERR_MAX = 30, APP_BUILD = 'v11.176';
+const ERR_KEY = 'errLog', ERR_MAX = 30, APP_BUILD = 'v11.177';
 let errLogMem = null, errSaveTimer = null;
 function errLogAll() {
   if (!errLogMem) { try { const a = JSON.parse(localStorage.getItem(ERR_KEY) || '[]'); errLogMem = Array.isArray(a) ? a : []; } catch (_) { errLogMem = []; } }
@@ -5603,7 +5603,7 @@ function settingsMainHTML() {
   const fontLabel = fontLabelText();
   const colorName = (COLORS.find(c => c.hex === currentTextColor.toLowerCase()) || { name: '직접 선택' }).name;
   const name = authUser ? (authUser.name || '회원') : '프로필';
-  const sub = authUser ? `${PROVIDERS[authUser.provider] || ''} 계정 · 프로필 수정` : '로그인하고 프로필을 만들어보세요';
+  const sub = authUser ? '프로필 수정' : '로그인하고 프로필을 만들어보세요';   // v11.177: '○○ 계정' 문구 빼고 '프로필 수정'만
   /* v11.160: 설정 — 묶음 카드(프로필 화면과 같은 모양) */
   const row = (icon, label, fn, val = '') => `<button type="button" class="pc-row sc-row" onclick="${fn}"><i class="sc-ic">${icon}</i><b>${label}</b>${val ? `<span>${val}</span>` : ''}<em class="sc-chev">›</em></button>`;
   const notiVal = isNotificationEnabled ? (notiTimes.length > 1 ? `하루 ${notiTimes.length}번` : '매일 ' + formatTime(notiTimes[0])) : '꺼짐';
