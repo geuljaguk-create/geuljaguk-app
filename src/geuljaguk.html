@@ -1987,7 +1987,7 @@ button,[role="button"],[role="tab"],.modal-list-item,.act-item,.avatar-opt{trans
 <script>
 /* ===== v11.175: 오류 기록 — 그냥 넘기던 오류를 이 기기에 최근 30개까지 남김 (같은 오류는 횟수만 늘림)
    설정 → 문의사항에서 '오류 기록'을 복사·이메일로 보낼 수 있음. 서버로는 보내지 않음(사용자가 직접 보낼 때만) ===== */
-const ERR_KEY = 'errLog', ERR_MAX = 30, APP_BUILD = 'v11.187';
+const ERR_KEY = 'errLog', ERR_MAX = 30, APP_BUILD = 'v11.188';
 let errLogMem = null, errSaveTimer = null;
 function errLogAll() {
   if (!errLogMem) { try { const a = JSON.parse(localStorage.getItem(ERR_KEY) || '[]'); errLogMem = Array.isArray(a) ? a : []; } catch (_) { errLogMem = []; } }
@@ -3912,7 +3912,7 @@ function settingsIconHTML() {
     <div class="dock-pick">
       <button type="button" class="dock-opt ${iconDock ? '' : 'on'}" onclick="setIconDock(false)" aria-pressed="${!iconDock}">
         <span class="dock-pic"><i class="dp-a"></i><i class="dp-b"></i><i class="dp-c"></i><i class="dp-d"></i><i class="dp-e"></i><i class="dp-f"></i><em></em>${iconDock ? '' : '<span class="bt-check">✓</span>'}</span>
-        <b>따로 보기</b><small>버튼이 네 귀퉁이에</small></button>
+        <b>기본</b><small>버튼이 네 귀퉁이에</small></button>
       <button type="button" class="dock-opt ${iconDock ? 'on' : ''}" onclick="setIconDock(true)" aria-pressed="${iconDock}">
         <span class="dock-pic one"><i class="dp-one"></i><em></em>${iconDock ? '<span class="bt-check">✓</span>' : ''}</span>
         <b>한곳에 모아 보기</b><small>오른쪽 아래 버튼 하나</small></button>
