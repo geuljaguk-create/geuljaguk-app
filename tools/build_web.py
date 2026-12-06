@@ -97,12 +97,12 @@ def og_image(q, icon, path):
 ROOT_OG = """<meta property="og:type" content="website">
 <meta property="og:site_name" content="글자국">
 <meta property="og:title" content="글자국">
-<meta property="og:description" content="매일 한 걸음, 마음에 새기는 문장">
+<meta property="og:description" content="글 한 줄, 마음 한 걸음">
 <meta property="og:image" content="https://geuljaguk-e0920.web.app/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:url" content="https://geuljaguk-e0920.web.app/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="매일 한 걸음, 마음에 새기는 문장">
+<meta name="description" content="글 한 줄, 마음 한 걸음">
 """
 
 def copy_app(www):

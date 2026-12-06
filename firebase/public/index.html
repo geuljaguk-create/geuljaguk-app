@@ -9,12 +9,12 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="글자국">
 <meta property="og:title" content="글자국">
-<meta property="og:description" content="매일 한 걸음, 마음에 새기는 문장">
+<meta property="og:description" content="글 한 줄, 마음 한 걸음">
 <meta property="og:image" content="https://geuljaguk-e0920.web.app/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:url" content="https://geuljaguk-e0920.web.app/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="매일 한 걸음, 마음에 새기는 문장">
+<meta name="description" content="글 한 줄, 마음 한 걸음">
 <!-- v11.6: 모든 글씨체를 앱 안 fonts 폴더에서 불러옴 (인터넷 없이도 똑같이 보임) -->
 <style>
 /* v11.22: 명언 글씨체 6개는 앱 파일 안에 직접 넣음 → fonts 폴더가 없어도 항상 같은 모양 (자주 쓰는 한글 2,350자) */
@@ -1068,6 +1068,123 @@ body.bg-oldpaper-mode .quote-box-wrapper,body.bg-spring-mode .quote-box-wrapper{
 body.kb-open .comment-sheet.open{bottom:var(--kb,0px);height:calc(100dvh - var(--kb,0px) - max(24px, env(safe-area-inset-top,0px)));max-height:none}
 /* 프로필 사진: 동그라미 대신 둥근 네모 */
 .profile-avatar,.comment-avatar,.gp-preview{border-radius:28%!important}
+
+
+
+
+
+/* v11.184: 그림 프로필 */
+svg.av-art{display:block;width:100%;height:100%;border-radius:inherit}
+.pc-mini-art{display:inline-block;width:22px;height:22px;border-radius:50%;overflow:hidden;vertical-align:middle}
+.avatar-opt,.gp-av{overflow:hidden}
+.avatar-opt svg.av-art,.gp-av svg.av-art{border-radius:inherit}
+.gpb-seal svg.av-art{border-radius:50%}
+/* v11.183: 명언 제작소 — 책 속표지 카드 */
+#boardList.book-wall .nw-grid{gap:22px 12px;padding-bottom:12px;align-items:stretch}
+#boardList.book-wall.one-col .nw-grid{gap:24px}
+#boardList .bp-card.bk-card{position:relative;margin:0;border:0;background:#fffdf7;border-radius:6px;padding:20px 14px 14px;min-height:150px;display:flex;flex-direction:column;align-items:center;text-align:center;
+  box-shadow:0 1px 0 #d8cfc2,0 8px 20px rgba(60,40,20,.10);cursor:pointer}
+#boardList .bp-card.bk-card:before{content:'';position:absolute;inset:7px;border:1px solid #dccdb8;border-radius:3px;pointer-events:none}
+.bk-text{flex:1;display:flex;align-items:center;justify-content:center;font-family:'Nanum Myeongjo',serif;font-weight:800;font-size:1rem;line-height:1.6;color:#2a211b;word-break:keep-all;overflow-wrap:anywhere;padding:4px 2px}
+.bk-by{margin-top:10px;font-family:'Gowun Batang',serif;font-weight:700;font-size:.8rem;color:#2a211b;border-bottom:1.2px solid #2a211b;padding:0 8px 2px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bk-story{margin-top:6px;font-size:.72rem;color:#9a7b5e}
+.bk-time{align-self:flex-end;margin-top:8px;font-size:.7rem;color:#a2968b;padding-right:2px}   /* v11.185: 시간은 오른쪽, 도장은 왼쪽 아래 */
+.bk-seal{position:absolute;left:10px;bottom:-12px;width:34px;height:34px;border-radius:50%!important;border:2px solid #a0442c;background:#fbf2ec;display:flex;align-items:center;justify-content:center;font-size:1rem;transform:rotate(-8deg);overflow:hidden;z-index:1}
+.bk-seal img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.bk-seal>*{border-radius:50%!important}
+#boardList.one-col .bp-card.bk-card{padding:24px 22px 16px;min-height:0}
+#boardList.one-col .bk-text{font-size:1.18rem;line-height:1.65}
+#boardList.one-col .bk-by{font-size:.9rem;margin-top:12px}
+#boardList.one-col .bk-story{font-size:.8rem}
+#boardList.one-col .bk-time{font-size:.78rem}
+#boardList.one-col .bk-seal{width:42px;height:42px;font-size:1.2rem;left:16px;bottom:-14px}
+#boardList .bp-card.bk-card .nw-mine,#boardList .bp-card.bk-card .nw-rep{top:12px;left:13px;z-index:1}
+#boardList .bp-card.bk-card .nw-more{top:8px;right:8px;z-index:1}
+/* v11.180: 알림 시간 — 큰 글씨 목록 + 휠 */
+.nt2 .nt-row{padding:12px 2px;gap:12px}
+.nt2 .nt-ic{font-size:1.25rem}
+.nt-big{flex:1;font-size:1.45rem;font-weight:800;color:#2a211b;letter-spacing:-.01em}
+.nt-big small{font-size:.85rem;font-weight:700;color:#8a7f76;margin-right:5px}
+.nt-x{width:40px;height:40px;border:0;background:none;color:#b9aea3;font-size:1.15rem;cursor:pointer;border-radius:12px}
+.nt-addrow{display:block;width:100%;margin-top:4px;padding:14px 0 4px;border:0;background:none;color:#6b4a32;font:inherit;font-size:1rem;font-weight:800;cursor:pointer}
+.nt-addrow:disabled{color:#c4b8ab}
+.nt2.is-off .nt-big{color:#b9aea3}
+#ntSheet{position:fixed;inset:0;z-index:12000}
+#ntSheet .nw-dim{position:absolute;inset:0;background:rgba(30,22,16,.38);opacity:0;transition:opacity .25s}
+#ntSheet .nw-sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:26px 26px 0 0;padding:10px 20px calc(18px + env(safe-area-inset-bottom,0px));transform:translateY(100%);transition:transform .26s cubic-bezier(.2,.8,.2,1);max-width:560px;margin:0 auto}
+#ntSheet.show .nw-dim{opacity:1}#ntSheet.show .nw-sheet{transform:none}
+.nw-grab{width:40px;height:4px;border-radius:2px;background:#e1d9cf;margin:0 auto 12px}
+#ntSheet h3{text-align:center;font-size:1.12rem;font-weight:800;color:#2a211b;margin:0}
+.nw-wheel{position:relative;display:flex;justify-content:center;align-items:center;gap:6px;height:156px;margin:14px 0 14px}
+.nw-band{position:absolute;left:0;right:0;top:52px;height:52px;border-radius:14px;background:#f3ece3}
+.nw-col{position:relative;z-index:1;width:84px;height:156px;overflow-y:scroll;scroll-snap-type:y mandatory;scrollbar-width:none;-webkit-mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent);mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent)}
+.nw-col::-webkit-scrollbar{display:none}
+.nw-pad{height:52px}
+.nw-it{height:52px;line-height:52px;text-align:center;scroll-snap-align:center;font-size:1.25rem;font-weight:700;color:#c3b8ad;cursor:pointer;transition:color .15s,font-size .15s}
+.nw-it.on{font-size:1.7rem;font-weight:800;color:#2a211b}
+.nw-ap .nw-it{font-size:1.05rem}.nw-ap .nw-it.on{font-size:1.3rem}
+.nw-colon{position:relative;z-index:1;font-size:1.6rem;font-weight:800;color:#2a211b;margin:0 -4px}
+.nw-quick{display:flex;gap:8px;margin-bottom:14px}
+.nw-quick button{flex:1;height:42px;border-radius:12px;border:1.5px solid #ece6de;background:#fff;font:inherit;font-weight:700;font-size:.92rem;color:#2a211b;cursor:pointer}
+.nw-go{display:block;width:100%;height:54px;border:0;border-radius:16px;background:#6b4a32;color:#fff8ef;font:inherit;font-size:1.05rem;font-weight:800;cursor:pointer}
+.nw-cancel{display:block;margin:8px auto 0;border:0;background:none;color:#8a7f76;font:inherit;font-size:.92rem;padding:8px 16px;cursor:pointer}
+/* v11.178: 아이콘 모아 보기 */
+.dock{display:none}
+body.icon-dock .quote-slide .card-header .header-left-group>.icon-circle-btn,body.icon-dock .quote-slide .card-header .header-right-group,
+body.icon-dock .quote-slide .card-footer .action-group,body.icon-dock .quote-slide .card-footer .right-action-group{display:none!important}
+body.icon-dock .quote-slide .card-footer{justify-content:flex-end}
+body.icon-dock .quote-slide .dock{display:flex;flex-direction:column;align-items:flex-end;position:relative}
+.dock-toggle{width:52px!important;height:52px!important;transition:transform .25s ease}
+.dock-toggle svg{fill:currentColor;stroke:none}
+.dock.open .dock-toggle{transform:rotate(90deg)}
+.quote-slide .quote-box-wrapper,.quote-slide .card-header{transition:opacity .2s}
+.quote-slide.dock-on .quote-box-wrapper,.quote-slide.dock-on .card-header{opacity:.25}
+.dock-list{position:absolute;right:5px;bottom:62px;display:flex;flex-direction:column-reverse;gap:10px;pointer-events:none}
+.dock-row{display:flex;align-items:center;justify-content:flex-end;gap:8px;opacity:0;transform:translateY(16px) scale(.6);transition:opacity .16s ease,transform .2s ease;transition-delay:0s}
+.dock.open .dock-list{pointer-events:auto}
+.dock.open .dock-row{opacity:1;transform:none;transition-delay:calc(var(--i) * 35ms)}
+.dock-label{font-family:SUIT,sans-serif;font-size:.82rem;font-weight:700;color:#fff;background:rgba(30,24,20,.62);padding:5px 10px;border-radius:999px;white-space:nowrap;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.dock-btn{position:relative}
+.dock-btn.has-memo::after{content:'';position:absolute;top:3px;right:3px;width:9px;height:9px;border-radius:50%;background:#6b4a32;box-shadow:0 0 0 2px #fbfaf6}
+.dock-pick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.dock-opt{border:1.5px solid #e3e0dd;background:#fffefb;border-radius:16px;padding:10px 10px 12px;font-family:inherit;cursor:pointer;text-align:center;color:#2a211b}
+.dock-opt.on{border-color:#6b4a32;box-shadow:0 0 0 3px rgba(107,74,50,.14)}
+.dock-opt b{display:block;margin-top:8px;font-size:.92rem}
+.dock-opt small{display:block;margin-top:2px;font-size:.76rem;color:#8a7f76}
+.dock-pic{position:relative;display:block;height:96px;border-radius:12px;background:linear-gradient(#2f3542,#1d222c)}
+.dock-pic i{position:absolute;width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.55)}
+.dock-pic em{position:absolute;left:28%;right:28%;top:36%;height:22%;border-radius:6px;background:rgba(255,255,255,.18)}
+.dp-a{left:10px;top:10px}.dp-b{right:10px;top:10px}.dp-c{left:10px;bottom:28px}.dp-d{left:10px;bottom:10px}.dp-e{right:10px;bottom:28px}.dp-f{right:10px;bottom:10px}
+.dock-pic.one .dp-one{right:9px;bottom:9px;width:18px;height:18px;background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.25)}
+.dock-pic .bt-check{top:6px;left:6px;right:auto;bottom:auto}
+/* v11.176: 프로필 만들기 — 책의 지은이 */
+#intro.gate.gate-profile{padding-top:calc(max(34px,calc(env(safe-area-inset-top,0px) + 14px)) + 10px)}
+#intro.gate.gate-profile .in-gate{width:min(320px,calc(100vw - 56px))}
+.gpb-brand{display:flex;align-items:center;justify-content:center;gap:10px}#intro .gpb-brand img{width:40px!important;height:40px!important;margin:0!important;border-radius:11px!important;box-shadow:0 3px 8px rgba(60,40,20,.18)!important;opacity:1!important;animation:none!important;display:block}.gpb-brand img:not([src]),.gpb-brand img[src='']{display:none}.gpb-brand span{font-family:'GJ Pen',cursive;font-size:2rem;line-height:1;color:#2a211b}
+.gpb-page{position:relative;margin-top:14px;background:#fffdf7;border-radius:6px;padding:26px 22px 26px;box-shadow:0 1px 0 #d8cfc2,0 14px 30px rgba(60,40,20,.12);text-align:center}
+.gpb-page:before{content:'';position:absolute;inset:9px;border:1px solid #d9c9b3;border-radius:3px;pointer-events:none}
+.gpb-title{font-family:'Nanum Myeongjo','Gowun Batang',serif;font-weight:800;font-size:1.42rem;line-height:1.45;color:#2a211b}
+.gpb-orn{color:#b89a7a;margin:10px 0 10px;letter-spacing:.4em}
+.gpb-by{display:block;font-family:'Nanum Myeongjo','Gowun Batang',serif;color:#8a7f76;font-size:.95rem}
+.gpb-name{display:block;width:calc(100% - 60px);margin:4px auto 0;border:0;border-bottom:1.5px solid #2a211b;background:transparent;border-radius:0;text-align:center;
+  font-family:'Gowun Batang',serif;font-weight:700;font-size:1.55rem;color:#2a211b;padding:4px 0 6px;outline:none}
+.gpb-name::placeholder{color:#c4b8ab;font-weight:400;font-size:1.2rem}
+.gpb-name:focus{border-bottom-color:#6b4a32;box-shadow:0 2px 0 #6b4a32}
+.gpb-rule{margin-top:8px;font-size:.78rem;color:#a2968b;font-family:SUIT,sans-serif}
+.gpb-page .nick-bad{margin-top:4px}
+.gpb-seal{position:absolute;right:16px;bottom:-18px;z-index:1;margin:0;width:52px;height:54px;border-radius:50%!important;border:2px dashed #d9c3b8;color:#c9ada0;display:flex;align-items:center;justify-content:center;font-size:1.55rem;transform:rotate(-8deg);background:#fffdf7;overflow:hidden}
+.gpb-seal span{font-family:'Gowun Batang',serif;font-size:.78rem;font-weight:700;letter-spacing:.1em}
+.gpb-seal.on{border:2px solid #a0442c;background:#fbf2ec;animation:gpbSeal .35s cubic-bezier(.3,1.6,.5,1)}
+.gpb-seal img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+@keyframes gpbSeal{0%{transform:rotate(-8deg) scale(1.35);opacity:.3}100%{transform:rotate(-8deg) scale(1);opacity:1}}
+.gpb-sub{margin-top:28px;text-align:center;font-size:.9rem;color:#8a7f76;word-break:keep-all}
+.gp-label.gpb-label{margin-top:16px;display:flex;justify-content:space-between;align-items:baseline}
+.gp-label.gpb-label small{font-weight:500;color:#8a7f76;font-size:.8rem}
+.gpb-avs .gp-av{border-radius:50%}
+.gpb-avs .gp-av.on{border-color:#a0442c;box-shadow:0 0 0 3px rgba(160,68,44,.14);background:#fffdf7}
+#intro.cover-look .gpb-page{padding:20px 18px 16px}
+#intro.cover-look .gpb-title{font-size:1.25rem}
+@media (max-height:700px){.gpb-page{padding:18px 18px 18px}.gpb-title{font-size:1.2rem}.gpb-orn{margin:6px 0 8px}.gpb-seal{width:44px;height:44px;right:12px;bottom:-14px}.gpb-sub{margin-top:20px}.gp-label.gpb-label{margin-top:10px}}
 .profile-avatar .avatar-img,.comment-avatar .avatar-img,.gp-preview img{border-radius:inherit}
 /* 홈: 오늘의 공감 한마디만 둥근 상자 안에 */
 #homeHeader .toc-row.toc-best{background:rgba(255,255,255,.92);border:1px solid rgba(42,33,27,.08);border-radius:18px;padding:14px 14px 12px;margin:6px 0 8px;box-shadow:0 4px 14px rgba(42,33,27,.07)}
@@ -1761,6 +1878,7 @@ button:active,.theme-card:active,.mood-opt:active,.toc-tile:active,.settings-nav
 .ts-no{display:block;width:100%;margin-top:4px;padding:10px;border:0;background:none;font-family:inherit;font-size:.9rem;color:#7b726a;cursor:pointer}
 .ts-list li.one span{white-space:nowrap;font-size:min(.98rem,4.5vw);letter-spacing:-.01em}   /* v11.163 */
 /* ===== v11.167: 누름 효과 '도장 찍기' — 안쪽 그림자 + 살짝 어두워지고 조금 작아짐 ===== */
+.press-round.is-press{border-radius:14px}
 .is-press{scale:.975;filter:brightness(.93) sepia(.14);box-shadow:inset 0 3px 9px rgba(42,33,27,.3)!important;transition:scale .12s ease,filter .12s ease,box-shadow .12s ease!important}
 .is-press:is(button,[role="button"],[role="tab"],.chip){background-image:radial-gradient(circle at var(--px,50%) var(--py,50%),rgba(255,236,210,.22),transparent 65%)}
 button,[role="button"],[role="tab"],.modal-list-item,.act-item,.avatar-opt{transition:scale .22s ease,filter .22s ease,box-shadow .22s ease}
@@ -1784,7 +1902,7 @@ button,[role="button"],[role="tab"],.modal-list-item,.act-item,.avatar-opt{trans
 </head>
 <body class="font-default bg-image-mode">
 <!-- v11.174: role="img" 제거 — 안에 있는 로그인 버튼·닉네임 입력칸이 화면 낭독기·자동 테스트에 그대로 읽히도록 -->
-<div id="intro"><div class="in-cover" aria-hidden="true"><i class="in-frame"></i><i class="in-ribbon"></i></div><div class="in-orn">― 하루 한 줄 ―</div><img id="introIcon" alt=""><div class="in-name">글자국</div><div class="in-line">매일 한 걸음, 마음에 새기는 문장</div><div class="in-gate" id="introGate"></div></div>
+<div id="intro"><div class="in-cover" aria-hidden="true"><i class="in-frame"></i><i class="in-ribbon"></i></div><div class="in-orn">― 하루 한 줄 ―</div><img id="introIcon" alt=""><div class="in-name">글자국</div><div class="in-line">글 한 줄, 마음 한 걸음</div><div class="in-gate" id="introGate"></div></div>
 <script>/* v11.56: 안전장치 — 아래 코드가 멈춰도 시작 화면에 갇히지 않게 */setTimeout(function(){var i=document.getElementById("intro");if(i&&!i.classList.contains("gone")&&!i.classList.contains("gate")&&!window.__introHideAt){i.classList.add("hide");setTimeout(function(){i.classList.add("gone")},500);}},6000);</script>
 <div class="progress-container"><div class="progress-bar" id="progressBar"></div></div>
 <div class="modal-backdrop" id="modalBackdrop" onclick="closeModal()"></div>
@@ -1872,13 +1990,13 @@ button,[role="button"],[role="tab"],.modal-list-item,.act-item,.avatar-opt{trans
 </div>
 <div class="ptr" id="ptr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg></div>
 <div class="loading-overlay" id="loadingOverlay"><div class="spinner"></div></div>
-<div id="bufferScreen" role="status" aria-live="polite"><img id="bufferIcon" alt=""><div class="bf-name">글자국</div><div class="bf-line">매일 한 걸음, 마음에 새기는 문장</div><div class="bf-steps"><i class="bf-fp l" style="--d:0.00s"><svg viewBox="0 0 40 70" aria-hidden="true"><ellipse cx="20" cy="44" rx="11" ry="20"/><circle cx="11" cy="16" r="3.6"/><circle cx="18" cy="11" r="3.9"/><circle cx="25.5" cy="12" r="3.5"/><circle cx="31" cy="17" r="3"/><circle cx="34" cy="23.5" r="2.6"/></svg></i><i class="bf-fp r" style="--d:0.32s"><svg viewBox="0 0 40 70" aria-hidden="true"><ellipse cx="20" cy="44" rx="11" ry="20"/><circle cx="11" cy="16" r="3.6"/><circle cx="18" cy="11" r="3.9"/><circle cx="25.5" cy="12" r="3.5"/><circle cx="31" cy="17" r="3"/><circle cx="34" cy="23.5" r="2.6"/></svg></i><i class="bf-fp l" style="--d:0.64s"><svg viewBox="0 0 40 70" aria-hidden="true"><ellipse cx="20" cy="44" rx="11" ry="20"/><circle cx="11" cy="16" r="3.6"/><circle cx="18" cy="11" r="3.9"/><circle cx="25.5" cy="12" r="3.5"/><circle cx="31" cy="17" r="3"/><circle cx="34" cy="23.5" r="2.6"/></svg></i><i class="bf-fp r" style="--d:0.96s"><svg viewBox="0 0 40 70" aria-hidden="true"><ellipse cx="20" cy="44" rx="11" ry="20"/><circle cx="11" cy="16" r="3.6"/><circle cx="18" cy="11" r="3.9"/><circle cx="25.5" cy="12" r="3.5"/><circle cx="31" cy="17" r="3"/><circle cx="34" cy="23.5" r="2.6"/></svg></i><i class="bf-fp l" style="--d:1.28s"><svg viewBox="0 0 40 70" aria-hidden="true"><ellipse cx="20" cy="44" rx="11" ry="20"/><circle cx="11" cy="16" r="3.6"/><circle cx="18" cy="11" r="3.9"/><circle cx="25.5" cy="12" r="3.5"/><circle cx="31" cy="17" r="3"/><circle cx="34" cy="23.5" r="2.6"/></svg></i></div><div class="bf-msg" id="bufferMsg"></div></div>
+<div id="bufferScreen" role="status" aria-live="polite"><img id="bufferIcon" alt=""><div class="bf-name">글자국</div><div class="bf-line">글 한 줄, 마음 한 걸음</div><div class="bf-steps"><i class="bf-fp l" style="--d:0.00s"><svg viewBox="0 0 40 70" aria-hidden="true"><ellipse cx="20" cy="44" rx="11" ry="20"/><circle cx="11" cy="16" r="3.6"/><circle cx="18" cy="11" r="3.9"/><circle cx="25.5" cy="12" r="3.5"/><circle cx="31" cy="17" r="3"/><circle cx="34" cy="23.5" r="2.6"/></svg></i><i class="bf-fp r" style="--d:0.32s"><svg viewBox="0 0 40 70" aria-hidden="true"><ellipse cx="20" cy="44" rx="11" ry="20"/><circle cx="11" cy="16" r="3.6"/><circle cx="18" cy="11" r="3.9"/><circle cx="25.5" cy="12" r="3.5"/><circle cx="31" cy="17" r="3"/><circle cx="34" cy="23.5" r="2.6"/></svg></i><i class="bf-fp l" style="--d:0.64s"><svg viewBox="0 0 40 70" aria-hidden="true"><ellipse cx="20" cy="44" rx="11" ry="20"/><circle cx="11" cy="16" r="3.6"/><circle cx="18" cy="11" r="3.9"/><circle cx="25.5" cy="12" r="3.5"/><circle cx="31" cy="17" r="3"/><circle cx="34" cy="23.5" r="2.6"/></svg></i><i class="bf-fp r" style="--d:0.96s"><svg viewBox="0 0 40 70" aria-hidden="true"><ellipse cx="20" cy="44" rx="11" ry="20"/><circle cx="11" cy="16" r="3.6"/><circle cx="18" cy="11" r="3.9"/><circle cx="25.5" cy="12" r="3.5"/><circle cx="31" cy="17" r="3"/><circle cx="34" cy="23.5" r="2.6"/></svg></i><i class="bf-fp l" style="--d:1.28s"><svg viewBox="0 0 40 70" aria-hidden="true"><ellipse cx="20" cy="44" rx="11" ry="20"/><circle cx="11" cy="16" r="3.6"/><circle cx="18" cy="11" r="3.9"/><circle cx="25.5" cy="12" r="3.5"/><circle cx="31" cy="17" r="3"/><circle cx="34" cy="23.5" r="2.6"/></svg></i></div><div class="bf-msg" id="bufferMsg"></div></div>
 <div class="toast" id="toast">알림 메시지</div>
 
 <script>
 /* ===== v11.175: 오류 기록 — 그냥 넘기던 오류를 이 기기에 최근 30개까지 남김 (같은 오류는 횟수만 늘림)
    설정 → 문의사항에서 '오류 기록'을 복사·이메일로 보낼 수 있음. 서버로는 보내지 않음(사용자가 직접 보낼 때만) ===== */
-const ERR_KEY = 'errLog', ERR_MAX = 30, APP_BUILD = 'v11.175';
+const ERR_KEY = 'errLog', ERR_MAX = 30, APP_BUILD = 'v11.187';
 let errLogMem = null, errSaveTimer = null;
 function errLogAll() {
   if (!errLogMem) { try { const a = JSON.parse(localStorage.getItem(ERR_KEY) || '[]'); errLogMem = Array.isArray(a) ? a : []; } catch (_) { errLogMem = []; } }
@@ -3173,32 +3291,36 @@ const notiAllIds = () => notiIds().concat(Array.from({ length: NOTI_DAYS * 10 },
 /* v11.82: 알림이 안 뜨던 문제 —
    ① 안드로이드 8 이상은 '알림 채널'의 중요도가 낮으면 소리·팝업 없이 숨어 버림 → 중요도 높음 채널을 따로 만듦
    ② 안드로이드 12 이상은 '정확한 시간 알람' 허용이 없으면 절전 중에 한참 늦게(또는 안) 울림 → 허용 화면으로 안내 + 절전 중에도 울리게 */
-const NOTI_CHANNEL = 'daily_line_sound';   // v11.99: 소리 나는 새 채널 (채널은 한 번 만들면 소리 설정을 못 바꿔서 새로 만듦)
-const NOTI_SOUND = 'geuljaguk_chime.wav';
+/* v11.181: 알림 소리 = 휴대폰 기본 알림음 (채널은 한 번 만들면 소리를 못 바꿔서 새 채널로) */
+const NOTI_CHANNEL = 'daily_line_v3';
+const OLD_NOTI_CHANNELS = ['daily_line', 'daily_line_sound', 'comment_alerts'];
 async function ensureNotiChannel(LN) {
-  try { if (LN.createChannel) await LN.createChannel({ id: NOTI_CHANNEL, name: '오늘의 한 줄', description: '매일 정한 시간에 오는 명언 알림', importance: 4, visibility: 1, vibration: true, lights: true, sound: NOTI_SOUND }); } catch (e) { logErr('ensureNotiChannel', e); }
-  try { if (LN.deleteChannel) await LN.deleteChannel({ id: 'daily_line' }); } catch (e) { logErr('ensureNotiChannel', e); }   // 소리 없던 예전 채널 정리
+  try { if (LN.createChannel) await LN.createChannel({ id: NOTI_CHANNEL, name: '오늘의 한 줄', description: '매일 정한 시간에 오는 명언 알림', importance: 4, visibility: 1, vibration: true, lights: true }); } catch (e) { logErr('ensureNotiChannel', e); }
+  for (const id of OLD_NOTI_CHANNELS) { try { if (LN.deleteChannel) await LN.deleteChannel({ id }); } catch (e) { logErr('ensureNotiChannel', e); } }   // 예전 채널(자체 알림음) 정리
 }
 /* v11.132: 쓰지 않던 정확한 알람 권한 요청(askExactAlarm) 삭제 — 매니페스트에서 권한을 뺐으므로 */
-/* v11.121: 알림에는 명언 전체 대신, 시간대에 맞는 짧은 안내 문구 (공통 10가지 + 시간대별 2가지씩) */
+/* v11.121: 알림에는 명언 전체 대신 짧은 안내 문구
+   v11.181: 갤럭시 S22 등에서 잘리지 않게 — 제목은 시간대 이름(10자 안팎), 본문은 한 줄(16자 안팎), 펼치면 안내까지 보임(largeBody) */
 const NOTI_TEASE = {
-  all: ['당신을 위한 글이 도착했어요 ✉️', '오늘의 한 줄이 살며시 도착했어요', '잠깐, 마음 쉬어 갈 문장 하나 놓고 갈게요', '지금 당신에게 꼭 필요한 한 줄이 있어요',
-        '오늘 당신 몫으로 남겨 둔 문장이 있어요', '마음에 발자국 하나 남기러 왔어요 👣', '1분이면 충분해요, 오늘의 글을 펼쳐 보세요', '누군가에게는 오늘 꼭 필요했던 문장이래요',
-        '바쁜 하루 사이, 숨 한 번 고르고 가요', '{name}님에게 건네고 싶은 말이 있어요'],
-  morning:   ['좋은 아침이에요 ☀️ 하루를 여는 한 줄이 왔어요', '오늘을 시작하기 전, 마음에 담아 갈 문장 하나'],
-  noon:      ['점심은 챙기셨나요? 마음에도 한 줄 채워 가세요', '커피 한 모금 사이, 읽고 가면 좋은 한 줄 ☕'],
-  afternoon: ['나른한 오후, 기지개 같은 한 줄이 왔어요', '오후가 길게 느껴질 때, 잠깐 쉬어 가는 문장'],
-  evening:   ['오늘 하루도 수고 많았어요. 토닥이는 한 줄이 왔어요', '하루를 마무리하며 읽기 좋은 글이 도착했어요'],
-  night:     ['잠들기 전, 마음을 덮어 줄 한 줄 🌙', '고요한 밤, 당신에게만 들려주고 싶은 말이 있어요']
+  title: { morning: ['☀️ 아침의 한 줄', '☀️ 좋은 아침이에요'], noon: ['☕ 점심의 한 줄', '☕ 잠깐 쉬어 가요'], afternoon: ['🌤️ 오후의 한 줄', '🌤️ 기지개 한 번 켜요'],
+           evening: ['🌆 저녁의 한 줄', '🌆 오늘도 수고했어요'], night: ['🌙 잠들기 전 한 줄', '🌙 고요한 밤이에요'] },
+  all: ['오늘의 한 줄이 도착했어요 ✉️', '마음 쉬어 갈 문장 하나 왔어요', '지금 꼭 필요한 한 줄이 있어요', '마음에 발자국 하나 남길게요 👣',
+        '1분이면 충분해요, 펼쳐 보세요', '숨 한 번 고르고 읽고 가요', '오늘 몫으로 남겨 둔 문장이에요', '{name}님께 건네는 말이 있어요'],
+  morning:   ['하루를 여는 문장이 왔어요', '마음에 담아 갈 한 줄이에요'],
+  noon:      ['마음에도 한 줄 채워 가세요', '커피 한 모금, 한 줄 한 번 ☕'],
+  afternoon: ['쉬어 가기 좋은 문장이에요', '나른한 오후에 건네는 한 줄'],
+  evening:   ['토닥이는 한 줄이 왔어요', '하루를 마무리하는 문장이에요'],
+  night:     ['마음을 덮어 줄 한 줄이에요', '당신에게만 들려주는 말이에요']
 };
-const NOTI_BODY = ['눌러서 오늘의 글을 펼쳐 보세요', '어떤 문장일지 궁금하지 않나요?', '오늘의 한 걸음도 함께 기다리고 있어요'];
+const NOTI_BODY = ['눌러서 오늘의 글을 펼쳐 보세요', '어떤 문장일지 궁금하지 않나요?', '오늘의 한 걸음도 함께 기다려요'];
 function notiTease(at, j = 0) {
   const h = at.getHours(), slot = h >= 5 && h < 11 ? 'morning' : h < 14 && h >= 11 ? 'noon' : h >= 14 && h < 18 ? 'afternoon' : h >= 18 && h < 22 ? 'evening' : 'night';
   const pool = NOTI_TEASE[slot].concat(NOTI_TEASE.all), n = (authUser && authUser.name) || '';
-  const k = dayIndex(at) * 7 + j * 3;
-  let t = pool[((k % pool.length) + pool.length) % pool.length];
-  if (t.includes('{name}')) t = n ? t.replace('{name}', n) : '당신에게 건네고 싶은 말이 있어요';
-  return { title: t, body: NOTI_BODY[((dayIndex(at) + j) % NOTI_BODY.length + NOTI_BODY.length) % NOTI_BODY.length] };
+  const k = dayIndex(at) * 7 + j * 3, pick = (a, x) => a[((x % a.length) + a.length) % a.length];
+  let t = pick(pool, k);
+  if (t.includes('{name}')) t = n && n.length <= 5 ? t.replace('{name}', n) : '당신께 건네는 말이 있어요';
+  const cta = pick(NOTI_BODY, dayIndex(at) + j);
+  return { title: pick(NOTI_TEASE.title[slot], dayIndex(at) + j), body: t, largeBody: `${t}\n${cta}` };
 }
 /* 알림 제목 5가지를 날마다 돌려 씀 */
 const NOTI_TITLES = ['오늘의 한 줄이 도착했어요', '잠깐, 마음 쉬어 갈 문장 하나', '오늘 당신에게 건네는 문장이에요', '{name}님, 오늘의 문장을 펼쳐 볼까요?'];
@@ -3218,7 +3340,7 @@ async function testNotification() {
     await ensureNotiChannel(LN);
     const q = baseQuotes[dayIndex(new Date()) % baseQuotes.length];
     const tz = notiTease(new Date());
-    await LN.schedule({ notifications: [{ id: 99, title: tz.title, body: tz.body, channelId: NOTI_CHANNEL, smallIcon: 'ic_stat_geuljaguk', schedule: { at: new Date(Date.now() + 10000), allowWhileIdle: true } }] });
+    await LN.schedule({ notifications: [{ id: 99, title: tz.title, body: tz.body, largeBody: tz.largeBody, channelId: NOTI_CHANNEL, smallIcon: 'ic_stat_geuljaguk', schedule: { at: new Date(Date.now() + 10000), allowWhileIdle: true } }] });
     showToast('10초 뒤에 시험 알림이 와요. 앱을 닫고 기다려 보세요.');
   } catch (e) { showToast(`알림을 보내지 못했어요. (${errCode(e)})`); }
 }
@@ -3240,8 +3362,8 @@ async function scheduleDailyNotifications(askPermission = false) {
       const at = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i, hour, minute);
       if (at <= now) return;
       const q = baseQuotes[(dayIndex(at) * times.length + j) % baseQuotes.length];   // 같은 날 다른 시간엔 다른 글귀
-      const { title, body } = notiTease(at, j);   // v11.121: 명언 전체 대신 짧은 안내 문구
-      list.push({ id: 1000 + i * 10 + j, title, body, channelId: NOTI_CHANNEL, smallIcon: 'ic_stat_geuljaguk', sound: NOTI_SOUND, extra: { qid: q.id }, schedule: { at, allowWhileIdle: true } });
+      const { title, body, largeBody } = notiTease(at, j);   // v11.121: 명언 전체 대신 짧은 안내 문구
+      list.push({ id: 1000 + i * 10 + j, title, body, largeBody, channelId: NOTI_CHANNEL, smallIcon: 'ic_stat_geuljaguk', extra: { qid: q.id }, schedule: { at, allowWhileIdle: true } });
     });
     if (list.length) await LN.schedule({ notifications: list });
     return true;
@@ -3283,6 +3405,57 @@ async function removeNotiTime(t) {
   notiTimes = notiTimes.filter(x => x !== t); await applyNotiTimes(`${formatTime(t)} 알림이 삭제되었습니다.`);
 }
 function togglePresetTime(t) { notiTimes.includes(t) ? removeNotiTime(t) : addNotiTime(t); }
+/* ===== v11.180: 알림 시간 휠 — 오전/오후 · 시 · 분(10분 단위)을 굴려서 고름 ===== */
+const NW_ITEM = 52;
+const NW_COLS = { ap: ['오전', '오후'], h: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], m: ['00', '10', '20', '30', '40', '50'] };
+function openNotiWheel() {
+  if (!isNotificationEnabled) { showToast("먼저 위의 '매일 알림 받기'를 켜 주세요."); return; }
+  triggerHaptic();
+  closeNotiWheel(true);
+  const quick = [['아침 8시', '08:00'], ['점심 12시', '12:00'], ['밤 10시', '22:00']];
+  const col = k => `<div class="nw-col nw-${k}" data-k="${k}" tabindex="0" aria-label="${{ ap: '오전 오후', h: '시', m: '분' }[k]}"><div class="nw-pad"></div>${NW_COLS[k].map(v => `<div class="nw-it">${v}</div>`).join('')}<div class="nw-pad"></div></div>`;
+  const el = document.createElement('div'); el.id = 'ntSheet';
+  el.innerHTML = `<div class="nw-dim" onclick="closeNotiWheel()"></div>
+    <div class="nw-sheet" role="dialog" aria-label="알림 시간 고르기"><div class="nw-grab"></div>
+      <h3>몇 시에 받을까요?</h3>
+      <div class="nw-wheel"><div class="nw-band"></div>${col('ap')}${col('h')}<span class="nw-colon">:</span>${col('m')}</div>
+      <div class="nw-quick">${quick.map(([l, t]) => `<button type="button" onclick="setNotiWheel('${t}')">${l}</button>`).join('')}</div>
+      <button type="button" class="nw-go" onclick="addNotiFromWheel()">이 시간으로 추가</button>
+      <button type="button" class="nw-cancel" onclick="closeNotiWheel()">취소</button>
+    </div>`;
+  document.body.appendChild(el);
+  el.querySelectorAll('.nw-col').forEach(c => {
+    let t; c.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(() => markNotiWheel(c), 80); }, { passive: true });
+    c.addEventListener('click', ev => { const it = ev.target.closest('.nw-it'); if (it) { const i = [...c.querySelectorAll('.nw-it')].indexOf(it); c.scrollTo({ top: i * NW_ITEM, behavior: 'smooth' }); } });
+  });
+  const next = ['08:00', '12:00', '22:00', '09:00', '19:00'].find(t => !notiTimes.includes(t)) || '09:00';
+  requestAnimationFrame(() => { setNotiWheel(next, true); el.classList.add('show'); });
+}
+function markNotiWheel(c) {
+  const i = Math.round(c.scrollTop / NW_ITEM);
+  c.querySelectorAll('.nw-it').forEach((it, j) => it.classList.toggle('on', j === i));
+}
+function setNotiWheel(t, instant) {
+  const [H, M] = t.split(':').map(Number);
+  const idx = { ap: H < 12 ? 0 : 1, h: ((H % 12) || 12) - 1, m: Math.min(5, Math.round(M / 10)) };
+  document.querySelectorAll('#ntSheet .nw-col').forEach(c => { c.scrollTo({ top: idx[c.dataset.k] * NW_ITEM, behavior: instant ? 'auto' : 'smooth' }); markNotiWheel(c); setTimeout(() => markNotiWheel(c), 350); });
+  if (!instant) triggerHaptic();
+}
+function notiWheelValue() {
+  const v = {}; document.querySelectorAll('#ntSheet .nw-col').forEach(c => { const n = NW_COLS[c.dataset.k].length; v[c.dataset.k] = Math.max(0, Math.min(n - 1, Math.round(c.scrollTop / NW_ITEM))); });
+  let h = NW_COLS.h[v.h] % 12; if (v.ap === 1) h += 12;
+  return `${String(h).padStart(2, '0')}:${NW_COLS.m[v.m]}`;
+}
+async function addNotiFromWheel() {
+  const t = notiWheelValue();
+  if (notiTimes.includes(t)) { triggerHaptic(); showToast(`${formatTime(t)}은 이미 있어요.`); return; }
+  closeNotiWheel(); await addNotiTime(t);
+}
+function closeNotiWheel(now) {
+  const el = document.getElementById('ntSheet'); if (!el) return;
+  if (now) { el.remove(); return; }
+  el.classList.remove('show'); setTimeout(() => el.remove(), 260);
+}
 function addNotiTimeFromInput() { const i = document.getElementById('notiTimeInput'); if (i) addNotiTime(i.value); }
 async function setNotiTime(t) { return addNotiTime(t); }
 function toggleNotification() { triggerHaptic(); setNotification(!isNotificationEnabled); }
@@ -3635,6 +3808,7 @@ function slideInner(q, idx) {
           <button type="button" class="icon-circle-btn ${isBm ? 'active' : ''}" id="btn-bookmark-${q.id}" title="좋아요" onclick="toggleBookmark(${q.id})"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path></svg></button>
           <button type="button" class="icon-circle-btn comment-btn" title="댓글" onclick="openComments(${q.id})"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg><span class="comment-count" id="cc-${q.id}" data-qid="${q.id}">${commentBadge(q.id)}</span></button>
         </div>
+        ${dockHTML(q, isBm)}
       </div>
 `;
 }
@@ -3684,6 +3858,76 @@ document.addEventListener('click', e => {
   if (closeOpenGuides() && e.target.closest('.quote-slide') && !e.target.closest('button, .header-category-badge')) { e.stopPropagation(); e.preventDefault(); }
 }, true);
 
+/* ===== v11.178: 아이콘 모아 보기 — 읽기 설정 → 아이콘 → '한곳에 모아 보기'를 고르면
+   카테고리·오늘의 한 걸음을 뺀 버튼(홈·설정·메모·공유·좋아요·댓글)을 오른쪽 아래 버튼 하나에 모으고, 누르면 위로 한 줄로 펼쳐짐 ===== */
+let iconDock = localStorage.getItem('iconDock') === '1';
+document.body.classList.toggle('icon-dock', iconDock);
+const DOCK_ITEMS = [   // 아래(펼침 버튼 쪽) → 위
+  ['comment', '댓글', '<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>'],
+  ['like', '좋아요', '<path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path>'],
+  ['share', '공유', '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>'],
+  ['memo', '메모', '<path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"></path>'],
+  ['set', '읽기 설정', '<rect x="3" y="3" width="12" height="12" rx="3"></rect><rect x="9" y="9" width="12" height="12" rx="3"></rect>'],
+  ['home', '홈으로', '<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline>']
+];
+function dockHTML(q, isBm) {
+  return `<div class="dock" data-qid="${q.id}">
+    <div class="dock-list" role="menu">${DOCK_ITEMS.map(([k, label, svg], i) => `
+      <div class="dock-row" style="--i:${i}"><span class="dock-label">${label}</span>
+        <button type="button" role="menuitem" class="icon-circle-btn dock-btn dock-${k} ${k === 'like' && isBm ? 'active' : ''} ${k === 'memo' && memoOf(q.id) ? 'has-memo' : ''}" aria-label="${label}" onclick="dockGo(event, '${k}', ${q.id})"><svg viewBox="0 0 24 24">${svg}</svg>${k === 'comment' ? `<span class="comment-count" data-qid="${q.id}">${commentBadge(q.id)}</span>` : ''}</button></div>`).join('')}
+    </div>
+    <button type="button" class="icon-circle-btn dock-toggle" aria-label="버튼 모음 열기" aria-expanded="false" onclick="toggleDock(event, this)"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"></circle><circle cx="12" cy="12" r="1.6"></circle><circle cx="19" cy="12" r="1.6"></circle></svg></button>
+  </div>`;
+}
+function closeDocks(except) {
+  document.querySelectorAll('.dock.open').forEach(d => { if (d !== except) { d.classList.remove('open'); const sl = d.closest('.quote-slide'); if (sl) sl.classList.remove('dock-on'); const t = d.querySelector('.dock-toggle'); if (t) { t.setAttribute('aria-expanded', 'false'); t.setAttribute('aria-label', '버튼 모음 열기'); } } });
+}
+function toggleDock(ev, btn) {
+  if (ev) ev.stopPropagation();
+  triggerHaptic();
+  const d = btn.closest('.dock'); const open = !d.classList.contains('open');
+  closeDocks(d); d.classList.toggle('open', open);
+  const sl = d.closest('.quote-slide'); if (sl) sl.classList.toggle('dock-on', open);   // 펼치면 뒤 글상자를 흐리게
+  btn.setAttribute('aria-expanded', String(open)); btn.setAttribute('aria-label', open ? '버튼 모음 닫기' : '버튼 모음 열기');
+}
+function dockGo(ev, k, id) {
+  if (ev) ev.stopPropagation();
+  closeDocks();
+  if (k === 'home') return goHomeWithIntro();
+  if (k === 'set') return openReadSettings();
+  if (k === 'memo') return openMemo(id);
+  if (k === 'share') return openShareModal(id);
+  if (k === 'comment') return openComments(id);
+  if (k === 'like') { toggleBookmark(id); return; }
+}
+function syncDock(id) {
+  document.querySelectorAll(`.dock[data-qid="${id}"]`).forEach(d => {
+    const like = d.querySelector('.dock-like'); if (like) like.classList.toggle('active', bookmarks.includes(id));
+    const memo = d.querySelector('.dock-memo'); if (memo) memo.classList.toggle('has-memo', !!memoOf(id));
+  });
+}
+function setIconDock(on) {
+  triggerHaptic();
+  iconDock = !!on; localStorage.setItem('iconDock', on ? '1' : '0');
+  document.body.classList.toggle('icon-dock', iconDock); closeDocks();
+  openSettingsModal('main');
+  showToast(on ? '버튼이 오른쪽 아래에 모아졌습니다.\n누르면 펼쳐져요.' : '버튼이 원래 자리로 돌아갔습니다.');
+}
+document.addEventListener('click', e => { if (!e.target.closest('.dock')) closeDocks(); });
+document.addEventListener('scroll', () => closeDocks(), true);
+function settingsIconHTML() {
+  return `
+    <div class="settings-hint">슬라이드 화면의 버튼을 어떻게 둘지 골라요.<br>카테고리와 오늘의 한 걸음은 그대로 있어요.</div>
+    <div class="dock-pick">
+      <button type="button" class="dock-opt ${iconDock ? '' : 'on'}" onclick="setIconDock(false)" aria-pressed="${!iconDock}">
+        <span class="dock-pic"><i class="dp-a"></i><i class="dp-b"></i><i class="dp-c"></i><i class="dp-d"></i><i class="dp-e"></i><i class="dp-f"></i><em></em>${iconDock ? '' : '<span class="bt-check">✓</span>'}</span>
+        <b>따로 보기</b><small>버튼이 네 귀퉁이에</small></button>
+      <button type="button" class="dock-opt ${iconDock ? 'on' : ''}" onclick="setIconDock(true)" aria-pressed="${iconDock}">
+        <span class="dock-pic one"><i class="dp-one"></i><em></em>${iconDock ? '<span class="bt-check">✓</span>' : ''}</span>
+        <b>한곳에 모아 보기</b><small>오른쪽 아래 버튼 하나</small></button>
+    </div>`;
+}
+
 function toggleBookmark(id) {
   triggerHaptic();
   const btn = document.getElementById(`btn-bookmark-${id}`);
@@ -3693,6 +3937,7 @@ function toggleBookmark(id) {
     bookmarks.push(id); if (btn) btn.classList.add('active'); showToast('좋아요 목록에 추가되었습니다!');
   }
   localStorage.setItem('bookmarkedQuotes', JSON.stringify(bookmarks));
+  syncDock(id);
 }
 function removeBookmark(e, id) {
   e.stopPropagation(); triggerHaptic();
@@ -4230,7 +4475,7 @@ function toggleReplies(id) {
 function commentItemHTML(c, isReply, nReplies = 0) {
   return `
       <div class="comment-item ${isReply ? 'is-reply' : ''} ${c.mine ? 'is-mine' : ''}" id="ci-${c.id}" data-cid="${c.id}">
-        <div class="comment-avatar">${c.photo && isSafePhoto(c.photo) ? `<img class="avatar-img" src="${c.photo}" alt="">` : c.avatar && c.avatar !== 'photo' ? escapeHTML(c.avatar) : escapeHTML((c.author || '?').slice(0, 1))}</div>
+        <div class="comment-avatar">${c.photo && isSafePhoto(c.photo) ? `<img class="avatar-img" src="${c.photo}" alt="">` : c.avatar && c.avatar !== 'photo' ? (avArt(c.avatar) || escapeHTML(c.avatar)) : escapeHTML((c.author || '?').slice(0, 1))}</div>
         <div class="comment-body">
           <div class="comment-meta"><b>${escapeHTML(c.author || '익명')}</b>${c.mine ? '<span class="mine-tag">내 댓글</span>' : ''}${c.reportedByMe ? '<span class="c-reported" title="내가 신고한 댓글이에요">⚠ 신고된 글</span>' : ''}<span class="comment-time">${timeAgo(c.at)}${c.edited ? '<span class="c-edited"> · 수정됨</span>' : ''}</span></div>
           <div class="comment-text">${escapeHTML(c.text).replace(/\n/g, '<br>')}</div>
@@ -4602,13 +4847,27 @@ setInterval(() => { if (!document.hidden) { renderTopComment(); refreshCommentCo
    - Firebase 연결 시: 이메일 / 구글 / Apple 로그인 (익명으로 쓰던 댓글은 회원가입 시 그대로 이어짐)
    - Firebase 연결 전: '테스트 로그인'으로 화면과 흐름만 확인 (기기에만 저장)
    - 카카오: 별도 서버(커스텀 토큰)가 필요해 준비 중 */
-const AVATARS = ['🌿', '🌸', '☀️', '🌙', '📚'];
+/* v11.184: 기본 프로필 사진 = 글자국 분위기의 그림(책·만년필·찻잔·나뭇잎·초승달). 저장 값은 예전처럼 이모지 그대로라
+   서버·예전 글과 호환되고, 화면에서만 그림으로 바꿔 그림(예전에 고른 🌸·☀️도 그림으로) */
+const AVATARS = ['📚', '🖋️', '🍵', '🌿', '🌙'];
+const AV_NAME = { '📚': '책', '🖋️': '만년필', '🍵': '찻잔', '🌿': '나뭇잎', '🌙': '초승달', '🌸': '꽃', '☀️': '해' };
+const AV_ART = {
+  '📚': '<rect width="40" height="40" fill="#efe3cf"/><path d="M8 13.5c4-1.6 8-1.4 12 1v14.5c-4-2.4-8-2.6-12-1z" fill="#fffaf0" stroke="#6b4a32" stroke-width="1.4" stroke-linejoin="round"/><path d="M32 13.5c-4-1.6-8-1.4-12 1v14.5c4-2.4 8-2.6 12-1z" fill="#fffaf0" stroke="#6b4a32" stroke-width="1.4" stroke-linejoin="round"/><path d="M11 17.5c2.4-.7 4.6-.5 6.6.4M11 21c2.4-.7 4.6-.5 6.6.4M22.4 17.9c2-.9 4.2-1.1 6.6-.4M22.4 21.4c2-.9 4.2-1.1 6.6-.4" stroke="#c9ad8c" stroke-width="1.1" stroke-linecap="round" fill="none"/><path d="M20 14.5v14.5" stroke="#6b4a32" stroke-width="1.2"/>',
+  '🖋️': '<rect width="40" height="40" fill="#e9dfd2"/><g transform="rotate(-40 20 20)"><rect x="16.5" y="6" width="7" height="17" rx="3.2" fill="#6b4a32"/><rect x="16.5" y="18.5" width="7" height="2.2" fill="#c9a35c"/><path d="M17 23h6l-3 10z" fill="#d9b874" stroke="#8a6a3a" stroke-width=".8" stroke-linejoin="round"/><path d="M20 26.2v5" stroke="#6b4a32" stroke-width=".9"/><rect x="22.3" y="8" width="1.6" height="8" rx=".8" fill="#c9a35c"/></g><path d="M10 31.5c3-1.4 5-1.4 7.5 0" stroke="#6b4a32" stroke-width="1.3" stroke-linecap="round" fill="none" opacity=".55"/>',
+  '🍵': '<rect width="40" height="40" fill="#e3e9d9"/><path d="M15 10.5c-1.4 1.6 1.4 2.6 0 4.2M20 9.5c-1.4 1.6 1.4 2.6 0 4.2M25 10.5c-1.4 1.6 1.4 2.6 0 4.2" stroke="#9aa88b" stroke-width="1.3" stroke-linecap="round" fill="none"/><path d="M10.5 18h19v4.5a9.5 8.5 0 0 1-19 0z" fill="#fffaf0" stroke="#6b4a32" stroke-width="1.4" stroke-linejoin="round"/><path d="M29.5 20h1.7a2.8 2.8 0 0 1 0 5.6h-2.4" fill="none" stroke="#6b4a32" stroke-width="1.4"/><path d="M8.5 31h23" stroke="#6b4a32" stroke-width="1.4" stroke-linecap="round"/><path d="M13 21.3h14" stroke="#b8c7a3" stroke-width="2" stroke-linecap="round"/>',
+  '🌿': '<rect width="40" height="40" fill="#e2ead8"/><path d="M12 30C12 18 19 10 30 9c0 11-7 19-18 21z" fill="#8aa676" stroke="#5d7a4c" stroke-width="1.3" stroke-linejoin="round"/><path d="M12 30C17 24 21 19 27 12.5M17 24.3l-.8-4.6M20.2 20.6l-.4-4.3M17.2 24.2l4.6-.6M20.4 20.5l4.3-.4" stroke="#e9f0df" stroke-width="1.1" stroke-linecap="round" fill="none"/><path d="M12 30l-3 3" stroke="#5d7a4c" stroke-width="1.4" stroke-linecap="round"/>',
+  '🌙': '<rect width="40" height="40" fill="#dfe2ea"/><path d="M24.5 9.5a11 11 0 1 0 6 18.3A9 9 0 0 1 24.5 9.5z" fill="#f2d48a" stroke="#c29a45" stroke-width="1.2" stroke-linejoin="round"/><path d="M29 12.5l.7 1.6 1.6.7-1.6.7-.7 1.6-.7-1.6-1.6-.7 1.6-.7zM31.5 20.5l.45 1 1 .45-1 .45-.45 1-.45-1-1-.45 1-.45z" fill="#fffaf0"/>',
+  '🌸': '<rect width="40" height="40" fill="#f2e3df"/><g fill="#e7b1a8" stroke="#c98478" stroke-width="1"><circle cx="20" cy="13.5" r="5"/><circle cx="26.2" cy="18" r="5"/><circle cx="23.8" cy="25.3" r="5"/><circle cx="16.2" cy="25.3" r="5"/><circle cx="13.8" cy="18" r="5"/></g><circle cx="20" cy="20" r="3.4" fill="#d9a55a"/>',
+  '☀️': '<rect width="40" height="40" fill="#f3e8cf"/><g stroke="#d7a443" stroke-width="1.8" stroke-linecap="round"><path d="M20 7v4M20 29v4M7 20h4M29 20h4M10.8 10.8l2.8 2.8M26.4 26.4l2.8 2.8M10.8 29.2l2.8-2.8M26.4 13.6l2.8-2.8"/></g><circle cx="20" cy="20" r="6.5" fill="#efc35d" stroke="#d7a443" stroke-width="1.3"/>'
+};
+const avArt = k => AV_ART[k] ? `<svg class="av-art" viewBox="0 0 40 40" aria-hidden="true">${AV_ART[k]}</svg>` : '';
 const NICK_LOCK_DAYS = 30;   // v9.3: 닉네임은 한 달(30일)에 한 번 변경
 const isSafePhoto = u => typeof u === 'string' && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(u);
 /* 프로필 그림: avatar가 'photo'면 내 사진, 아니면 아이콘 */
 function avatarHTML(avatar, photo, fallback = '👤') {
   if (avatar === 'photo' && isSafePhoto(photo)) return `<img class="avatar-img" src="${photo}" alt="">`;
-  return escapeHTML(avatar && avatar !== 'photo' ? avatar : fallback);
+  const k = avatar && avatar !== 'photo' ? avatar : fallback;
+  return avArt(k) || escapeHTML(k);
 }
 function nickUnlockAt() {
   const t = (authUser && authUser.nickSetAt) || +localStorage.getItem('nicknameSetAt') || 0;
@@ -4974,7 +5233,7 @@ function settingsProfileHTML() {   /* v11.159: 프로필 — 묶음 카드(내 �
   const a = draftAvatar || (authUser && authUser.avatar) || '🌿';
   const photo = draftPhoto || authUser.photo || '';
   const how = { kakao: '카카오', google: 'Google', email: '이메일', apple: 'Apple' }[authUser.provider] || '미리보기';
-  const cur = a === 'photo' && isSafePhoto(photo) ? `<img class="pc-mini" src="${photo}" alt="">` : (a === 'photo' ? '📷' : a);
+  const cur = a === 'photo' && isSafePhoto(photo) ? `<img class="pc-mini" src="${photo}" alt="">` : (a === 'photo' ? '📷' : (AV_ART[a] ? `<span class="pc-mini pc-mini-art">${avArt(a)}</span>` : a));
   const photoInput = `<input type="file" accept="image/*" onchange="pickPhoto(this)" hidden>`;
   return `<div class="profile-page pc-page">
     <div class="pc-head">
@@ -4990,7 +5249,7 @@ function settingsProfileHTML() {   /* v11.159: 프로필 — 묶음 카드(내 �
       <button type="button" class="pc-row" onclick="toggleAvatarPick()"><b>프로필 사진</b><span>${cur} 바꾸기 ${avatarPickOpen ? '⌄' : '›'}</span></button>
       ${avatarPickOpen ? `<div class="pc-pick">
         <div class="avatar-grid">
-          ${AVATARS.map(e => `<div class="avatar-opt ${e === a ? 'active' : ''}" onclick="pickAvatar('${e}')">${e}</div>`).join('')}
+          ${AVATARS.map(e => `<div class="avatar-opt ${e === a ? 'active' : ''}" role="button" aria-label="${AV_NAME[e] || ''}" onclick="pickAvatar('${e}')">${avArt(e) || e}</div>`).join('')}
           <label class="avatar-opt photo-opt ${a === 'photo' ? 'active' : ''}" onclick="return photoTap(event, 'settings')">
             ${isSafePhoto(photo) ? `<img class="avatar-img" src="${photo}" alt="">` : '<span>📷</span>'}${photoInput}
           </label>
@@ -5139,7 +5398,7 @@ function askDeleteAccount() {
   triggerHaptic();
   prepModal('회원 탈퇴');
   document.getElementById('modalContent').innerHTML = `
-    <p style="font-size:.92rem;line-height:1.7;color:#cbd5e1;margin-bottom:18px;word-break:keep-all;">탈퇴하면 계정과 내가 쓴 <b>모든 댓글이 삭제</b>되고<br>되돌릴 수 없어요.<br><small style="color:#8e8e93;">좋아요와 설정은 이 기기에 남아 있어요.</small></p>
+    <p style="font-size:.92rem;line-height:1.7;color:#cbd5e1;margin-bottom:18px;word-break:keep-all;">탈퇴하면 계정과 내가 쓴 <b>모든 댓글이 삭제</b>되고<br>되돌릴 수 없어요.</p>
     <button type="button" class="share-option-btn primary" style="background:#ef4444;border-color:#ef4444;color:#fff;" onclick="doDeleteAccount()">탈퇴하기</button>
     <button type="button" class="share-option-btn ghost" onclick="closeModal(); openSettingsModal('profile')">취소</button>`;
   showModalElement();
@@ -5371,8 +5630,8 @@ async function openNoticeModal() {
 function appIntroHTML() {
   const ic = (document.querySelector('#homeHeader .book-icon') || {}).src || '';
   return `<div class="app-intro"><img class="ai-icon" src="${ic}" alt=""><div class="ai-name">글자국</div>
-    <div class="ai-line">매일 한 걸음, 마음에 새기는 문장</div>
-    <p class="ai-desc">하루 한 줄 좋은 글을 읽고<br>공감과 댓글로 마음을 나누는 곳이에요.</p></div>`;
+    <div class="ai-line">글 한 줄, 마음 한 걸음</div>
+    <p class="ai-desc">읽고, 간직하고, 나누는 곳.<br>오늘의 한 줄이 당신의 발자국이 돼요.</p></div>`;
 }
 /* v11.110: 웹페이지는 휴대폰 브라우저로 열기 */
 function openExternal(url) { triggerHaptic(); try { window.open(url, '_blank'); } catch (e) { location.href = url; } }
@@ -5471,7 +5730,7 @@ function confirmDeleteMemo(id) {
   if (memoFrom === 'library') openLibraryModal('memos'); else closeModal();
   showToast('메모를 지웠어요');
 }
-function refreshMemoBtn(id) { const b = document.getElementById(`btn-memo-${id}`); if (b) b.classList.toggle('has-memo', !!memoOf(id)); }
+function refreshMemoBtn(id) { const b = document.getElementById(`btn-memo-${id}`); if (b) b.classList.toggle('has-memo', !!memoOf(id)); syncDock(id); }
 const MEMO_ICON = '<svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg>';
 const HEART_OUTLINE = '<svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>';
 const LINK_ICON = '<svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>';
@@ -5583,7 +5842,7 @@ function settingsMainHTML() {
   const fontLabel = fontLabelText();
   const colorName = (COLORS.find(c => c.hex === currentTextColor.toLowerCase()) || { name: '직접 선택' }).name;
   const name = authUser ? (authUser.name || '회원') : '프로필';
-  const sub = authUser ? `${PROVIDERS[authUser.provider] || ''} 계정 · 프로필 수정` : '로그인하고 프로필을 만들어보세요';
+  const sub = authUser ? '프로필 수정' : '로그인하고 프로필을 만들어보세요';   // v11.177: '○○ 계정' 문구 빼고 '프로필 수정'만
   /* v11.160: 설정 — 묶음 카드(프로필 화면과 같은 모양) */
   const row = (icon, label, fn, val = '') => `<button type="button" class="pc-row sc-row" onclick="${fn}"><i class="sc-ic">${icon}</i><b>${label}</b>${val ? `<span>${val}</span>` : ''}<em class="sc-chev">›</em></button>`;
   const notiVal = isNotificationEnabled ? (notiTimes.length > 1 ? `하루 ${notiTimes.length}번` : '매일 ' + formatTime(notiTimes[0])) : '꺼짐';
@@ -5600,7 +5859,7 @@ function settingsMainHTML() {
     </div>
     <div class="pc-lab">커뮤니티</div>
     <div class="pc-card">
-      ${row('💬', '내 댓글 · 명언', "openSettingsModal('comments')")}
+      ${row('💬', '작성한 글', "openSettingsModal('comments')")}
       ${row('🚫', '신고·차단 관리', "openSettingsModal('blocks')", blockedUsers.length ? `차단 ${blockedUsers.length}명` : '')}
       ${isAdminUser || (ADMIN_BUILD && authUser) ? row('🛡', '운영자 관리', "openSettingsModal('admin')", isAdminUser ? '' : '등록 필요') : ''}
     </div>
@@ -5616,8 +5875,8 @@ function settingsMainHTML() {
 /* v11.91: 읽기 설정은 아래에서 올라오는 작은 창(화면 1/3) — 탭으로 배경·글씨·음악을 바로 바꾸고 위쪽 글귀에서 바로 확인 */
 let readTab = 'bg';
 function settingsReadHTML() {
-  const tabs = [['bg', '🖼️ 배경'], ['text', '✍️ 글씨']];   // v11.123: 음악 탭 제거
-  const body = ({ bg: settingsBgHTML, text: settingsTextHTML, bgm: settingsBgmHTML }[readTab] || settingsBgHTML)();
+  const tabs = [['bg', '🖼️ 배경'], ['text', '✍️ 글씨'], ['icon', '🔘 아이콘']];   // v11.123: 음악 탭 제거 · v11.178: 아이콘 탭
+  const body = ({ bg: settingsBgHTML, text: settingsTextHTML, bgm: settingsBgmHTML, icon: settingsIconHTML }[readTab] || settingsBgHTML)();
   return `<div class="read-tabs" role="tablist"><div class="read-tabs-track">${tabs.map(([k, l]) => `<button type="button" role="tab" aria-selected="${readTab === k}" class="${readTab === k ? 'on' : ''}" onclick="readTab='${k}'; triggerHaptic(); openSettingsModal('main'); document.getElementById('settingsBody').scrollTop=0">${l}</button>`).join('')}</div></div>
     <div class="read-tab-body">${body}</div>`;
 }
@@ -5945,7 +6204,7 @@ function settingsBlocksHTML() {
     <div class="settings-section-label">신고한 댓글 ${rp.length ? `(${rp.length})` : ''}</div>
     <div class="settings-group block-list">${rp.length ? rp.map(r => `<div class="block-row"><span class="block-text"><b>${escapeHTML(r.author || '익명')}</b><br>${escapeHTML(r.text.length > 50 ? r.text.slice(0, 50) + '…' : r.text)}</span><button type="button" class="block-undo" onclick="unreportComment('${escapeHTML(r.id)}')">신고 취소</button></div>`).join('')
       : '<div class="block-empty">신고한 댓글이 없어요.</div>'}</div>
-    <div class="settings-hint">다른 사람의 댓글이나 명언을 꾹 누르면<br>신고하거나 차단할 수 있어요.<br>차단을 해제하면 그 사람의 글이 다시 보여요.</div>`;
+    <div class="settings-hint">다른 이용자가 작성한 글은 길게 누르면<br>신고하거나 차단할 수 있어요.<br>차단을 해제하면 다시 읽을 수 있어요.</div>`;
 }
 function settingsCommentsHTML() {
   if (actTab === 'replied') actTab = 'mine';
@@ -6042,7 +6301,6 @@ function settingsNotiHTML() {
   /* v11.115: 알림 설정 정리 — 켜기/끄기(매일 알림·댓글 알림) → 알림 시간 목록 → 시간 추가 → 진동은 맨 아래 */
   const slot = t => { const h = +t.slice(0, 2); return h < 5 ? ['🌙', '새벽'] : h < 11 ? ['🌅', '아침'] : h < 14 ? ['☀️', '점심'] : h < 18 ? ['🌤️', '오후'] : h < 22 ? ['🌆', '저녁'] : ['🌙', '밤']; };
   const times = notiTimes.slice().sort();
-  const presets = NOTI_PRESETS.filter(t => !notiTimes.includes(t));
   const full = notiTimes.length >= NOTI_MAX;
   return `<div class="sn-page">   <!-- v11.161: 묶음 카드 -->
     <div class="settings-section-label">알림 받기</div>
@@ -6052,12 +6310,10 @@ function settingsNotiHTML() {
     </div>
     <div class="settings-hint">알림이 안 오면 휴대폰 <b>설정 → 애플리케이션 → 글자국</b>에서<br>'알림'을 켜 주세요.</div>   <!-- v11.168: 댓글 알림 아래로 -->
     <div class="settings-section-label">알림 시간</div>
-    <div class="settings-group nt-group ${isNotificationEnabled ? '' : 'is-off'}">
-      ${times.length ? times.map(t => { const [ic, nm] = slot(t); return `<div class="nt-row"><span class="nt-ic">${ic}</span><span class="nt-time">${formatTime(t)}</span><span class="nt-slot">${nm}</span><button type="button" class="nt-del" aria-label="${formatTime(t)} 알림 지우기" title="지우기" onclick="removeNotiTime('${t}')"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>`; }).join('')
+    <div class="settings-group nt-group nt2 ${isNotificationEnabled ? '' : 'is-off'}">   <!-- v11.180: 큰 글씨 목록 + '알림 시간 추가'를 누르면 아래에서 휠이 올라옴 -->
+      ${times.length ? times.map(t => { const [ic] = slot(t); const [ap, hm] = formatTime(t).split(' '); return `<div class="nt-row"><span class="nt-ic">${ic}</span><span class="nt-big"><small>${ap}</small>${hm}</span><button type="button" class="nt-x" aria-label="${formatTime(t)} 알림 지우기" title="지우기" onclick="removeNotiTime('${t}')">✕</button></div>`; }).join('')
         : '<div class="nt-empty">아직 정한 시간이 없어요</div>'}
-      ${full ? `<div class="nt-full">알림 시간은 ${NOTI_MAX}개까지 정할 수 있어요</div>` : `
-      <div class="nt-add"><input type="time" class="time-input" id="notiTimeInput" value="09:00" ${isNotificationEnabled ? '' : 'disabled'} aria-label="추가할 시간"><button type="button" class="time-add-btn" onclick="addNotiTimeFromInput()">＋ 시간 추가</button></div>
-      ${presets.length ? `<div class="nt-presets"><span>추천</span>${presets.map(t => `<button type="button" class="nt-chip" onclick="togglePresetTime('${t}')">${formatTime(t)}</button>`).join('')}</div>` : ''}`}
+      ${full ? `<div class="nt-full">알림 시간은 ${NOTI_MAX}개까지 정할 수 있어요</div>` : `<button type="button" class="nt-addrow" onclick="openNotiWheel()" ${isNotificationEnabled ? '' : 'disabled'}>＋ 알림 시간 추가</button>`}
     </div>
     ${isNotificationEnabled ? '' : '<div class="settings-hint">알람을 켜면, 매일 정해진 시간에 명언을 받을 수 있어요.</div>'}
     <div class="settings-section-label">기타</div>
@@ -6100,7 +6356,7 @@ function openSettingsModal(page) {
   if (settingsPage === 'bgm') settingsPage = 'main';   // v11.123: 음악 화면 없음
   if (settingsScope === 'read' && ['bg', 'text'].includes(settingsPage)) { readTab = settingsPage; settingsPage = 'main'; }   // 읽기 창 안에서는 탭으로
   const prev = moved ? 0 : body.scrollTop;
-  const titles = { main: '⚙ 설정', bg: '배경', text: '글씨', noti: '알림 설정', bgm: '배경음악', login: '로그인', profile: '프로필 수정', comments: '내 댓글 · 명언', blocks: '신고·차단 관리', admin: '운영자 관리' };
+  const titles = { main: '⚙ 설정', bg: '배경', text: '글씨', noti: '알림 설정', bgm: '배경음악', login: '로그인', profile: '프로필 수정', comments: '작성한 글', blocks: '신고·차단 관리', admin: '운영자 관리' };
   if (settingsPage === 'profile' && !authUser) settingsPage = 'login';
   document.getElementById('settingsTitle').innerText = settingsPage === 'main' && settingsScope === 'read' ? '읽기 설정' : titles[settingsPage];
   document.getElementById('settingsBackBtn').style.display = settingsPage === 'main' ? 'none' : 'flex';
@@ -6468,7 +6724,7 @@ function startLanding() {
     <div class="web-landing">
       <img class="wl-icon" src="${appIconSrc()}" alt="">
       <div class="wl-name">글자국</div>
-      <div class="wl-line">매일 한 걸음, 마음에 새기는 문장</div>
+      <div class="wl-line">글 한 줄, 마음 한 걸음</div>
       <ul class="wl-feat"><li>📖 하루 한 줄, 마음에 남는 명언</li><li>💬 명언마다 나누는 공감과 댓글</li><li>🔔 원하는 시간에 오늘의 한 줄 알림</li></ul>
       <div class="wl-btns">${storeButtonsHTML()}</div>
     </div>`);
@@ -6686,20 +6942,18 @@ function renderBoard() {
   if (!boardPosts.length) { box.innerHTML = `<div class="bp-empty">📝<br>아직 올라온 명언이 없어요.<br><b>오늘의 첫 명언을 남겨 보세요!</b></div>`; return; }
   const list = boardPosts.slice().sort(boardSort === 'likes' ? (a, b) => b.likes - a.likes || b.at - a.at : (a, b) => b.at - a.at);
   const st = box.scrollTop;
-  /* v11.149: 쪽지 벽 — 색깔 쪽지를 두 줄로 붙인 모양. 누르면 크게 보기, 길게 누르면 신고(남의 글) */
-  const NOTE_COLORS = ['y', 'gr', 'b', 'p'];
-  box.classList.add('note-wall');
+  /* v11.149: 쪽지 벽 → v11.183: '책 속표지' 카드 — 가운데 명조체 명언, 밑줄 친 작성자 이름, 모서리에 프로필 사진 도장. 누르면 크게 보기, 길게 누르면 신고(남의 글) */
+  box.classList.add('note-wall', 'book-wall');
   box.classList.toggle('one-col', boardView === 'one');
-  box.innerHTML = '<div class="nw-grid">' + list.map((pp, k) => {
-    const col = NOTE_COLORS[(k + (pp.id.charCodeAt(0) || 0)) % NOTE_COLORS.length], tilt = ((pp.id.charCodeAt(pp.id.length - 1) || 0) % 5) - 2;
-    return `<div class="bp-card nw-note nw-${col} ${pp.mine ? 'is-mine' : ''}" id="bp-${pp.id}" data-pid="${pp.id}" style="--tilt:${tilt * 0.7}deg" onclick="if(!event.target.closest('button'))openPostViewer('${pp.id}')">
-      <div class="nw-tape" aria-hidden="true"></div>
+  box.innerHTML = '<div class="nw-grid">' + list.map(pp => {
+    return `<div class="bp-card bk-card ${pp.mine ? 'is-mine' : ''}" id="bp-${pp.id}" data-pid="${pp.id}" onclick="if(!event.target.closest('button'))openPostViewer('${pp.id}')">
       ${pp.mine ? `<button type="button" class="bp-more nw-more" aria-label="내 명언 메뉴" onclick="openMyPostMenu('${pp.id}')"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>` : ''}
       ${pp.mine ? '<span class="nw-mine">내 명언</span>' : ''}${pp.reportedByMe ? '<span class="nw-rep">⚠ 신고됨</span>' : ''}
-      <div class="nw-text">${escapeHTML(pp.text).replace(/\n/g, '<br>')}</div>
-      ${pp.note ? '<div class="nw-story">📖 담긴 이야기가 있어요</div>' : ''}
-      <div class="nw-foot"><span class="nw-who">${escapeHTML(pp.author || '익명')}<small>${timeAgo(pp.at)}${pp.edited ? ' · 수정됨' : ''}</small></span>
-        <span class="nw-acts"><button type="button" class="${pp.liked ? 'on' : ''}" aria-label="공감" onclick="likePost('${pp.id}')">${pp.liked ? '♥' : '♡'} ${pp.likes}</button><button type="button" aria-label="댓글" onclick="openPostComments('${pp.id}')">💬 ${postCommentCount(pp)}</button></span></div>
+      <div class="bk-text">${escapeHTML(pp.text).replace(/\n/g, '<br>')}</div>
+      <div class="bk-by">${escapeHTML(pp.author || '익명')}</div>
+      ${pp.note ? '<div class="bk-story">📖 담긴 이야기가 있어요</div>' : ''}
+      <div class="bk-time">${timeAgo(pp.at)}${pp.edited ? ' · 수정됨' : ''}</div>
+      <div class="bk-seal" aria-hidden="true">${avatarHTML(pp.avatar || '🌿', pp.photo || '', '🌿')}</div>
     </div>`;
   }).join('') + '</div>' + (boardHasMore ? `<button type="button" class="load-more" id="boardMore" onclick="loadMorePosts()">${boardSort === 'likes' ? '명언 더 보기' : '이전 명언 더 보기'}</button>` : '');
   box.scrollTop = st;
@@ -6956,7 +7210,8 @@ const Push = {
   ready: false, token: '',
   async init() {
     const FM = getFM(); if (!FM || this.ready) return; this.ready = true;
-    try { await FM.createChannel({ id: 'comment_alerts', name: '댓글 알림', description: '내 댓글에 달린 답글과 공감', importance: 4, sound: 'geuljaguk_chime', vibration: true, visibility: 1 }); } catch (e) { logErr('init', e); }
+    try { await FM.createChannel({ id: 'comment_alerts_v2', name: '댓글 알림', description: '내 댓글에 달린 답글과 공감', importance: 4, vibration: true, visibility: 1 }); } catch (e) { logErr('init', e); }   // v11.181: 휴대폰 기본 알림음
+    try { if (FM.deleteChannel) await FM.deleteChannel({ id: 'comment_alerts' }); } catch (e) { logErr('init', e); }
     try {
       FM.addListener('tokenReceived', e => { if (e && e.token) { this.token = e.token; this.save(); } });
       FM.addListener('notificationReceived', e => { const n = (e && e.notification) || {}; if (n.title) showToast(n.body ? `${n.title}\n${n.body}` : n.title); });
@@ -7078,6 +7333,7 @@ let lastBackPressed = 0;
 if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App) {
   window.Capacitor.Plugins.App.addListener('backButton', () => {
     /* v11.56: 화면 위에 겹친 순서대로 닫기 — 가운데 창(이용 규칙·닉네임 등) → 댓글 → 설정 → 글귀 화면이면 홈 */
+    if (document.getElementById('ntSheet')) { closeNotiWheel(); return; }   // v11.180: 알림 시간 휠
     const intro = document.getElementById('intro');
     if (intro && !intro.classList.contains('gone') && !intro.classList.contains('hide') && !intro.classList.contains('gate')) return;
     if (intro && intro.classList.contains('gate') && !intro.classList.contains('hide')) {
@@ -7182,24 +7438,29 @@ function renderGate() {
 function renderProfileStep(g) {
   const nick = (document.getElementById('gpNick') || {}).value || '';
   const a = gp.avatar;
+  /* v11.176: 프로필 만들기 = '책의 지은이' — 책 속표지에 내 이름, 도장 자리에 사진 · v11.178: 위에 글자국 로고·이름, '지은이' 빼고 '프로필 사진 선택' */
   g.innerHTML = `
-    <div class="gp-head">프로필을 만들어 주세요</div>
-    <div class="gp-sub">글자국에서 쓸 닉네임과 사진을 정하면<br>바로 시작할 수 있어요.</div>
-    <div class="gp-preview">${a ? avatarHTML(a, gp.photo, '🌿') : '<span class="gp-q">?</span>'}</div>
-    <label class="gp-label" for="gpNick">닉네임 <small>(2~${NICK_MAX}자)</small></label>
-    <input type="text" id="gpNick" class="gp-input" maxlength="${NICK_MAX}" placeholder="예: 아침햇살" value="${escapeHTML(nick)}" oninput="gpCheck()" autocomplete="off" data-nick-msg="gpBad">
-    <div class="nick-bad" id="gpBad" role="alert"></div>
-    <div class="gp-label">프로필 사진</div>
-    <div class="gp-avatars">
-      ${AVATARS.map(e => `<button type="button" class="gp-av ${e === a ? 'on' : ''}" onclick="gpPick('${e}')">${e}</button>`).join('')}
-      <label class="gp-av photo ${a === 'photo' ? 'on' : ''}" onclick="return photoTap(event, 'gp')">${isSafePhoto(gp.photo) ? `<img src="${gp.photo}" alt="">` : '📷'}<input type="file" accept="image/*" onchange="gpPhoto(this)" hidden></label>
+    <div class="gpb-brand"><img src="${(document.getElementById('introIcon') || {}).src || ''}" alt=""><span>글자국</span></div>
+    <div class="gpb-page">
+      <div class="gpb-title">나의 한 문장,<br>모두의 명언</div>
+      <div class="gpb-orn" aria-hidden="true">· · ·</div>
+      <input type="text" id="gpNick" aria-label="닉네임" class="gpb-name" maxlength="${NICK_MAX}" placeholder="이름을 써 주세요" value="${escapeHTML(nick)}" oninput="gpCheck()" autocomplete="off" data-nick-msg="gpBad">
+      <div class="gpb-rule">2~${NICK_MAX}자 · 한글, 영문, 숫자</div>
+      <div class="nick-bad" id="gpBad" role="alert"></div>
+      <div class="gpb-seal ${a ? 'on' : ''}" aria-label="고른 프로필 사진">${a ? avatarHTML(a, gp.photo, '🌿') : '<span>사진</span>'}</div>
     </div>
-    <div class="gp-hint">📷 칸을 누르면 내 사진으로 만들 수 있어요.</div>
+    <div class="gpb-sub">이 이름으로 명언과 댓글이 남아요.</div>
+    <div class="gp-label gpb-label">프로필 사진 선택 <small>📷 내 사진도 돼요</small></div>
+    <div class="gp-avatars gpb-avs">
+      ${AVATARS.map(e => `<button type="button" class="gp-av ${e === a ? 'on' : ''}" onclick="gpPick('${e}')" aria-label="${AV_NAME[e] || e} 프로필 사진">${avArt(e) || e}</button>`).join('')}
+      <label class="gp-av photo ${a === 'photo' ? 'on' : ''}" onclick="return photoTap(event, 'gp')" aria-label="내 사진으로 프로필 만들기">${isSafePhoto(gp.photo) ? `<img src="${gp.photo}" alt="">` : '📷'}<input type="file" accept="image/*" onchange="gpPhoto(this)" hidden></label>
+    </div>
     <div id="gpConfirm" class="gp-confirm" style="display:none;"></div>
-    <button type="button" id="gpGo" class="gate-btn gp-go" onclick="gpSubmit()">시작하기</button>
+    <button type="button" id="gpGo" class="gate-btn gp-go" onclick="gpSubmit()">${GP_GO_TXT}</button>
     <button type="button" class="gp-logout" onclick="doLogout()">다른 계정으로 로그인</button>`;
   gpCheck();
 }
+const GP_GO_TXT = '첫 페이지 시작하기';
 /* 받침에 맞춰 '으로/로' (받침 없거나 ㄹ 받침이면 '로') */
 function roJosa(w) {
   const c = w.charCodeAt(w.length - 1);
@@ -7258,7 +7519,7 @@ function gpCheck() {
   const btn = document.getElementById('gpGo'); if (!btn) return;
   btn.classList.toggle('ready', !gpNickError(v) && !!gp.avatar);
   showNickBad('gpBad', v, () => { const b = document.getElementById('gpGo'); if (b) b.classList.toggle('ready', !gpNickError(v) && !!gp.avatar); });
-  const c = document.getElementById('gpConfirm'); if (c && c.style.display !== 'none') { c.style.display = 'none'; gp.confirm = false; btn.textContent = '시작하기'; }
+  const c = document.getElementById('gpConfirm'); if (c && c.style.display !== 'none') { c.style.display = 'none'; gp.confirm = false; btn.textContent = GP_GO_TXT; }
 }
 function gpPick(e) { triggerHaptic(); gp.avatar = e; renderProfileStep(document.getElementById('introGate')); }
 async function gpPhoto(input) {
@@ -7294,7 +7555,7 @@ async function gpSubmit() {
   } catch (e) {
     hideBuffer();
     const code = errCode(e);
-    if (code === 'nick/taken') { btn.disabled = false; gp.confirm = false; btn.textContent = '시작하기'; const cc = document.getElementById('gpConfirm'); if (cc) cc.style.display = 'none'; nickTakenCache[nickKey(v)] = true; setNickMsg('gpBad', NICK_DUP_MSG); gpCheck(); return; }
+    if (code === 'nick/taken') { btn.disabled = false; gp.confirm = false; btn.textContent = GP_GO_TXT; const cc = document.getElementById('gpConfirm'); if (cc) cc.style.display = 'none'; nickTakenCache[nickKey(v)] = true; setNickMsg('gpBad', NICK_DUP_MSG); gpCheck(); return; }
     if (/permission/i.test(code)) {   // 규칙에 막힘 → 들어가지 않고 이유를 보여줌
       btn.disabled = false;
       showToast(`서버에 저장할 권한이 없어요. Firestore 보안 규칙을 확인해 주세요. (${code})`);
@@ -7432,6 +7693,7 @@ function showIntroThen(fn, msg) {
     const e = pick(ev.target); if (!e) return;
     const r = e.getBoundingClientRect();
     e.style.setProperty('--px', (ev.clientX - r.left) + 'px'); e.style.setProperty('--py', (ev.clientY - r.top) + 'px');
+    if (getComputedStyle(e).borderTopLeftRadius === '0px') e.classList.add('press-round');   // v11.179: 모서리가 각진 칸도 눌릴 땐 부드러운 네모로
     el = e; t0 = performance.now(); sx = ev.clientX; sy = ev.clientY; e.classList.add('is-press');
   }, { passive: true });
   document.addEventListener('pointermove', ev => { if (el && (Math.abs(ev.clientX - sx) > 12 || Math.abs(ev.clientY - sy) > 12)) off(true); }, { passive: true });
