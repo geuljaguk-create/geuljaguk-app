@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""v11.176 점검 — 프로필 만들기(책의 지은이): 이름·도장 고르면 버튼이 켜지고, 한 번 더 확인 후 저장
+"""v11.176·v11.178 점검 — 프로필 만들기(책의 지은이): 이름·도장 고르면 버튼이 켜지고, 한 번 더 확인 후 저장
 
 사용법:  python3 tools/qa/check_profile_setup.py [html 경로] [--shots 폴더]
 """
@@ -25,7 +25,7 @@ with sync_playwright() as p:
         ready=lambda: pg.evaluate("()=>document.getElementById('gpGo').classList.contains('ready')")
         if not tag:
             check('처음엔 버튼 잠김', not ready())
-            check('지은이·장서인 문구', '지은이' in pg.inner_text('#introGate') and '장서인' in pg.inner_text('#introGate'))
+            check('로고·글자국 이름, 프로필 사진 선택 문구', '글자국' in pg.inner_text('.gpb-brand') and '프로필 사진 선택' in pg.inner_text('#introGate') and '지은이' not in pg.inner_text('#introGate'))
         pg.fill('#gpNick','달빛산책'); pg.wait_for_timeout(200)
         pg.evaluate("()=>gpPick('🌙')"); pg.wait_for_timeout(500)
         if not tag:
