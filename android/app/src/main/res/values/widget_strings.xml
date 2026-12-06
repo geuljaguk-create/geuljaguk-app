@@ -6,4 +6,8 @@
     <string name="w_quote_wide">오늘의 명언 (넓게)</string>
     <string name="w_line_desc">클릭하면 시간대에 맞는 명언을 보여줘요.</string>
     <string name="w_quote_desc">매일 바뀌는 명언을 보여줘요.</string>
+    <string name="w_step">한 걸음 도장 찍기</string>
+    <string name="w_step_desc">오늘의 한 걸음을 해내면 도장을 찍어요.</string>
+    <string name="w_sky">시간 따라 바뀌는 하늘</string>
+    <string name="w_sky_desc">큰 시계와 시간대별 한 줄, 하늘이 시간 따라 바뀌어요.</string>
 </resources>

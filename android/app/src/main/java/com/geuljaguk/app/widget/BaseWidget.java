@@ -31,7 +31,7 @@ public abstract class BaseWidget extends AppWidgetProvider {
     /** 모든 위젯 새로 그리기 (앱이 화면에서 내려갈 때 호출) */
     public static void refreshAll(Context c) {
         AppWidgetManager m = AppWidgetManager.getInstance(c);
-        Class<?>[] all = { LineSmallWidget.class, LineWideWidget.class, QuoteSmallWidget.class, QuoteWideWidget.class };
+        Class<?>[] all = { LineSmallWidget.class, LineWideWidget.class, QuoteSmallWidget.class, QuoteWideWidget.class, StepWidget.class, SkyWidget.class };   // v11.198: 한 걸음 도장·하늘 위젯
         for (Class<?> k : all) {
             int[] ids = m.getAppWidgetIds(new ComponentName(c, k));
             if (ids == null || ids.length == 0) continue;

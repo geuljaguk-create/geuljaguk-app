@@ -59,6 +59,11 @@ for r in rows:
     if not q['guide']: sys.exit(f'{no}번: 오늘의 한 걸음이 비어 있음')
     out.append((q, app_cat))
 
+def step_line(g):   # v11.198: 한 걸음 위젯용 한 문장 — '…해 보세요'처럼 실천을 권하는 첫 문장, 없으면 마지막 문장
+    ss = [x.strip() for x in re.split(r'(?<=[.!?])\s+', g) if x.strip()]
+    c = [x for x in ss if re.search(r'(세요|봐요|봅시다|해요)[.!]?$', x)]
+    return c[0] if c else (ss[-1] if ss else g)
+
 J = lambda v: json.dumps(v, ensure_ascii=False)
 lines = [f'  {{ id: {q["id"]}, cat: {J(q["cat"])}, text: {J(q["text"])}, author: {J(q["author"])}, src: {J(q["src"])}, status: {J(q["status"])}, guide: {J(q["guide"])} }},' for q, _ in out]
 lines[-1] = lines[-1].rstrip(',')
@@ -71,6 +76,6 @@ s = s[:a] + 'const rawQuotesData = [\n' + '\n'.join(lines) + s[b:]
 s = re.sub(r"const QUOTES_VERSION = '[^']*';[^\n]*", f"const QUOTES_VERSION = '{ver}';   /* {name}에서 {len(out)}개 (예전 문장은 번호 그대로, 새 문장 = {BASE} + 엑셀 번호) */", s, count=1)
 open(HTML, 'w', encoding='utf-8').write(s)
 w = json.load(open(WIDGET, encoding='utf-8'))
-w['quotes'] = [{'id': q['id'], 'text': q['text'], 'author': re.sub(r'\s*\([^)]*\)', '', q['author']).strip(), 'cat': c} for q, c in out]
+w['quotes'] = [{'id': q['id'], 'text': q['text'], 'author': re.sub(r'\s*\([^)]*\)', '', q['author']).strip(), 'cat': c, 'guide': q['guide'], 'step': step_line(q['guide'])} for q, c in out]   # v11.198: 한 걸음 도장 위젯용
 json.dump(w, open(WIDGET, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print('앱·위젯 데이터 바꿈, QUOTES_VERSION', ver)

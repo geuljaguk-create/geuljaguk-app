@@ -6,4 +6,13 @@
     <item type="id" name="w_root" />
     <item type="id" name="w_sub" />
     <item type="id" name="w_text" />
+    <item type="id" name="w_btn" />
+    <item type="id" name="w_clock" />
+    <item type="id" name="w_s0" />
+    <item type="id" name="w_s1" />
+    <item type="id" name="w_s2" />
+    <item type="id" name="w_s3" />
+    <item type="id" name="w_s4" />
+    <item type="id" name="w_s5" />
+    <item type="id" name="w_s6" />
 </resources>

@@ -19,4 +19,15 @@
     <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
         <item name="android:background">@drawable/splash</item>
     </style>
+    <!-- v11.198: 한 걸음 위젯의 요일 도장 -->
+    <style name="WStamp">
+        <item name="android:layout_width">24dip</item>
+        <item name="android:layout_height">24dip</item>
+        <item name="android:layout_marginEnd">4dip</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textSize">10sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">#ff9a8f86</item>
+        <item name="android:background">@drawable/w_stamp_off</item>
+    </style>
 </resources>

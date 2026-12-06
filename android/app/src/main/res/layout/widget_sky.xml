@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v11.198: 시간 따라 바뀌는 하늘 (4×2) -->
+<FrameLayout android:id="@id/w_root" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:id="@id/w_bg" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/w_sky_preview" android:scaleType="fitXY" android:contentDescription="@null" />
+    <LinearLayout android:orientation="vertical" android:paddingLeft="18dip" android:paddingRight="18dip" android:paddingTop="12dip" android:paddingBottom="14dip" android:layout_width="match_parent" android:layout_height="match_parent">
+        <TextClock android:id="@id/w_clock" android:layout_width="wrap_content" android:layout_height="wrap_content" android:format12Hour="h:mm" android:format24Hour="H:mm"
+            android:textSize="40sp" android:textColor="#ffffffff" android:fontFamily="sans-serif-light" android:includeFontPadding="false" />
+        <View android:layout_width="1dip" android:layout_height="0dip" android:layout_weight="1" />
+        <TextView android:id="@id/w_text" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="내일 걱정은 잠시 내려놓으세요" android:textColor="#ffffffff" android:textStyle="bold"
+            android:fontFamily="serif" android:textSize="16sp" android:maxLines="2" android:ellipsize="end" android:lineSpacingMultiplier="1.15" android:lineBreakWordStyle="phrase" />
+        <TextView android:id="@id/w_sub" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dip" android:text="글자국 · 밤의 한 줄" android:textColor="#ccffffff" android:textSize="11sp" android:maxLines="1" />
+    </LinearLayout>
+</FrameLayout>

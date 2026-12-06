@@ -2022,7 +2022,7 @@ button,[role="button"],[role="tab"],.modal-list-item,.act-item,.avatar-opt{trans
 <script>
 /* ===== v11.175: 오류 기록 — 그냥 넘기던 오류를 이 기기에 최근 30개까지 남김 (같은 오류는 횟수만 늘림)
    설정 → 문의사항에서 '오류 기록'을 복사·이메일로 보낼 수 있음. 서버로는 보내지 않음(사용자가 직접 보낼 때만) ===== */
-const ERR_KEY = 'errLog', ERR_MAX = 30, APP_BUILD = 'v11.197';
+const ERR_KEY = 'errLog', ERR_MAX = 30, APP_BUILD = 'v11.198';
 let errLogMem = null, errSaveTimer = null;
 function errLogAll() {
   if (!errLogMem) { try { const a = JSON.parse(localStorage.getItem(ERR_KEY) || '[]'); errLogMem = Array.isArray(a) ? a : []; } catch (_) { errLogMem = []; } }
@@ -5754,7 +5754,7 @@ function openTipsModal() {
       <div class="tip-sec">꾸미기와 편의</div>
       <div class="tip-item"><span class="tip-ic">🎨</span><div><div class="tip-t">글씨·배경 바꾸기</div><div class="tip-d">명언 화면 오른쪽 위 <svg class="tip-inline-ic" viewBox="0 0 24 24" aria-label="네모 두 개 아이콘"><rect x="3" y="4" width="13" height="13" rx="2.5"></rect><rect x="12" y="11" width="9" height="9" rx="2"></rect></svg> 버튼으로<br>배경과 글씨체, 글씨 크기를 바꿔요.</div></div></div>
       <div class="tip-item"><span class="tip-ic">🔔</span><div><div class="tip-t">알림</div><div class="tip-d"><b>설정 → 알림 설정</b>에서<br>원하는 시간에 명언을 받아 보세요.</div></div></div>
-      <div class="tip-item"><span class="tip-ic">📱</span><div><div class="tip-t">위젯</div><div class="tip-d">휴대폰 바탕화면을 길게 누르고<br><b>위젯</b>에서 글자국을 고르면<br>앱을 열지 않아도<br>바탕화면에서 명언을 볼 수 있어요.</div></div></div>
+      <div class="tip-item"><span class="tip-ic">📱</span><div><div class="tip-t">위젯</div><div class="tip-d">휴대폰 바탕화면을 길게 누르고<br><b>위젯</b>에서 글자국을 고르면<br>앱을 열지 않아도<br>바탕화면에서 명언을 볼 수 있어요.<br><b>한 걸음 도장</b> 위젯에서는 실천한 날<br>'했어요'를 눌러 도장을 찍어요.</div></div></div>
       <div class="tip-item"><span class="tip-ic">🔄</span><div><div class="tip-t">새로고침 · 홈</div><div class="tip-d">홈 화면을 아래로 당기면<br>새로고침돼요.<br>집 모양 버튼을 누르면<br>홈으로 돌아와요.</div></div></div>
     </div>`;
   showModalElement();

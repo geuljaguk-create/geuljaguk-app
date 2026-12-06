@@ -11,7 +11,7 @@ import org.json.JSONObject;
 /** res/raw/widget_data.json — 시간대별 '오늘의 한 줄'과 위젯용 글귀 목록 */
 final class WidgetData {
     static final class Slot { int from, to; String name; String[] lines, weekend; }
-    static final class Quote { int id; String text, author, cat; }
+    static final class Quote { int id; String text, author, cat, guide = "", step = ""; }
 
     private static WidgetData cache;
     Slot[] slots = new Slot[0];
@@ -39,7 +39,7 @@ final class WidgetData {
             for (int i = 0; i < q.length(); i++) {
                 JSONObject j = q.getJSONObject(i);
                 Quote t = new Quote();
-                t.id = j.optInt("id", 0); t.text = j.getString("text"); t.author = j.getString("author"); t.cat = j.optString("cat", "");
+                t.id = j.optInt("id", 0); t.text = j.getString("text"); t.author = j.getString("author"); t.cat = j.optString("cat", ""); t.guide = j.optString("guide", ""); t.step = j.optString("step", "");   // v11.198: 한 걸음 위젯용
                 d.quotes[i] = t;
             }
         } catch (Exception ignored) {}

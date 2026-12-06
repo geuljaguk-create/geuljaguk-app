@@ -47,7 +47,7 @@
                 android:resource="@xml/file_paths"></meta-data>
         </provider>
 
-        <!-- 홈 화면 위젯 4종 -->
+        <!-- 홈 화면 위젯 6종 -->
         <receiver android:name=".widget.LineSmallWidget" android:label="@string/w_line_small" android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
@@ -83,6 +83,25 @@
                 <action android:name="android.intent.action.DATE_CHANGED" />
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_quote_wide_info" />
+        </receiver>
+        <!-- v11.198: 한 걸음 도장 찍기 · 시간 따라 바뀌는 하늘 -->
+        <receiver android:name=".widget.StepWidget" android:label="@string/w_step" android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.DATE_CHANGED" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_step_info" />
+        </receiver>
+        <receiver android:name=".widget.SkyWidget" android:label="@string/w_sky" android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.DATE_CHANGED" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_sky_info" />
         </receiver>
     </application>
 
