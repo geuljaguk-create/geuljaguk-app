@@ -13,7 +13,7 @@
         <!-- 댓글 알림(푸시): 아이콘·색·채널 -->
         <meta-data android:name="com.google.firebase.messaging.default_notification_icon" android:resource="@drawable/ic_stat_geuljaguk" />
         <meta-data android:name="com.google.firebase.messaging.default_notification_color" android:resource="@color/push_color" />
-        <meta-data android:name="com.google.firebase.messaging.default_notification_channel_id" android:value="comment_alerts" />
+        <meta-data android:name="com.google.firebase.messaging.default_notification_channel_id" android:value="comment_alerts_v2" />
 
         <activity
             android:configChanges="orientation|keyboardHidden|keyboard|screenSize|locale|smallestScreenSize|screenLayout|uiMode|navigation"

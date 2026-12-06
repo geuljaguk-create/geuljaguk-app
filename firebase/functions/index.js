@@ -94,7 +94,7 @@ async function pushTo(uid, title, body, data) {
       token: snap.get('token'),
       notification: { title, body },
       data,
-      android: { priority: 'high', notification: { channelId: 'comment_alerts', sound: 'geuljaguk_chime', icon: 'ic_stat_geuljaguk', color: '#2e4a3b', tag: `c-${data.cid}` } }
+      android: { priority: 'high', notification: { channelId: 'comment_alerts_v2', sound: 'default', icon: 'ic_stat_geuljaguk', color: '#6b4a32', tag: `c-${data.cid}` } }   // v11.181: 휴대폰 기본 알림음
     });
   } catch (e) {
     // 앱을 지웠거나 주소가 바뀐 기기 → 주소 정리
@@ -133,13 +133,13 @@ exports.notify = onCall({ region: REGION }, async (req) => {
       if (!parent.exists) return { ok: false };
       const to = parent.get('authorUid');
       if (!to || to === uid) return { ok: false };
-      await pushTo(to, '💬 내 댓글에 답글이 달렸어요', `${cut(c.authorName, 10)}: ${cut(c.text, 40)}`, { qid, cid: String(c.parentId), type: 'reply' });
+      await pushTo(to, '💬 새 답글이 달렸어요', `${cut(c.authorName, 6)}: ${cut(c.text, 14)}`, { qid, cid: String(c.parentId), type: 'reply' });
     } else if (qid.startsWith('p_')) {
       const post = await db.doc(`posts/${qid.slice(2)}`).get();
       if (!post.exists) return { ok: false };
       const to = post.get('authorUid');
       if (!to || to === uid) return { ok: false };
-      await pushTo(to, '💬 내 명언에 댓글이 달렸어요', `${cut(c.authorName, 10)}: ${cut(c.text, 40)}`, { qid, cid: id, type: 'postComment' });
+      await pushTo(to, '💬 내 명언에 새 댓글', `${cut(c.authorName, 6)}: ${cut(c.text, 14)}`, { qid, cid: id, type: 'postComment' });
     }
     return { ok: true };
   }
@@ -150,8 +150,8 @@ exports.notify = onCall({ region: REGION }, async (req) => {
     const d = snap.data();
     if (!(d.likedBy || []).includes(uid) || d.authorUid === uid) return { ok: false };
     if (!(await once(`${kind === 'like' ? 'l' : 'pl'}_${id}_${uid}`))) return { ok: false };
-    if (kind === 'like') await pushTo(d.authorUid, '❤️ 내 댓글에 공감이 달렸어요', `"${cut(d.text, 30)}" · 공감 ${d.likeCount || 1}개`, { qid: String(d.quoteId), cid: id, type: 'like' });
-    else await pushTo(d.authorUid, '❤️ 내 명언에 공감이 달렸어요', `"${cut(d.text, 30)}" · 공감 ${d.likeCount || 1}개`, { qid: `p_${id}`, cid: id, type: 'postLike' });
+    if (kind === 'like') await pushTo(d.authorUid, '❤️ 내 댓글에 공감', `"${cut(d.text, 10)}" · 공감 ${d.likeCount || 1}개`, { qid: String(d.quoteId), cid: id, type: 'like' });
+    else await pushTo(d.authorUid, '❤️ 내 명언에 공감', `"${cut(d.text, 10)}" · 공감 ${d.likeCount || 1}개`, { qid: `p_${id}`, cid: id, type: 'postLike' });
     return { ok: true };
   }
   throw new HttpsError('invalid-argument', 'bad kind');

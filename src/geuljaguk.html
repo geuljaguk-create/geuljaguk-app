@@ -1958,7 +1958,7 @@ button,[role="button"],[role="tab"],.modal-list-item,.act-item,.avatar-opt{trans
 <script>
 /* ===== v11.175: 오류 기록 — 그냥 넘기던 오류를 이 기기에 최근 30개까지 남김 (같은 오류는 횟수만 늘림)
    설정 → 문의사항에서 '오류 기록'을 복사·이메일로 보낼 수 있음. 서버로는 보내지 않음(사용자가 직접 보낼 때만) ===== */
-const ERR_KEY = 'errLog', ERR_MAX = 30, APP_BUILD = 'v11.180';
+const ERR_KEY = 'errLog', ERR_MAX = 30, APP_BUILD = 'v11.181';
 let errLogMem = null, errSaveTimer = null;
 function errLogAll() {
   if (!errLogMem) { try { const a = JSON.parse(localStorage.getItem(ERR_KEY) || '[]'); errLogMem = Array.isArray(a) ? a : []; } catch (_) { errLogMem = []; } }
@@ -3253,32 +3253,36 @@ const notiAllIds = () => notiIds().concat(Array.from({ length: NOTI_DAYS * 10 },
 /* v11.82: 알림이 안 뜨던 문제 —
    ① 안드로이드 8 이상은 '알림 채널'의 중요도가 낮으면 소리·팝업 없이 숨어 버림 → 중요도 높음 채널을 따로 만듦
    ② 안드로이드 12 이상은 '정확한 시간 알람' 허용이 없으면 절전 중에 한참 늦게(또는 안) 울림 → 허용 화면으로 안내 + 절전 중에도 울리게 */
-const NOTI_CHANNEL = 'daily_line_sound';   // v11.99: 소리 나는 새 채널 (채널은 한 번 만들면 소리 설정을 못 바꿔서 새로 만듦)
-const NOTI_SOUND = 'geuljaguk_chime.wav';
+/* v11.181: 알림 소리 = 휴대폰 기본 알림음 (채널은 한 번 만들면 소리를 못 바꿔서 새 채널로) */
+const NOTI_CHANNEL = 'daily_line_v3';
+const OLD_NOTI_CHANNELS = ['daily_line', 'daily_line_sound', 'comment_alerts'];
 async function ensureNotiChannel(LN) {
-  try { if (LN.createChannel) await LN.createChannel({ id: NOTI_CHANNEL, name: '오늘의 한 줄', description: '매일 정한 시간에 오는 명언 알림', importance: 4, visibility: 1, vibration: true, lights: true, sound: NOTI_SOUND }); } catch (e) { logErr('ensureNotiChannel', e); }
-  try { if (LN.deleteChannel) await LN.deleteChannel({ id: 'daily_line' }); } catch (e) { logErr('ensureNotiChannel', e); }   // 소리 없던 예전 채널 정리
+  try { if (LN.createChannel) await LN.createChannel({ id: NOTI_CHANNEL, name: '오늘의 한 줄', description: '매일 정한 시간에 오는 명언 알림', importance: 4, visibility: 1, vibration: true, lights: true }); } catch (e) { logErr('ensureNotiChannel', e); }
+  for (const id of OLD_NOTI_CHANNELS) { try { if (LN.deleteChannel) await LN.deleteChannel({ id }); } catch (e) { logErr('ensureNotiChannel', e); } }   // 예전 채널(자체 알림음) 정리
 }
 /* v11.132: 쓰지 않던 정확한 알람 권한 요청(askExactAlarm) 삭제 — 매니페스트에서 권한을 뺐으므로 */
-/* v11.121: 알림에는 명언 전체 대신, 시간대에 맞는 짧은 안내 문구 (공통 10가지 + 시간대별 2가지씩) */
+/* v11.121: 알림에는 명언 전체 대신 짧은 안내 문구
+   v11.181: 갤럭시 S22 등에서 잘리지 않게 — 제목은 시간대 이름(10자 안팎), 본문은 한 줄(16자 안팎), 펼치면 안내까지 보임(largeBody) */
 const NOTI_TEASE = {
-  all: ['당신을 위한 글이 도착했어요 ✉️', '오늘의 한 줄이 살며시 도착했어요', '잠깐, 마음 쉬어 갈 문장 하나 놓고 갈게요', '지금 당신에게 꼭 필요한 한 줄이 있어요',
-        '오늘 당신 몫으로 남겨 둔 문장이 있어요', '마음에 발자국 하나 남기러 왔어요 👣', '1분이면 충분해요, 오늘의 글을 펼쳐 보세요', '누군가에게는 오늘 꼭 필요했던 문장이래요',
-        '바쁜 하루 사이, 숨 한 번 고르고 가요', '{name}님에게 건네고 싶은 말이 있어요'],
-  morning:   ['좋은 아침이에요 ☀️ 하루를 여는 한 줄이 왔어요', '오늘을 시작하기 전, 마음에 담아 갈 문장 하나'],
-  noon:      ['점심은 챙기셨나요? 마음에도 한 줄 채워 가세요', '커피 한 모금 사이, 읽고 가면 좋은 한 줄 ☕'],
-  afternoon: ['나른한 오후, 기지개 같은 한 줄이 왔어요', '오후가 길게 느껴질 때, 잠깐 쉬어 가는 문장'],
-  evening:   ['오늘 하루도 수고 많았어요. 토닥이는 한 줄이 왔어요', '하루를 마무리하며 읽기 좋은 글이 도착했어요'],
-  night:     ['잠들기 전, 마음을 덮어 줄 한 줄 🌙', '고요한 밤, 당신에게만 들려주고 싶은 말이 있어요']
+  title: { morning: ['☀️ 아침의 한 줄', '☀️ 좋은 아침이에요'], noon: ['☕ 점심의 한 줄', '☕ 잠깐 쉬어 가요'], afternoon: ['🌤️ 오후의 한 줄', '🌤️ 기지개 한 번 켜요'],
+           evening: ['🌆 저녁의 한 줄', '🌆 오늘도 수고했어요'], night: ['🌙 잠들기 전 한 줄', '🌙 고요한 밤이에요'] },
+  all: ['오늘의 한 줄이 도착했어요 ✉️', '마음 쉬어 갈 문장 하나 왔어요', '지금 꼭 필요한 한 줄이 있어요', '마음에 발자국 하나 남길게요 👣',
+        '1분이면 충분해요, 펼쳐 보세요', '숨 한 번 고르고 읽고 가요', '오늘 몫으로 남겨 둔 문장이에요', '{name}님께 건네는 말이 있어요'],
+  morning:   ['하루를 여는 문장이 왔어요', '마음에 담아 갈 한 줄이에요'],
+  noon:      ['마음에도 한 줄 채워 가세요', '커피 한 모금, 한 줄 한 번 ☕'],
+  afternoon: ['쉬어 가기 좋은 문장이에요', '나른한 오후에 건네는 한 줄'],
+  evening:   ['토닥이는 한 줄이 왔어요', '하루를 마무리하는 문장이에요'],
+  night:     ['마음을 덮어 줄 한 줄이에요', '당신에게만 들려주는 말이에요']
 };
-const NOTI_BODY = ['눌러서 오늘의 글을 펼쳐 보세요', '어떤 문장일지 궁금하지 않나요?', '오늘의 한 걸음도 함께 기다리고 있어요'];
+const NOTI_BODY = ['눌러서 오늘의 글을 펼쳐 보세요', '어떤 문장일지 궁금하지 않나요?', '오늘의 한 걸음도 함께 기다려요'];
 function notiTease(at, j = 0) {
   const h = at.getHours(), slot = h >= 5 && h < 11 ? 'morning' : h < 14 && h >= 11 ? 'noon' : h >= 14 && h < 18 ? 'afternoon' : h >= 18 && h < 22 ? 'evening' : 'night';
   const pool = NOTI_TEASE[slot].concat(NOTI_TEASE.all), n = (authUser && authUser.name) || '';
-  const k = dayIndex(at) * 7 + j * 3;
-  let t = pool[((k % pool.length) + pool.length) % pool.length];
-  if (t.includes('{name}')) t = n ? t.replace('{name}', n) : '당신에게 건네고 싶은 말이 있어요';
-  return { title: t, body: NOTI_BODY[((dayIndex(at) + j) % NOTI_BODY.length + NOTI_BODY.length) % NOTI_BODY.length] };
+  const k = dayIndex(at) * 7 + j * 3, pick = (a, x) => a[((x % a.length) + a.length) % a.length];
+  let t = pick(pool, k);
+  if (t.includes('{name}')) t = n && n.length <= 5 ? t.replace('{name}', n) : '당신께 건네는 말이 있어요';
+  const cta = pick(NOTI_BODY, dayIndex(at) + j);
+  return { title: pick(NOTI_TEASE.title[slot], dayIndex(at) + j), body: t, largeBody: `${t}\n${cta}` };
 }
 /* 알림 제목 5가지를 날마다 돌려 씀 */
 const NOTI_TITLES = ['오늘의 한 줄이 도착했어요', '잠깐, 마음 쉬어 갈 문장 하나', '오늘 당신에게 건네는 문장이에요', '{name}님, 오늘의 문장을 펼쳐 볼까요?'];
@@ -3298,7 +3302,7 @@ async function testNotification() {
     await ensureNotiChannel(LN);
     const q = baseQuotes[dayIndex(new Date()) % baseQuotes.length];
     const tz = notiTease(new Date());
-    await LN.schedule({ notifications: [{ id: 99, title: tz.title, body: tz.body, channelId: NOTI_CHANNEL, smallIcon: 'ic_stat_geuljaguk', schedule: { at: new Date(Date.now() + 10000), allowWhileIdle: true } }] });
+    await LN.schedule({ notifications: [{ id: 99, title: tz.title, body: tz.body, largeBody: tz.largeBody, channelId: NOTI_CHANNEL, smallIcon: 'ic_stat_geuljaguk', schedule: { at: new Date(Date.now() + 10000), allowWhileIdle: true } }] });
     showToast('10초 뒤에 시험 알림이 와요. 앱을 닫고 기다려 보세요.');
   } catch (e) { showToast(`알림을 보내지 못했어요. (${errCode(e)})`); }
 }
@@ -3320,8 +3324,8 @@ async function scheduleDailyNotifications(askPermission = false) {
       const at = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i, hour, minute);
       if (at <= now) return;
       const q = baseQuotes[(dayIndex(at) * times.length + j) % baseQuotes.length];   // 같은 날 다른 시간엔 다른 글귀
-      const { title, body } = notiTease(at, j);   // v11.121: 명언 전체 대신 짧은 안내 문구
-      list.push({ id: 1000 + i * 10 + j, title, body, channelId: NOTI_CHANNEL, smallIcon: 'ic_stat_geuljaguk', sound: NOTI_SOUND, extra: { qid: q.id }, schedule: { at, allowWhileIdle: true } });
+      const { title, body, largeBody } = notiTease(at, j);   // v11.121: 명언 전체 대신 짧은 안내 문구
+      list.push({ id: 1000 + i * 10 + j, title, body, largeBody, channelId: NOTI_CHANNEL, smallIcon: 'ic_stat_geuljaguk', extra: { qid: q.id }, schedule: { at, allowWhileIdle: true } });
     });
     if (list.length) await LN.schedule({ notifications: list });
     return true;
@@ -7156,7 +7160,8 @@ const Push = {
   ready: false, token: '',
   async init() {
     const FM = getFM(); if (!FM || this.ready) return; this.ready = true;
-    try { await FM.createChannel({ id: 'comment_alerts', name: '댓글 알림', description: '내 댓글에 달린 답글과 공감', importance: 4, sound: 'geuljaguk_chime', vibration: true, visibility: 1 }); } catch (e) { logErr('init', e); }
+    try { await FM.createChannel({ id: 'comment_alerts_v2', name: '댓글 알림', description: '내 댓글에 달린 답글과 공감', importance: 4, vibration: true, visibility: 1 }); } catch (e) { logErr('init', e); }   // v11.181: 휴대폰 기본 알림음
+    try { if (FM.deleteChannel) await FM.deleteChannel({ id: 'comment_alerts' }); } catch (e) { logErr('init', e); }
     try {
       FM.addListener('tokenReceived', e => { if (e && e.token) { this.token = e.token; this.save(); } });
       FM.addListener('notificationReceived', e => { const n = (e && e.notification) || {}; if (n.title) showToast(n.body ? `${n.title}\n${n.body}` : n.title); });
