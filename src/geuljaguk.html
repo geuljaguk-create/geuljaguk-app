@@ -1811,6 +1811,7 @@ button:active,.theme-card:active,.mood-opt:active,.toc-tile:active,.settings-nav
 .ts-no{display:block;width:100%;margin-top:4px;padding:10px;border:0;background:none;font-family:inherit;font-size:.9rem;color:#7b726a;cursor:pointer}
 .ts-list li.one span{white-space:nowrap;font-size:min(.98rem,4.5vw);letter-spacing:-.01em}   /* v11.163 */
 /* ===== v11.167: 누름 효과 '도장 찍기' — 안쪽 그림자 + 살짝 어두워지고 조금 작아짐 ===== */
+.press-round.is-press{border-radius:14px}
 .is-press{scale:.975;filter:brightness(.93) sepia(.14);box-shadow:inset 0 3px 9px rgba(42,33,27,.3)!important;transition:scale .12s ease,filter .12s ease,box-shadow .12s ease!important}
 .is-press:is(button,[role="button"],[role="tab"],.chip){background-image:radial-gradient(circle at var(--px,50%) var(--py,50%),rgba(255,236,210,.22),transparent 65%)}
 button,[role="button"],[role="tab"],.modal-list-item,.act-item,.avatar-opt{transition:scale .22s ease,filter .22s ease,box-shadow .22s ease}
@@ -1928,7 +1929,7 @@ button,[role="button"],[role="tab"],.modal-list-item,.act-item,.avatar-opt{trans
 <script>
 /* ===== v11.175: 오류 기록 — 그냥 넘기던 오류를 이 기기에 최근 30개까지 남김 (같은 오류는 횟수만 늘림)
    설정 → 문의사항에서 '오류 기록'을 복사·이메일로 보낼 수 있음. 서버로는 보내지 않음(사용자가 직접 보낼 때만) ===== */
-const ERR_KEY = 'errLog', ERR_MAX = 30, APP_BUILD = 'v11.178';
+const ERR_KEY = 'errLog', ERR_MAX = 30, APP_BUILD = 'v11.179';
 let errLogMem = null, errSaveTimer = null;
 function errLogAll() {
   if (!errLogMem) { try { const a = JSON.parse(localStorage.getItem(ERR_KEY) || '[]'); errLogMem = Array.isArray(a) ? a : []; } catch (_) { errLogMem = []; } }
@@ -6067,7 +6068,7 @@ function settingsBlocksHTML() {
     <div class="settings-section-label">신고한 댓글 ${rp.length ? `(${rp.length})` : ''}</div>
     <div class="settings-group block-list">${rp.length ? rp.map(r => `<div class="block-row"><span class="block-text"><b>${escapeHTML(r.author || '익명')}</b><br>${escapeHTML(r.text.length > 50 ? r.text.slice(0, 50) + '…' : r.text)}</span><button type="button" class="block-undo" onclick="unreportComment('${escapeHTML(r.id)}')">신고 취소</button></div>`).join('')
       : '<div class="block-empty">신고한 댓글이 없어요.</div>'}</div>
-    <div class="settings-hint">다른 사람의 댓글이나 명언을 꾹 누르면<br>신고하거나 차단할 수 있어요.<br>차단을 해제하면 그 사람의 글이 다시 보여요.</div>`;
+    <div class="settings-hint">다른 이용자가 작성한 글은 길게 누르면<br>신고하거나 차단할 수 있어요.<br>차단을 해제하면 다시 읽을 수 있어요.</div>`;
 }
 function settingsCommentsHTML() {
   if (actTab === 'replied') actTab = 'mine';
@@ -7559,6 +7560,7 @@ function showIntroThen(fn, msg) {
     const e = pick(ev.target); if (!e) return;
     const r = e.getBoundingClientRect();
     e.style.setProperty('--px', (ev.clientX - r.left) + 'px'); e.style.setProperty('--py', (ev.clientY - r.top) + 'px');
+    if (getComputedStyle(e).borderTopLeftRadius === '0px') e.classList.add('press-round');   // v11.179: 모서리가 각진 칸도 눌릴 땐 부드러운 네모로
     el = e; t0 = performance.now(); sx = ev.clientX; sy = ev.clientY; e.classList.add('is-press');
   }, { passive: true });
   document.addEventListener('pointermove', ev => { if (el && (Math.abs(ev.clientX - sx) > 12 || Math.abs(ev.clientY - sy) > 12)) off(true); }, { passive: true });
