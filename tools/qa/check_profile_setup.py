@@ -41,7 +41,7 @@ with sync_playwright() as p:
         bottom=pg.evaluate("()=>{const r=document.querySelector('.gp-logout').getBoundingClientRect(); return r.bottom}")
         check(f'{w}x{h}: 화면 안에 다 들어옴 (아래 끝 {int(bottom)}px)', bottom <= h)
         pg.fill('#gpNick','달빛산책2'); pg.wait_for_timeout(200)
-        if not tag: check('이름 고치면 확인 풀리고 버튼 글자 원래대로', pg.inner_text('#gpGo')=='첫 페이지 시작하기')
+        if not tag: check('이름 고치면 확인 풀리고 버튼 글자 원래대로', pg.inner_text('#gpGo')=='시작하기')
         pg.fill('#gpNick','ㅋㅋ!!'); pg.wait_for_timeout(1500)
         if not tag: check('잘못된 이름 안내', '사용 불가능한' in pg.inner_text('#gpBad') and not ready())
         check('페이지 오류 없음', not errs)

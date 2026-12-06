@@ -7487,7 +7487,7 @@ function renderProfileStep(g) {
       <div class="nick-bad" id="gpBad" role="alert"></div>
       <div class="gpb-seal ${a ? 'on' : ''}" aria-label="고른 프로필 사진">${a ? avatarHTML(a, gp.photo, '🌿') : '<span>사진</span>'}</div>
     </div>
-    <div class="gpb-sub">글자국에서 사용할 닉네임이에요.</div>
+    <div class="gpb-sub">글자국에서 사용하게 될 닉네임이에요.</div>
     <div class="gp-label gpb-label">프로필 사진 선택</div>
     <div class="gp-avatars gpb-avs">
       ${AVATARS.map(e => `<button type="button" class="gp-av ${e === a ? 'on' : ''}" onclick="gpPick('${e}')" aria-label="${AV_NAME[e] || e} 프로필 사진">${avArt(e) || e}</button>`).join('')}
@@ -7498,7 +7498,7 @@ function renderProfileStep(g) {
     <button type="button" class="gp-logout" onclick="doLogout()">다른 계정으로 로그인</button>`;
   gpCheck();
 }
-const GP_GO_TXT = '첫 페이지 시작하기';
+const GP_GO_TXT = '시작하기';   // v11.194: '첫 페이지 시작하기' → '시작하기'
 /* 받침에 맞춰 '으로/로' (받침 없거나 ㄹ 받침이면 '로') */
 function roJosa(w) {
   const c = w.charCodeAt(w.length - 1);
