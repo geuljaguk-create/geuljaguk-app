@@ -1178,6 +1178,15 @@ body.icon-dock .quote-slide .dock{display:flex;flex-direction:column;align-items
 #intro.cover-look .gpb-title{font-size:1.25rem}
 @media (max-height:700px){.gpb-page{padding:18px 18px 18px}.gpb-title{font-size:1.2rem}.gpb-orn{margin:6px 0 8px}.gpb-seal{width:44px;height:44px;right:12px;bottom:-14px}.gpb-sub{margin-top:20px}.gp-label.gpb-label{margin-top:10px}}
 .profile-avatar .avatar-img,.comment-avatar .avatar-img,.gp-preview img{border-radius:inherit}
+/* v11.194: 프로필 만들기 — 로고만, 도장 왼쪽, 사이 띄우기 */
+#intro .gpb-brand img{width:52px!important;height:52px!important;border-radius:14px!important}
+.gpb-title{margin-bottom:22px}
+.gpb-seal{right:auto;left:16px;transform:rotate(-6deg)}
+.gpb-sub{margin-top:30px;font-size:.86rem;color:#9a8f86}
+.gp-label.gpb-label{margin-top:40px;justify-content:center;font-size:.92rem;color:#5c524a;font-weight:600}
+.gpb-avs{margin-top:14px}
+.gate-btn.gp-go{margin-top:34px}
+@media (max-height:700px){.gpb-title{margin-bottom:14px}.gpb-seal{right:auto;left:12px}.gpb-sub{margin-top:22px}.gp-label.gpb-label{margin-top:24px}.gpb-avs{margin-top:10px}.gate-btn.gp-go{margin-top:22px}}
 /* 홈: 오늘의 공감 한마디만 둥근 상자 안에 */
 #homeHeader .toc-row.toc-best{background:rgba(255,255,255,.92);border:1px solid rgba(42,33,27,.08);border-radius:18px;padding:14px 14px 12px;margin:6px 0 8px;box-shadow:0 4px 14px rgba(42,33,27,.07)}
 #homeHeader .toc-row.toc-best + .toc-row{border-top:none}
@@ -2004,7 +2013,7 @@ button,[role="button"],[role="tab"],.modal-list-item,.act-item,.avatar-opt{trans
 <script>
 /* ===== v11.175: 오류 기록 — 그냥 넘기던 오류를 이 기기에 최근 30개까지 남김 (같은 오류는 횟수만 늘림)
    설정 → 문의사항에서 '오류 기록'을 복사·이메일로 보낼 수 있음. 서버로는 보내지 않음(사용자가 직접 보낼 때만) ===== */
-const ERR_KEY = 'errLog', ERR_MAX = 30, APP_BUILD = 'v11.193';
+const ERR_KEY = 'errLog', ERR_MAX = 30, APP_BUILD = 'v11.194';
 let errLogMem = null, errSaveTimer = null;
 function errLogAll() {
   if (!errLogMem) { try { const a = JSON.parse(localStorage.getItem(ERR_KEY) || '[]'); errLogMem = Array.isArray(a) ? a : []; } catch (_) { errLogMem = []; } }
@@ -7467,19 +7476,19 @@ function renderGate() {
 function renderProfileStep(g) {
   const nick = (document.getElementById('gpNick') || {}).value || '';
   const a = gp.avatar;
-  /* v11.176: 프로필 만들기 = '책의 지은이' — 책 속표지에 내 이름, 도장 자리에 사진 · v11.178: 위에 글자국 로고·이름, '지은이' 빼고 '프로필 사진 선택' */
+  /* v11.194: 위 로고만(이름 글자 뺌), 도장 자리 왼쪽, '· · ·'·'내 사진도 돼요' 빼고 이름 칸과 사진 고르기 사이를 띄움
+     v11.176: 프로필 만들기 = '책의 지은이' — 책 속표지에 내 이름, 도장 자리에 사진 · v11.178: 위에 글자국 로고·이름, '지은이' 빼고 '프로필 사진 선택' */
   g.innerHTML = `
-    <div class="gpb-brand"><img src="${(document.getElementById('introIcon') || {}).src || ''}" alt=""><span>글자국</span></div>
+    <div class="gpb-brand"><img src="${(document.getElementById('introIcon') || {}).src || ''}" alt="글자국"></div>
     <div class="gpb-page">
       <div class="gpb-title">나의 한 문장,<br>모두의 명언</div>
-      <div class="gpb-orn" aria-hidden="true">· · ·</div>
       <input type="text" id="gpNick" aria-label="닉네임" class="gpb-name" maxlength="${NICK_MAX}" placeholder="이름을 써 주세요" value="${escapeHTML(nick)}" oninput="gpCheck()" autocomplete="off" data-nick-msg="gpBad">
       <div class="gpb-rule">2~${NICK_MAX}자 · 한글, 영문, 숫자</div>
       <div class="nick-bad" id="gpBad" role="alert"></div>
       <div class="gpb-seal ${a ? 'on' : ''}" aria-label="고른 프로필 사진">${a ? avatarHTML(a, gp.photo, '🌿') : '<span>사진</span>'}</div>
     </div>
     <div class="gpb-sub">이 이름으로 명언과 댓글이 남아요.</div>
-    <div class="gp-label gpb-label">프로필 사진 선택 <small>📷 내 사진도 돼요</small></div>
+    <div class="gp-label gpb-label">프로필 사진 선택</div>
     <div class="gp-avatars gpb-avs">
       ${AVATARS.map(e => `<button type="button" class="gp-av ${e === a ? 'on' : ''}" onclick="gpPick('${e}')" aria-label="${AV_NAME[e] || e} 프로필 사진">${avArt(e) || e}</button>`).join('')}
       <label class="gp-av photo ${a === 'photo' ? 'on' : ''}" onclick="return photoTap(event, 'gp')" aria-label="내 사진으로 프로필 만들기">${isSafePhoto(gp.photo) ? `<img src="${gp.photo}" alt="">` : '📷'}<input type="file" accept="image/*" onchange="gpPhoto(this)" hidden></label>
