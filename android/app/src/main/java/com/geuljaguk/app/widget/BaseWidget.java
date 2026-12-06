@@ -77,7 +77,7 @@ public abstract class BaseWidget extends AppWidgetProvider {
             WidgetData.Quote q = d.quoteFor(now);
             qid = q.id;
             v.setTextViewText(R.id.w_label, q.cat.isEmpty() ? "오늘의 명언" : "오늘의 명언 · #" + q.cat);
-            v.setTextViewText(R.id.w_text, q.text);
+            v.setTextViewText(R.id.w_text, WidgetData.breakQuote(q.text));   // v11.196: 가운데쯤 쉼표·마침표 뒤에서 줄바꿈
             v.setTextViewText(R.id.w_sub, "- " + q.author + " -");
         } else {
             String[] r = d.lineFor(now);

@@ -61,6 +61,21 @@ final class WidgetData {
         return Math.floorDiv(d.getTimeInMillis(), 86400000L);
     }
 
+    /** v11.196: 명언 줄바꿈 — 가운데에 가장 가까운 쉼표·마침표(, . ? !) 뒤에서 한 번 줄을 바꿈.
+     *  '…일 그 자체가 / 아니라, / 그 일을…'처럼 끊기지 않고 '…아니라, / 그 일을…'로 뜻 단위로 나뉨. 나머지는 낱말 단위 자동 줄바꿈 */
+    static String breakQuote(String t) {
+        if (t == null || t.indexOf('\n') >= 0 || t.length() < 16) return t;
+        int n = t.length(), best = -1, bestD = Integer.MAX_VALUE;
+        for (int i = 0; i < n - 1; i++) {
+            char ch = t.charAt(i);
+            if ((ch == ',' || ch == '.' || ch == '?' || ch == '!') && t.charAt(i + 1) == ' ') {
+                int d = Math.abs((i + 1) - n / 2);
+                if (i + 1 >= n * 0.25 && i + 1 <= n * 0.75 && d < bestD) { best = i; bestD = d; }
+            }
+        }
+        return best < 0 ? t : t.substring(0, best + 1) + "\n" + t.substring(best + 2);
+    }
+
     private static long mod(long a, long b) { long r = a % b; return r < 0 ? r + b : r; }
 
     /** {시간대 이름, 한 줄} */
