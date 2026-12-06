@@ -41,10 +41,12 @@ def quotes_from_html(h):
             pass
     return out
 
+_FONT_BYTES = {}
 def font(name, size, bold=False):
     p = os.path.join(ROOT, 'assets', 'fonts', name)
-    f = TTFont(p); f.flavor = None; buf = io.BytesIO(); f.save(buf); buf.seek(0)
-    ft = ImageFont.truetype(buf, size)
+    if p not in _FONT_BYTES:   # v11.195: woff2 풀기는 한 번만 (그림마다 풀면 한 장에 15초)
+        f = TTFont(p); f.flavor = None; buf = io.BytesIO(); f.save(buf); _FONT_BYTES[p] = buf.getvalue()
+    ft = ImageFont.truetype(io.BytesIO(_FONT_BYTES[p]), size)
     if bold:
         try: ft.set_variation_by_axes([700])
         except Exception: pass
@@ -63,14 +65,18 @@ def wrap(draw, text, fnt, maxw):
         lines.append(cur)
     return lines
 
+_BG = None
 def og_image(q, icon, path):
     W, H = 1200, 630
-    im = Image.new('RGB', (W, H))
-    px = im.load()
-    for y in range(H):              # 옅은 크림 → 연둣빛 대각선 그라데이션
-        for x in range(0, W):
-            t = (x / W + y / H) / 2
-            px[x, y] = (round(251 - 13 * t), round(247 - 5 * t), round(238 - 4 * t))
+    global _BG
+    if _BG is None:   # v11.195: 바탕 그라데이션은 한 번만 그려 두고 복사
+        _BG = Image.new('RGB', (W, H))
+        px = _BG.load()
+        for y in range(H):              # 옅은 크림 → 연둣빛 대각선 그라데이션
+            for x in range(0, W):
+                t = (x / W + y / H) / 2
+                px[x, y] = (round(251 - 13 * t), round(247 - 5 * t), round(238 - 4 * t))
+    im = _BG.copy()
     d = ImageDraw.Draw(im)
     d.rounded_rectangle((28, 28, W - 28, H - 28), radius=30, outline=(214, 218, 210), width=2)
     text = q['text'].replace('\n', ' ')
@@ -147,6 +153,7 @@ def main():
     icon = Image.open(os.path.join(ROOT, 'android', 'app', 'src', 'main', 'res', 'mipmap-xxxhdpi', 'ic_launcher.png')).convert('RGBA').resize((46, 46), Image.LANCZOS)
     m = Image.new('L', (46, 46), 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, 45, 45), radius=11, fill=255); icon.putalpha(m)
     os.makedirs(os.path.join(OUT, 'og'), exist_ok=True); os.makedirs(os.path.join(OUT, 'q'), exist_ok=True)
+    jobs = []
     for q in quotes:
         i = q['id']; t = q['text'].replace('\n', ' ')
         title = '글자국'; desc = '친구가 보낸 오늘의 한 줄'   # v11.136: 카톡·문자 미리보기 제목은 '글자국', 설명에 작가 이름 넣지 않음 (명언은 그림에 있음)
@@ -169,7 +176,10 @@ def main():
 </head><body style="background:#f4efe4"></body></html>
 ''')
         if not pages_only:
-            og_image(q, icon, os.path.join(OUT, 'og', f'{i}.png'))
+            jobs.append((q, icon, os.path.join(OUT, 'og', f'{i}.png')))
+    if jobs:   # v11.195: 그림은 여러 개를 한꺼번에 (하나씩 하면 300개에 한 시간 넘게 걸림)
+        from multiprocessing import Pool
+        with Pool(max(1, os.cpu_count() or 1)) as pool: pool.starmap(og_image, jobs)
     print(f'웹 준비 완료 — 명언 {len(quotes)}개 (q/ 페이지, og/ 그림)')
 
 if __name__ == '__main__':

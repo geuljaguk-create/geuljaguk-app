@@ -11,7 +11,7 @@
 - 대상 SDK: compileSdk·targetSdk 36(Android 16), minSdk 24(Play 자동 보호 요건, v11.170 AAB부터) — 2026-08-31부터 플레이 제출 필수. 작업 공간엔 platforms;android-36을 sdkmanager로 설치함. 화면 꽉 차기는 capacitor.config의 adjustMarginsForEdgeToEdge "auto"가 처리.
 - 정확한 알람 권한(SCHEDULE_EXACT_ALARM / USE_EXACT_ALARM)은 매니페스트에서 제거 유지 (플레이 정책).
 - 서버 쪽(보안 규칙·함수·웹)을 바꾸면 사용자에게 **Firebase 재배포가 필요하다고 꼭 알린다**.
-- `firebase/public/`은 공유 링크 웹페이지 결과물(웹 앱, 글귀별 q/번호, og 그림, assetlinks). 명언이 바뀌면 `python3 tools/build_web.py`로 다시 만든 뒤 Firebase 배포(그림까지 10분 넘게 걸림). 명언 문장은 그대로이고 화면·안내 글만 바뀌면 `python3 tools/build_web.py --app-only`(웹 앱만). (2026-11-12 복원본 스크립트 — 그림 모양이 예전과 거의 같지만 완전히 같진 않음)
+- `firebase/public/`은 공유 링크 웹페이지 결과물(웹 앱, 글귀별 q/번호, og 그림, assetlinks). 명언이 바뀌면 `python3 tools/build_web.py`로 다시 만든 뒤 Firebase 배포(v11.195부터 그림까지 30초쯤). 명언 문장은 그대로이고 화면·안내 글만 바뀌면 `python3 tools/build_web.py --app-only`(웹 앱만). (2026-11-12 복원본 스크립트 — 그림 모양이 예전과 거의 같지만 완전히 같진 않음)
 - 2026-11-12 작업 공간 초기화 후 test48 APK와 v11.119 HTML에서 복원함. 위젯 자바 코드는 APK에서 되살려 다시 정리한 것.
 - 사용자는 한국어로 소통, 5060 대상 앱. 맞춤법·띄어쓰기는 표준어 기준.
 - Firebase 코드 묶음 `assets/firebase-bundle.js`는 `node tools/firebase-bundle/build.mjs`로 다시 만든다(firebase 11.10.0 + app-check 포함).
