@@ -32,7 +32,7 @@ with sync_playwright() as p:
     pg.evaluate("async()=>{boardPosts=(await LocalBoard.load()).map(x=>LocalBoard.norm(x)); await likePost('yday');}"); pg.wait_for_timeout(300)
     t=top(); check('어제 공감 5개는 버리고 오늘 1개부터', '어제 공감 몰린 글' in t and t.strip().endswith('1'))
     check('자정 기준이 한국 시간', pg.evaluate("()=>kstDayNum(Date.UTC(2026,0,1,15,0,1)) === kstDayNum(Date.UTC(2026,0,2,0,0,0)) && kstDayNum(Date.UTC(2026,0,1,14,59,59)) !== kstDayNum(Date.UTC(2026,0,1,15,0,1))"))
-    check('이용 팁에 안내', pg.evaluate("()=>{openTipsModal(); return document.getElementById('modalContent').innerText.includes('밤 12시')}"))
+    check('이용 팁에 안내', pg.evaluate("()=>{openTipsModal(); return document.getElementById('modalContent').innerText.includes('밤 12시에 초기화')}"))
     check('페이지 오류 없음', not errs)
     if errs: print(errs[:3])
     b.close()
