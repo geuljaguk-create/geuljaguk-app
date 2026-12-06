@@ -58,11 +58,21 @@ service cloud.firestore {
     }
     function likeUpdate() {
       let a = request.resource.data; let b = resource.data;
-      return a.diff(b).affectedKeys().hasOnly(['likeCount','likedBy'])
+      return a.diff(b).affectedKeys().hasOnly(['likeCount','likedBy','dayKey','dayLikedBy'])
         && a.likedBy.removeAll(b.likedBy).hasOnly([request.auth.uid])
         && b.likedBy.removeAll(a.likedBy).hasOnly([request.auth.uid])
         && (a.likeCount - b.likeCount) in [-1, 0, 1]
-        && a.likeCount == a.likedBy.size();
+        && a.likeCount == a.likedBy.size()
+        && dayLikeOk(a, b);
+    }
+    // v11.191: 명언 제작소 글의 '오늘 받은 공감' — dayKey는 한국 시간 오늘 날짜 번호만, dayLikedBy는 내 아이디만 넣고 빼기 (댓글엔 이 칸이 없음)
+    function kstToday() { return math.floor((request.time.toMillis() + 32400000) / 86400000); }
+    function dayLikeOk(a, b) {
+      let ob = b.get('dayKey', 0) == a.get('dayKey', 0) ? b.get('dayLikedBy', []) : [];
+      return !a.diff(b).affectedKeys().hasAny(['dayKey','dayLikedBy'])
+        || (a.dayKey == kstToday() && a.dayLikedBy is list
+            && a.dayLikedBy.removeAll(ob).hasOnly([request.auth.uid])
+            && ob.removeAll(a.dayLikedBy).hasOnly([request.auth.uid]));
     }
     function reportUpdate() {
       let a = request.resource.data; let b = resource.data;
