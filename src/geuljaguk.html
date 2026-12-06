@@ -3902,7 +3902,7 @@ function setIconDock(on) {
   iconDock = !!on; localStorage.setItem('iconDock', on ? '1' : '0');
   document.body.classList.toggle('icon-dock', iconDock); closeDocks();
   openSettingsModal('main');
-  showToast(on ? '아이콘이 모아 보기 설정으로 변경되었어요.' : '아이콘이 기본 설정으로 변경되었어요.');
+  showToast(on ? '아이콘이 모아보기 설정으로 변경되었어요.' : '아이콘이 기본 설정으로 변경되었어요.');
 }
 document.addEventListener('click', e => { if (!e.target.closest('.dock')) closeDocks(); });
 document.addEventListener('scroll', () => closeDocks(), true);
@@ -3915,7 +3915,7 @@ function settingsIconHTML() {
         <b>기본</b></button>
       <button type="button" class="dock-opt ${iconDock ? 'on' : ''}" onclick="setIconDock(true)" aria-pressed="${iconDock}">
         <span class="dock-pic one"><i class="dp-one"></i><em></em>${iconDock ? '<span class="bt-check">✓</span>' : ''}</span>
-        <b>모아 보기</b></button>
+        <b>모아보기</b></button>
     </div>`;
 }
 

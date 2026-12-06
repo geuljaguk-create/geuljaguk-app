@@ -25,7 +25,7 @@ with sync_playwright() as p:
     vis=lambda sel: pg.evaluate(f"()=>{{const s={cur}; const el=s&&s.querySelector('{sel}'); return !!el && getComputedStyle(el).display!=='none' && el.getBoundingClientRect().width>0}}")
     check('처음엔 따로 보기 (메모 버튼 보임, 모음 버튼 없음)', vis('.memo-btn') and not vis('.dock-toggle'))
     pg.evaluate("()=>{openReadSettings(); readTab='icon'; openSettingsModal('main');}"); pg.wait_for_timeout(500); shot('1-읽기설정-아이콘')
-    check('읽기 설정에 아이콘 탭', '모아 보기' in pg.inner_text('#settingsBody'))
+    check('읽기 설정에 아이콘 탭', '모아보기' in pg.inner_text('#settingsBody'))
     pg.evaluate("()=>[...document.querySelectorAll('.dock-opt')][1].click()"); pg.wait_for_timeout(400)
     check('모아 보기 저장', pg.evaluate("()=>localStorage.getItem('iconDock')==='1' && document.body.classList.contains('icon-dock')"))
     pg.evaluate("()=>closeSettingsPanel()"); pg.wait_for_timeout(500); shot('2-모은상태')
