@@ -1256,7 +1256,7 @@ body.bg-notepad-mode .quote-box.has-guide,body.bg-oldpaper-mode .quote-box.has-g
 /* 3. 긴 글·큰 글씨에서 글상자가 위아래 버튼을 덮지 않게 — JS가 슬라이드마다 --fit(글씨 비율)을 줄임 */
 .quote-slide .quote-text{font-size:calc(var(--quote-size,1.25rem) * var(--fit,1))!important}
 .quote-slide .quote-author{font-size:calc(.92rem * var(--fit,1))}
-.quote-slide .interpretation-box{font-size:calc(.92rem * var(--fit,1))}
+.quote-slide .interpretation-box{font-size:calc(.92rem * max(var(--fit,1), .9))}   /* v11.197: 오늘의 한 걸음 글씨는 90% 아래로 줄이지 않음(너무 작아져 읽기 어려움) */
 .card-header,.card-footer{flex-shrink:0}
 .quote-box-wrapper{flex-shrink:1;min-height:0}
 /* 2. 키보드가 올라오면 가운데 창(검색 등)을 보이는 화면 위쪽에 붙여 입력칸이 가리지 않게 */
@@ -2022,7 +2022,7 @@ button,[role="button"],[role="tab"],.modal-list-item,.act-item,.avatar-opt{trans
 <script>
 /* ===== v11.175: 오류 기록 — 그냥 넘기던 오류를 이 기기에 최근 30개까지 남김 (같은 오류는 횟수만 늘림)
    설정 → 문의사항에서 '오류 기록'을 복사·이메일로 보낼 수 있음. 서버로는 보내지 않음(사용자가 직접 보낼 때만) ===== */
-const ERR_KEY = 'errLog', ERR_MAX = 30, APP_BUILD = 'v11.196';
+const ERR_KEY = 'errLog', ERR_MAX = 30, APP_BUILD = 'v11.197';
 let errLogMem = null, errSaveTimer = null;
 function errLogAll() {
   if (!errLogMem) { try { const a = JSON.parse(localStorage.getItem(ERR_KEY) || '[]'); errLogMem = Array.isArray(a) ? a : []; } catch (_) { errLogMem = []; } }
@@ -3135,19 +3135,22 @@ if (darkQuery) {
 /* ===== 메모장 줄 맞춤 =====
    1) 줄 간격(--rule)을 글씨 크기에 맞춰 정하고
    2) 명언 첫 줄의 위치를 줄 간격의 배수로 살짝 옮겨, 글씨 한 줄이 공책 한 칸에 들어가게 함 */
-/* v11.87: 글이 길거나 글씨가 크면 그 슬라이드만 글씨를 줄여 위아래 버튼과 겹치지 않게 (최소 60%) */
+/* v11.87: 글이 길거나 글씨가 크면 그 슬라이드만 글씨를 줄여 위아래 버튼과 겹치지 않게 (최소 60% → v11.197: 50%) */
 function fitSlide(sl) {
   const w = sl.querySelector('.quote-box-wrapper'), h = sl.querySelector('.card-header'), f = sl.querySelector('.card-footer');
   if (!w || !h || !f) return;
   sl.style.setProperty('--fit', 1);
+  const g = sl.querySelector('.interpretation-box'); if (g) { g.style.maxHeight = ''; g.style.overflowY = ''; }
   const cs = getComputedStyle(sl);
   const avail = sl.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - h.offsetHeight - f.offsetHeight - 24;
   let need = w.scrollHeight, fit = 1;
-  for (let k = 0; k < 4 && need > avail && fit > .6; k++) {
-    fit = Math.max(.6, fit * Math.max(.75, avail / need) - .01);
+  for (let k = 0; k < 8 && need > avail && fit > .5; k++) {   // v11.197: 최소 60% → 50%, 8번까지 (작은 휴대폰 + 150% + 100자 넘는 명언·긴 한 걸음도 겹치지 않게)
+    fit = Math.max(.5, fit * Math.max(.75, avail / need) - .01);
     sl.style.setProperty('--fit', fit.toFixed(3));
     need = w.scrollHeight;
   }
+  /* v11.197: 그래도 넘치면(긴 '오늘의 한 걸음'을 펼친 경우) 한 걸음 상자 안에서 스크롤 — 글씨를 더 줄이지 않음 */
+  if (need > avail && g && g.classList.contains('show')) { g.style.maxHeight = Math.max(110, g.offsetHeight - (need - avail)) + 'px'; g.style.overflowY = 'auto'; }
 }
 function fitNear() {
   const kids = document.getElementById('quotesSlidesContainer').children, i = currentSlideIndex();
