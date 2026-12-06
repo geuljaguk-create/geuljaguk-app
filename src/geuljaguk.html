@@ -5262,7 +5262,7 @@ function askDeleteAccount() {
   triggerHaptic();
   prepModal('회원 탈퇴');
   document.getElementById('modalContent').innerHTML = `
-    <p style="font-size:.92rem;line-height:1.7;color:#cbd5e1;margin-bottom:18px;word-break:keep-all;">탈퇴하면 계정과 내가 쓴 <b>모든 댓글이 삭제</b>되고<br>되돌릴 수 없어요.<br><small style="color:#8e8e93;">좋아요와 설정은 이 기기에 남아 있어요.</small></p>
+    <p style="font-size:.92rem;line-height:1.7;color:#cbd5e1;margin-bottom:18px;word-break:keep-all;">탈퇴하면 계정과 내가 쓴 <b>모든 댓글이 삭제</b>되고<br>되돌릴 수 없어요.</p>
     <button type="button" class="share-option-btn primary" style="background:#ef4444;border-color:#ef4444;color:#fff;" onclick="doDeleteAccount()">탈퇴하기</button>
     <button type="button" class="share-option-btn ghost" onclick="closeModal(); openSettingsModal('profile')">취소</button>`;
   showModalElement();
