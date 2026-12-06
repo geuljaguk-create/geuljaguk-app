@@ -1987,7 +1987,7 @@ button,[role="button"],[role="tab"],.modal-list-item,.act-item,.avatar-opt{trans
 <script>
 /* ===== v11.175: 오류 기록 — 그냥 넘기던 오류를 이 기기에 최근 30개까지 남김 (같은 오류는 횟수만 늘림)
    설정 → 문의사항에서 '오류 기록'을 복사·이메일로 보낼 수 있음. 서버로는 보내지 않음(사용자가 직접 보낼 때만) ===== */
-const ERR_KEY = 'errLog', ERR_MAX = 30, APP_BUILD = 'v11.188';
+const ERR_KEY = 'errLog', ERR_MAX = 30, APP_BUILD = 'v11.189';
 let errLogMem = null, errSaveTimer = null;
 function errLogAll() {
   if (!errLogMem) { try { const a = JSON.parse(localStorage.getItem(ERR_KEY) || '[]'); errLogMem = Array.isArray(a) ? a : []; } catch (_) { errLogMem = []; } }
@@ -3902,7 +3902,7 @@ function setIconDock(on) {
   iconDock = !!on; localStorage.setItem('iconDock', on ? '1' : '0');
   document.body.classList.toggle('icon-dock', iconDock); closeDocks();
   openSettingsModal('main');
-  showToast(on ? '버튼이 오른쪽 아래에 모아졌습니다.\n누르면 펼쳐져요.' : '버튼이 원래 자리로 돌아갔습니다.');
+  showToast(on ? '버튼이 오른쪽 아래에 모아졌습니다.\n누르면 펼쳐져요.' : '아이콘이 기본 설정으로 변경되었어요.');
 }
 document.addEventListener('click', e => { if (!e.target.closest('.dock')) closeDocks(); });
 document.addEventListener('scroll', () => closeDocks(), true);
