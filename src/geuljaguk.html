@@ -1061,6 +1061,35 @@ body.kb-open .comment-sheet.open{bottom:var(--kb,0px);height:calc(100dvh - var(-
 .profile-avatar,.comment-avatar,.gp-preview{border-radius:28%!important}
 
 
+
+/* v11.180: 알림 시간 — 큰 글씨 목록 + 휠 */
+.nt2 .nt-row{padding:12px 2px;gap:12px}
+.nt2 .nt-ic{font-size:1.25rem}
+.nt-big{flex:1;font-size:1.45rem;font-weight:800;color:#2a211b;letter-spacing:-.01em}
+.nt-big small{font-size:.85rem;font-weight:700;color:#8a7f76;margin-right:5px}
+.nt-x{width:40px;height:40px;border:0;background:none;color:#b9aea3;font-size:1.15rem;cursor:pointer;border-radius:12px}
+.nt-addrow{display:block;width:100%;margin-top:4px;padding:14px 0 4px;border:0;background:none;color:#6b4a32;font:inherit;font-size:1rem;font-weight:800;cursor:pointer}
+.nt-addrow:disabled{color:#c4b8ab}
+.nt2.is-off .nt-big{color:#b9aea3}
+#ntSheet{position:fixed;inset:0;z-index:12000}
+#ntSheet .nw-dim{position:absolute;inset:0;background:rgba(30,22,16,.38);opacity:0;transition:opacity .25s}
+#ntSheet .nw-sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:26px 26px 0 0;padding:10px 20px calc(18px + env(safe-area-inset-bottom,0px));transform:translateY(100%);transition:transform .26s cubic-bezier(.2,.8,.2,1);max-width:560px;margin:0 auto}
+#ntSheet.show .nw-dim{opacity:1}#ntSheet.show .nw-sheet{transform:none}
+.nw-grab{width:40px;height:4px;border-radius:2px;background:#e1d9cf;margin:0 auto 12px}
+#ntSheet h3{text-align:center;font-size:1.12rem;font-weight:800;color:#2a211b;margin:0}
+.nw-wheel{position:relative;display:flex;justify-content:center;align-items:center;gap:6px;height:156px;margin:14px 0 14px}
+.nw-band{position:absolute;left:0;right:0;top:52px;height:52px;border-radius:14px;background:#f3ece3}
+.nw-col{position:relative;z-index:1;width:84px;height:156px;overflow-y:scroll;scroll-snap-type:y mandatory;scrollbar-width:none;-webkit-mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent);mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent)}
+.nw-col::-webkit-scrollbar{display:none}
+.nw-pad{height:52px}
+.nw-it{height:52px;line-height:52px;text-align:center;scroll-snap-align:center;font-size:1.25rem;font-weight:700;color:#c3b8ad;cursor:pointer;transition:color .15s,font-size .15s}
+.nw-it.on{font-size:1.7rem;font-weight:800;color:#2a211b}
+.nw-ap .nw-it{font-size:1.05rem}.nw-ap .nw-it.on{font-size:1.3rem}
+.nw-colon{position:relative;z-index:1;font-size:1.6rem;font-weight:800;color:#2a211b;margin:0 -4px}
+.nw-quick{display:flex;gap:8px;margin-bottom:14px}
+.nw-quick button{flex:1;height:42px;border-radius:12px;border:1.5px solid #ece6de;background:#fff;font:inherit;font-weight:700;font-size:.92rem;color:#2a211b;cursor:pointer}
+.nw-go{display:block;width:100%;height:54px;border:0;border-radius:16px;background:#6b4a32;color:#fff8ef;font:inherit;font-size:1.05rem;font-weight:800;cursor:pointer}
+.nw-cancel{display:block;margin:8px auto 0;border:0;background:none;color:#8a7f76;font:inherit;font-size:.92rem;padding:8px 16px;cursor:pointer}
 /* v11.178: 아이콘 모아 보기 */
 .dock{display:none}
 body.icon-dock .quote-slide .card-header .header-left-group>.icon-circle-btn,body.icon-dock .quote-slide .card-header .header-right-group,
@@ -1929,7 +1958,7 @@ button,[role="button"],[role="tab"],.modal-list-item,.act-item,.avatar-opt{trans
 <script>
 /* ===== v11.175: 오류 기록 — 그냥 넘기던 오류를 이 기기에 최근 30개까지 남김 (같은 오류는 횟수만 늘림)
    설정 → 문의사항에서 '오류 기록'을 복사·이메일로 보낼 수 있음. 서버로는 보내지 않음(사용자가 직접 보낼 때만) ===== */
-const ERR_KEY = 'errLog', ERR_MAX = 30, APP_BUILD = 'v11.179';
+const ERR_KEY = 'errLog', ERR_MAX = 30, APP_BUILD = 'v11.180';
 let errLogMem = null, errSaveTimer = null;
 function errLogAll() {
   if (!errLogMem) { try { const a = JSON.parse(localStorage.getItem(ERR_KEY) || '[]'); errLogMem = Array.isArray(a) ? a : []; } catch (_) { errLogMem = []; } }
@@ -3334,6 +3363,57 @@ async function removeNotiTime(t) {
   notiTimes = notiTimes.filter(x => x !== t); await applyNotiTimes(`${formatTime(t)} 알림이 삭제되었습니다.`);
 }
 function togglePresetTime(t) { notiTimes.includes(t) ? removeNotiTime(t) : addNotiTime(t); }
+/* ===== v11.180: 알림 시간 휠 — 오전/오후 · 시 · 분(10분 단위)을 굴려서 고름 ===== */
+const NW_ITEM = 52;
+const NW_COLS = { ap: ['오전', '오후'], h: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], m: ['00', '10', '20', '30', '40', '50'] };
+function openNotiWheel() {
+  if (!isNotificationEnabled) { showToast("먼저 위의 '매일 알림 받기'를 켜 주세요."); return; }
+  triggerHaptic();
+  closeNotiWheel(true);
+  const quick = [['아침 8시', '08:00'], ['점심 12시', '12:00'], ['밤 10시', '22:00']];
+  const col = k => `<div class="nw-col nw-${k}" data-k="${k}" tabindex="0" aria-label="${{ ap: '오전 오후', h: '시', m: '분' }[k]}"><div class="nw-pad"></div>${NW_COLS[k].map(v => `<div class="nw-it">${v}</div>`).join('')}<div class="nw-pad"></div></div>`;
+  const el = document.createElement('div'); el.id = 'ntSheet';
+  el.innerHTML = `<div class="nw-dim" onclick="closeNotiWheel()"></div>
+    <div class="nw-sheet" role="dialog" aria-label="알림 시간 고르기"><div class="nw-grab"></div>
+      <h3>몇 시에 받을까요?</h3>
+      <div class="nw-wheel"><div class="nw-band"></div>${col('ap')}${col('h')}<span class="nw-colon">:</span>${col('m')}</div>
+      <div class="nw-quick">${quick.map(([l, t]) => `<button type="button" onclick="setNotiWheel('${t}')">${l}</button>`).join('')}</div>
+      <button type="button" class="nw-go" onclick="addNotiFromWheel()">이 시간으로 추가</button>
+      <button type="button" class="nw-cancel" onclick="closeNotiWheel()">취소</button>
+    </div>`;
+  document.body.appendChild(el);
+  el.querySelectorAll('.nw-col').forEach(c => {
+    let t; c.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(() => markNotiWheel(c), 80); }, { passive: true });
+    c.addEventListener('click', ev => { const it = ev.target.closest('.nw-it'); if (it) { const i = [...c.querySelectorAll('.nw-it')].indexOf(it); c.scrollTo({ top: i * NW_ITEM, behavior: 'smooth' }); } });
+  });
+  const next = ['08:00', '12:00', '22:00', '09:00', '19:00'].find(t => !notiTimes.includes(t)) || '09:00';
+  requestAnimationFrame(() => { setNotiWheel(next, true); el.classList.add('show'); });
+}
+function markNotiWheel(c) {
+  const i = Math.round(c.scrollTop / NW_ITEM);
+  c.querySelectorAll('.nw-it').forEach((it, j) => it.classList.toggle('on', j === i));
+}
+function setNotiWheel(t, instant) {
+  const [H, M] = t.split(':').map(Number);
+  const idx = { ap: H < 12 ? 0 : 1, h: ((H % 12) || 12) - 1, m: Math.min(5, Math.round(M / 10)) };
+  document.querySelectorAll('#ntSheet .nw-col').forEach(c => { c.scrollTo({ top: idx[c.dataset.k] * NW_ITEM, behavior: instant ? 'auto' : 'smooth' }); markNotiWheel(c); setTimeout(() => markNotiWheel(c), 350); });
+  if (!instant) triggerHaptic();
+}
+function notiWheelValue() {
+  const v = {}; document.querySelectorAll('#ntSheet .nw-col').forEach(c => { const n = NW_COLS[c.dataset.k].length; v[c.dataset.k] = Math.max(0, Math.min(n - 1, Math.round(c.scrollTop / NW_ITEM))); });
+  let h = NW_COLS.h[v.h] % 12; if (v.ap === 1) h += 12;
+  return `${String(h).padStart(2, '0')}:${NW_COLS.m[v.m]}`;
+}
+async function addNotiFromWheel() {
+  const t = notiWheelValue();
+  if (notiTimes.includes(t)) { triggerHaptic(); showToast(`${formatTime(t)}은 이미 있어요.`); return; }
+  closeNotiWheel(); await addNotiTime(t);
+}
+function closeNotiWheel(now) {
+  const el = document.getElementById('ntSheet'); if (!el) return;
+  if (now) { el.remove(); return; }
+  el.classList.remove('show'); setTimeout(() => el.remove(), 260);
+}
 function addNotiTimeFromInput() { const i = document.getElementById('notiTimeInput'); if (i) addNotiTime(i.value); }
 async function setNotiTime(t) { return addNotiTime(t); }
 function toggleNotification() { triggerHaptic(); setNotification(!isNotificationEnabled); }
@@ -6165,7 +6245,6 @@ function settingsNotiHTML() {
   /* v11.115: 알림 설정 정리 — 켜기/끄기(매일 알림·댓글 알림) → 알림 시간 목록 → 시간 추가 → 진동은 맨 아래 */
   const slot = t => { const h = +t.slice(0, 2); return h < 5 ? ['🌙', '새벽'] : h < 11 ? ['🌅', '아침'] : h < 14 ? ['☀️', '점심'] : h < 18 ? ['🌤️', '오후'] : h < 22 ? ['🌆', '저녁'] : ['🌙', '밤']; };
   const times = notiTimes.slice().sort();
-  const presets = NOTI_PRESETS.filter(t => !notiTimes.includes(t));
   const full = notiTimes.length >= NOTI_MAX;
   return `<div class="sn-page">   <!-- v11.161: 묶음 카드 -->
     <div class="settings-section-label">알림 받기</div>
@@ -6175,12 +6254,10 @@ function settingsNotiHTML() {
     </div>
     <div class="settings-hint">알림이 안 오면 휴대폰 <b>설정 → 애플리케이션 → 글자국</b>에서<br>'알림'을 켜 주세요.</div>   <!-- v11.168: 댓글 알림 아래로 -->
     <div class="settings-section-label">알림 시간</div>
-    <div class="settings-group nt-group ${isNotificationEnabled ? '' : 'is-off'}">
-      ${times.length ? times.map(t => { const [ic, nm] = slot(t); return `<div class="nt-row"><span class="nt-ic">${ic}</span><span class="nt-time">${formatTime(t)}</span><span class="nt-slot">${nm}</span><button type="button" class="nt-del" aria-label="${formatTime(t)} 알림 지우기" title="지우기" onclick="removeNotiTime('${t}')"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>`; }).join('')
+    <div class="settings-group nt-group nt2 ${isNotificationEnabled ? '' : 'is-off'}">   <!-- v11.180: 큰 글씨 목록 + '알림 시간 추가'를 누르면 아래에서 휠이 올라옴 -->
+      ${times.length ? times.map(t => { const [ic] = slot(t); const [ap, hm] = formatTime(t).split(' '); return `<div class="nt-row"><span class="nt-ic">${ic}</span><span class="nt-big"><small>${ap}</small>${hm}</span><button type="button" class="nt-x" aria-label="${formatTime(t)} 알림 지우기" title="지우기" onclick="removeNotiTime('${t}')">✕</button></div>`; }).join('')
         : '<div class="nt-empty">아직 정한 시간이 없어요</div>'}
-      ${full ? `<div class="nt-full">알림 시간은 ${NOTI_MAX}개까지 정할 수 있어요</div>` : `
-      <div class="nt-add"><input type="time" class="time-input" id="notiTimeInput" value="09:00" ${isNotificationEnabled ? '' : 'disabled'} aria-label="추가할 시간"><button type="button" class="time-add-btn" onclick="addNotiTimeFromInput()">＋ 시간 추가</button></div>
-      ${presets.length ? `<div class="nt-presets"><span>추천</span>${presets.map(t => `<button type="button" class="nt-chip" onclick="togglePresetTime('${t}')">${formatTime(t)}</button>`).join('')}</div>` : ''}`}
+      ${full ? `<div class="nt-full">알림 시간은 ${NOTI_MAX}개까지 정할 수 있어요</div>` : `<button type="button" class="nt-addrow" onclick="openNotiWheel()" ${isNotificationEnabled ? '' : 'disabled'}>＋ 알림 시간 추가</button>`}
     </div>
     ${isNotificationEnabled ? '' : '<div class="settings-hint">알람을 켜면, 매일 정해진 시간에 명언을 받을 수 있어요.</div>'}
     <div class="settings-section-label">기타</div>
@@ -7201,6 +7278,7 @@ let lastBackPressed = 0;
 if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App) {
   window.Capacitor.Plugins.App.addListener('backButton', () => {
     /* v11.56: 화면 위에 겹친 순서대로 닫기 — 가운데 창(이용 규칙·닉네임 등) → 댓글 → 설정 → 글귀 화면이면 홈 */
+    if (document.getElementById('ntSheet')) { closeNotiWheel(); return; }   // v11.180: 알림 시간 휠
     const intro = document.getElementById('intro');
     if (intro && !intro.classList.contains('gone') && !intro.classList.contains('hide') && !intro.classList.contains('gate')) return;
     if (intro && intro.classList.contains('gate') && !intro.classList.contains('hide')) {
