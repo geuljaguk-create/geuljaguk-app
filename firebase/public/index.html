@@ -1073,6 +1073,7 @@ body.kb-open .comment-sheet.open{bottom:var(--kb,0px);height:calc(100dvh - var(-
 
 
 
+
 /* v11.184: 그림 프로필 */
 svg.av-art{display:block;width:100%;height:100%;border-radius:inherit}
 .pc-mini-art{display:inline-block;width:22px;height:22px;border-radius:50%;overflow:hidden;vertical-align:middle}
@@ -1898,6 +1899,22 @@ button,[role="button"],[role="tab"],.modal-list-item,.act-item,.avatar-opt{trans
 .adm-uid code{flex:1;min-width:0;font-size:.8rem;word-break:break-all}
 .adm-uid button{flex:none;border:0;border-radius:999px;background:#6b4a32;color:#fff;font-family:inherit;font-weight:700;font-size:.8rem;padding:6px 12px}
 .adm-steps{margin:0 0 14px;padding-left:20px;font-size:.9rem;line-height:1.7;color:#4a3f37}
+
+/* v11.190: 홈 명언 제작소 = '만년필 라벨'(15번) — 왼쪽 위 만년필 + 금빛 밑줄 제목, 명언은 가운데 */
+#homeHeader[class] .toc-row.toc-best,#homeHeader[class].dawn-home .toc-row.toc-best{background:#fffdf7!important;border:1px solid #efe5d6!important;border-radius:16px!important;padding:14px 18px 15px!important;box-shadow:0 2px 10px rgba(60,40,20,.08)!important;align-items:center}
+#homeHeader[class] .toc-best .toc-best-t{display:flex;align-items:center;gap:8px;font-size:1.12rem}
+#homeHeader[class] .toc-best .tb-pen{width:19px;height:19px;flex:none;fill:none;stroke:#6b4a32;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#homeHeader[class] .toc-best .toc-best-t b{position:relative;font-family:'Gowun Batang',serif;font-weight:700;color:#2a211b;letter-spacing:.04em}
+#homeHeader[class] .toc-best .toc-best-t b::after{content:'';position:absolute;left:0;right:0;bottom:-5px;height:3px;border-radius:2px;background:linear-gradient(90deg,#e2bf73,#b98a3e)}
+#homeHeader[class] .toc-best .tc-best-label{font-size:.72rem!important;color:#a2968b!important;font-weight:700}
+#homeHeader[class] .toc-best .toc-sub.has,#homeHeader[class].dawn-home .toc-best .toc-sub.has{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin-top:16px!important;text-align:center}
+#homeHeader[class] .toc-best .toc-sub.has .tc-text{font-family:'Nanum Myeongjo','Gowun Batang',serif!important;font-weight:800!important;font-size:1.1rem!important;line-height:1.6!important;text-align:center;color:#2a211b}
+#homeHeader[class] .toc-best .toc-sub.has .tc-by{position:relative;justify-content:center!important;gap:8px!important;margin-top:8px!important;font-size:.8rem!important}
+#homeHeader[class] .toc-best .toc-sub.has .tc-likes{position:absolute;right:0;top:0}   /* v11.192: 공감 수는 오른쪽 끝, 이름은 가운데 */
+#homeHeader[class] .toc-best .toc-sub.has .tc-likes,#homeHeader[class].dawn-home .toc-best .toc-sub.has .tc-likes{color:#b5523b!important;font-weight:700}
+#homeHeader[class] .toc-best .toc-sub:not(.has),#homeHeader[class].dawn-home .toc-best .toc-sub:not(.has){margin-top:14px!important;background:#faf6ee!important;border:1.5px dashed #dccdb8!important;border-radius:12px!important}
+#homeHeader[class] .toc-best .tc-best-label{display:inline;width:auto;margin:0 0 0 auto;text-align:right;white-space:nowrap}
+#homeHeader[class] .toc-row.toc-best>.toc-best-t{flex:0 1 auto}
 </style>
 </head>
 <body class="font-default bg-image-mode">
@@ -1937,7 +1954,7 @@ button,[role="button"],[role="tab"],.modal-list-item,.act-item,.avatar-opt{trans
       </svg>
       <nav class="book-toc" aria-label="목차">
         <h4>목 차</h4>
-        <div class="toc-row toc-two toc-best" onclick="goTopComment()" role="button" aria-label="명언 제작소 열기"><span class="toc-best-t">명언 제작소</span><span class="tc-best-label" id="topBestLabel">가장 많이 공감한 명언</span><span class="toc-sub" id="topComment"></span></div>
+        <div class="toc-row toc-two toc-best" onclick="goTopComment()" role="button" aria-label="명언 제작소 열기"><span class="toc-best-t"><svg class="tb-pen" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><b>명언 제작소</b></span><span class="tc-best-label" id="topBestLabel">가장 많이 공감한 명언</span><span class="toc-sub" id="topComment"></span></div>
         <div class="toc-trio toc-duo">
           <button type="button" class="toc-tile" onclick="openLibraryModal('likes')">내 보관함</button>
           <button type="button" class="toc-tile" onclick="openSearchModal()">검색</button>
@@ -1996,7 +2013,7 @@ button,[role="button"],[role="tab"],.modal-list-item,.act-item,.avatar-opt{trans
 <script>
 /* ===== v11.175: 오류 기록 — 그냥 넘기던 오류를 이 기기에 최근 30개까지 남김 (같은 오류는 횟수만 늘림)
    설정 → 문의사항에서 '오류 기록'을 복사·이메일로 보낼 수 있음. 서버로는 보내지 않음(사용자가 직접 보낼 때만) ===== */
-const ERR_KEY = 'errLog', ERR_MAX = 30, APP_BUILD = 'v11.187';
+const ERR_KEY = 'errLog', ERR_MAX = 30, APP_BUILD = 'v11.193';
 let errLogMem = null, errSaveTimer = null;
 function errLogAll() {
   if (!errLogMem) { try { const a = JSON.parse(localStorage.getItem(ERR_KEY) || '[]'); errLogMem = Array.isArray(a) ? a : []; } catch (_) { errLogMem = []; } }
@@ -2523,7 +2540,8 @@ const TIME_SLOTS = [
 const MOOD_CATS = { sleepless: ['위로', '마음'], night: ['위로', '시간'], morning: ['일상', '용기'], courage: ['용기', '성장'], rest: ['일상', '마음'],   // v11.121: '희망' 주제가 없어져서 비던 항목을 지금 주제로 맞춤
                     focus: ['성장', '지혜'], recharge: ['일상', '위로'], reflect: ['지혜', '시간', '마음'], comfort: ['위로'], people: ['관계', '사랑'], tomorrow: ['용기', '위로'] };
 const MOOD_QUOTES = Object.fromEntries(Object.entries(MOOD_CATS).map(([k, cs]) => [k, baseQuotes.filter(q => cs.includes(q.cat)).map(q => q.id)]));
-const LINE_MOOD = {"잠이 안 오시나요? 이 글 하나 읽고 주무세요":"sleepless","다들 잠든 시간, 조용히 펼쳐 보는 한 줄":"night","생각이 많은 밤엔 이 말이 약이 돼요":"sleepless","아직 깨어 계시네요. 마음 놓이는 말 하나 드릴게요":"night","걱정에 뒤척이는 밤, 꼭 읽어 보세요":"comfort","새벽에 읽으면 유난히 오래 남는 글이에요":"sleepless","불 끄기 전에, 딱 한 줄만 더":"sleepless","오늘 걱정은 여기 두고 주무세요":"night","같은 밤을 먼저 지나온 사람의 한마디":"sleepless","조용한 새벽, 마음을 덮어 줄 한 줄":"night","일찍 일어나셨네요. 첫 문장 받아 가세요":"morning","아침 공기처럼 맑은 말 한마디":"morning","오늘 하루, 이 문장으로 시작해 보세요":"morning","새벽잠 없는 분들께 먼저 드리는 한 줄":"morning","창문 열고 읽기 좋은 아침 글":"courage","따뜻한 물 한 잔과 어울리는 문장":"morning","오늘을 어떻게 보낼지, 이 말에 답이 있어요":"courage","부지런한 아침에만 보이는 한 줄":"morning","기지개 한 번 켜고, 첫 문장 한 줄":"morning","해 뜨는 시간에 읽으면 더 좋은 글":"tomorrow","오늘도 집을 나서는 길, 든든한 한마디":"courage","바빠도 이 한 줄은 읽고 가세요":"courage","오늘 하루 버틸 힘이 되는 말":"courage","나가기 전에 마음에 챙겨 갈 문장":"focus","오늘 일이 걱정된다면 이 글부터":"courage","아침마다 꺼내 보고 싶은 말이 있어요":"courage","발걸음 무거운 아침, 힘이 되는 한마디":"comfort","햇살 따라 걷는 길에 어울리는 글":"courage","쉬는 날 아침엔 천천히 읽어 보세요":"rest","한 주 동안 정말 수고 많으셨어요":"comfort","늦잠 자도 괜찮은 날, 마음 편해지는 글":"rest","오늘은 좀 쉬어도 된다는 말, 들려 드릴게요":"rest","주말 아침에 읽으면 하루가 달라져요":"morning","오늘 뭐 할지 정하기 전에 한 줄":"morning","바빴던 한 주를 돌아보게 하는 말":"comfort","커피 내리는 동안 읽기 좋은 글":"rest","이불 속에서 읽어도 좋은 주말 한 줄":"rest","일이 손에 안 잡힐 때 읽어 보세요":"focus","한숨 돌리는 사이, 기운 나는 한마디":"focus","오전 내내 애쓰셨죠? 잠깐 쉬어 가요":"recharge","흐트러진 마음을 다잡아 주는 말":"focus","지금 이 말이 꼭 필요하실지도 몰라요":"focus","1분이면 충분해요. 마음 환기하는 한 줄":"recharge","화면에서 눈 떼고, 이 한 줄만":"recharge","점심 전 출출할 때 읽기 좋은 글":"rest","여유로운 주말 오전, 같이 읽어요":"rest","오늘 하루를 채워 줄 문장 하나":"morning","쉬는 날에 더 잘 들리는 말이 있어요":"rest","주말 오전, 나를 돌아보게 하는 글":"reflect","오늘만큼은 이 말을 꼭 해 드리고 싶어요":"reflect","느긋한 오전에 어울리는 한 줄":"rest","창문 활짝 열고, 한 줄 읽고 시작해요":"comfort","햇살 드는 방에서 읽기 좋은 글":"rest","마음 맞는 사람에게 보내고 싶어지는 글":"morning","청소 끝내고 차 한 잔, 그리고 이 한 줄":"rest","점심 드셨어요? 마음도 채워 가세요":"courage","밥 한 끼만큼 든든한 말이에요":"recharge","오후를 버틸 힘, 여기서 챙겨 가세요":"rest","잠깐 쉬는 동안 읽기 좋은 이야기":"rest","식후 산책하듯 가볍게 읽는 한 줄":"recharge","볕 좋은 창가에 앉아 읽고 싶은 글":"reflect","누가 툭 건네준 것 같은 점심의 한마디":"rest","오후가 조금 가벼워지는 말":"comfort","슬슬 지칠 시간이죠? 이 말 들어 보세요":"recharge","졸음 올 때 읽으면 정신이 번쩍 드는 글":"comfort","퇴근까지 힘이 되어 줄 한마디":"recharge","조금 지친 오후, 쉬어 가는 한 줄":"focus","남은 오후가 달라지는 말이 있어요":"comfort","오늘도 애쓰는 분께 드리는 이야기":"focus","커피 한 모금 사이에 읽고 가세요":"recharge","해가 기울 무렵, 마음을 세워 주는 글":"rest","누구에게나 힘든 오후, 이 말이 위로가 돼요":"courage","한가로운 주말 오후, 같이 읽어요":"rest","쉬어 가는 오후에 아껴 둔 문장":"rest","생각에 잠기기 좋은 오후의 글":"rest","이번 주를 돌아보게 하는 한마디":"reflect","여유로울 때 읽어야 더 깊이 남는 말":"reflect","주말이 아쉬운 분께 드리는 한 줄":"rest","가족과 나눠 읽고 싶은 이야기":"tomorrow","오늘 오후, 마음에 오래 남을 말":"reflect","산책길 벤치에 앉아 읽고 가요":"rest","느리게 흐르는 오후, 마음을 채우는 한 줄":"rest","오늘 하루도 정말 수고 많으셨어요":"comfort","집에 가는 길, 마음 풀어 주는 한마디":"comfort","오늘도 잘 버티셨어요. 이 글 읽어 보세요":"comfort","마음 무거운 저녁, 꼭 필요한 말":"comfort","하루를 다독여 주는 저녁 글":"people","저녁 준비 전에 잠깐, 한 줄만":"comfort","오늘 있었던 일, 이 말로 털어 버리세요":"comfort","수고한 하루 끝에 읽으면 좋은 글":"comfort","버스 창가에 기대어 읽고 가요":"reflect","노을 지는 길에서 하루를 내려놓는 한 줄":"comfort","주말 저녁, 조용히 읽어 보는 한 줄":"people","내일이 걱정된다면 이 말부터":"tomorrow","새 한 주를 앞두고 마음 다잡는 글":"tomorrow","즐거운 하루 끝에 어울리는 한마디":"people","주말을 기분 좋게 마무리하는 문장":"tomorrow","소중한 사람에게 보내고 싶어지는 말":"people","잘 쉬었다면, 이 글로 마무리해요":"people","월요일이 오기 전에 읽어 두면 좋은 말":"tomorrow","노을처럼 은은하게 번지는 저녁 글":"people","오늘 하루 어떠셨어요? 이 말 들어 보세요":"comfort","잠들기 전에 읽으면 좋은 한마디":"night","마음이 지친 날, 꼭 읽어 보세요":"comfort","내일 걱정은 잠시 내려놓으세요":"tomorrow","하루를 돌아보게 하는 밤의 글":"reflect","베개에 머리 대기 전, 마지막 한 줄":"night","오늘도 잘하셨어요. 그 말을 대신 전해요":"comfort","밤에 읽으면 더 깊이 와닿는 글":"night","이불 덮기 전, 한 줄만 읽고 자요":"sleepless","포근한 밤공기 같은 한마디":"night"};
+/* v11.191: 오늘의 한 줄 문구 111개를 다시 쓸 때(v11.169) 순서대로 옮겨 붙여 어긋났던 분위기를 문구 뜻에 맞게 다시 맞춤 */
+const LINE_MOOD = {"잠이 안 오시나요? 이 글 하나 읽고 주무세요":"sleepless","다들 잠든 시간, 조용히 펼쳐 보는 한 줄":"night","생각이 많은 밤엔 이 말이 약이 돼요":"sleepless","아직 깨어 계시네요. 마음 놓이는 말 하나 드릴게요":"sleepless","걱정에 뒤척이는 밤, 꼭 읽어 보세요":"sleepless","새벽에 읽으면 유난히 오래 남는 글이에요":"night","불 끄기 전에, 딱 한 줄만 더":"night","오늘 걱정은 여기 두고 주무세요":"sleepless","같은 밤을 먼저 지나온 사람의 한마디":"sleepless","조용한 새벽, 마음을 덮어 줄 한 줄":"night","일찍 일어나셨네요. 첫 문장 받아 가세요":"morning","아침 공기처럼 맑은 말 한마디":"morning","오늘 하루, 이 문장으로 시작해 보세요":"morning","새벽잠 없는 분들께 먼저 드리는 한 줄":"morning","창문 열고 읽기 좋은 아침 글":"morning","따뜻한 물 한 잔과 어울리는 문장":"morning","오늘을 어떻게 보낼지, 이 말에 답이 있어요":"courage","부지런한 아침에만 보이는 한 줄":"morning","기지개 한 번 켜고, 첫 문장 한 줄":"morning","해 뜨는 시간에 읽으면 더 좋은 글":"morning","오늘도 집을 나서는 길, 든든한 한마디":"courage","바빠도 이 한 줄은 읽고 가세요":"focus","오늘 하루 버틸 힘이 되는 말":"courage","나가기 전에 마음에 챙겨 갈 문장":"courage","오늘 일이 걱정된다면 이 글부터":"courage","아침마다 꺼내 보고 싶은 말이 있어요":"courage","발걸음 무거운 아침, 힘이 되는 한마디":"courage","햇살 따라 걷는 길에 어울리는 글":"rest","쉬는 날 아침엔 천천히 읽어 보세요":"rest","한 주 동안 정말 수고 많으셨어요":"comfort","늦잠 자도 괜찮은 날, 마음 편해지는 글":"rest","오늘은 좀 쉬어도 된다는 말, 들려 드릴게요":"rest","주말 아침에 읽으면 하루가 달라져요":"morning","오늘 뭐 할지 정하기 전에 한 줄":"morning","바빴던 한 주를 돌아보게 하는 말":"reflect","커피 내리는 동안 읽기 좋은 글":"rest","이불 속에서 읽어도 좋은 주말 한 줄":"rest","일이 손에 안 잡힐 때 읽어 보세요":"focus","한숨 돌리는 사이, 기운 나는 한마디":"recharge","오전 내내 애쓰셨죠? 잠깐 쉬어 가요":"recharge","흐트러진 마음을 다잡아 주는 말":"focus","지금 이 말이 꼭 필요하실지도 몰라요":"comfort","1분이면 충분해요. 마음 환기하는 한 줄":"recharge","화면에서 눈 떼고, 이 한 줄만":"recharge","점심 전 출출할 때 읽기 좋은 글":"recharge","여유로운 주말 오전, 같이 읽어요":"rest","오늘 하루를 채워 줄 문장 하나":"morning","쉬는 날에 더 잘 들리는 말이 있어요":"rest","주말 오전, 나를 돌아보게 하는 글":"reflect","오늘만큼은 이 말을 꼭 해 드리고 싶어요":"comfort","느긋한 오전에 어울리는 한 줄":"rest","창문 활짝 열고, 한 줄 읽고 시작해요":"morning","햇살 드는 방에서 읽기 좋은 글":"rest","마음 맞는 사람에게 보내고 싶어지는 글":"people","청소 끝내고 차 한 잔, 그리고 이 한 줄":"rest","점심 드셨어요? 마음도 채워 가세요":"recharge","밥 한 끼만큼 든든한 말이에요":"recharge","오후를 버틸 힘, 여기서 챙겨 가세요":"recharge","잠깐 쉬는 동안 읽기 좋은 이야기":"recharge","식후 산책하듯 가볍게 읽는 한 줄":"recharge","볕 좋은 창가에 앉아 읽고 싶은 글":"rest","누가 툭 건네준 것 같은 점심의 한마디":"recharge","오후가 조금 가벼워지는 말":"recharge","슬슬 지칠 시간이죠? 이 말 들어 보세요":"recharge","졸음 올 때 읽으면 정신이 번쩍 드는 글":"focus","퇴근까지 힘이 되어 줄 한마디":"recharge","조금 지친 오후, 쉬어 가는 한 줄":"recharge","남은 오후가 달라지는 말이 있어요":"recharge","오늘도 애쓰는 분께 드리는 이야기":"comfort","커피 한 모금 사이에 읽고 가세요":"recharge","해가 기울 무렵, 마음을 세워 주는 글":"courage","누구에게나 힘든 오후, 이 말이 위로가 돼요":"comfort","한가로운 주말 오후, 같이 읽어요":"rest","쉬어 가는 오후에 아껴 둔 문장":"rest","생각에 잠기기 좋은 오후의 글":"reflect","이번 주를 돌아보게 하는 한마디":"reflect","여유로울 때 읽어야 더 깊이 남는 말":"reflect","주말이 아쉬운 분께 드리는 한 줄":"tomorrow","가족과 나눠 읽고 싶은 이야기":"people","오늘 오후, 마음에 오래 남을 말":"reflect","산책길 벤치에 앉아 읽고 가요":"rest","느리게 흐르는 오후, 마음을 채우는 한 줄":"rest","오늘 하루도 정말 수고 많으셨어요":"comfort","집에 가는 길, 마음 풀어 주는 한마디":"comfort","오늘도 잘 버티셨어요. 이 글 읽어 보세요":"comfort","마음 무거운 저녁, 꼭 필요한 말":"comfort","하루를 다독여 주는 저녁 글":"comfort","저녁 준비 전에 잠깐, 한 줄만":"rest","오늘 있었던 일, 이 말로 털어 버리세요":"comfort","수고한 하루 끝에 읽으면 좋은 글":"comfort","버스 창가에 기대어 읽고 가요":"reflect","노을 지는 길에서 하루를 내려놓는 한 줄":"rest","주말 저녁, 조용히 읽어 보는 한 줄":"reflect","내일이 걱정된다면 이 말부터":"tomorrow","새 한 주를 앞두고 마음 다잡는 글":"tomorrow","즐거운 하루 끝에 어울리는 한마디":"people","주말을 기분 좋게 마무리하는 문장":"tomorrow","소중한 사람에게 보내고 싶어지는 말":"people","잘 쉬었다면, 이 글로 마무리해요":"rest","월요일이 오기 전에 읽어 두면 좋은 말":"tomorrow","노을처럼 은은하게 번지는 저녁 글":"reflect","오늘 하루 어떠셨어요? 이 말 들어 보세요":"reflect","잠들기 전에 읽으면 좋은 한마디":"night","마음이 지친 날, 꼭 읽어 보세요":"comfort","내일 걱정은 잠시 내려놓으세요":"tomorrow","하루를 돌아보게 하는 밤의 글":"reflect","베개에 머리 대기 전, 마지막 한 줄":"night","오늘도 잘하셨어요. 그 말을 대신 전해요":"comfort","밤에 읽으면 더 깊이 와닿는 글":"night","이불 덮기 전, 한 줄만 읽고 자요":"night","포근한 밤공기 같은 한마디":"night"};
 function pickMoodQuote(line) {
   const ids = (MOOD_QUOTES[LINE_MOOD[line] || 'comfort'] || []).filter(id => getQuote(id));
   if (!ids.length) return pickTodayQuote().id;
@@ -2541,67 +2559,67 @@ const MOOD_SETS = [
     q2: a => `${a ? a + ' 오늘,' : '오늘,'}<br>무엇이 필요할까요?`, sub2: '당신에게 어울리는 한 줄을 찾아 드릴게요',
     tag: (a, n) => `${a ? a + ' 오늘' : '오늘'} · ${n}`,
     opts: [
-    { k: 'tired', adj: '지친',   label: '😩 지쳤어요',   sub: '몸도 마음도 무거운 날', mood: 'recharge', cats: ['위로', '일상'] },
-    { k: 'anxious', adj: '불안한', label: '😟 불안해요',   sub: '마음이 자꾸 앞서가요',  mood: 'sleepless', cats: ['위로', '용기'] },
+    { k: 'tired', adj: '지친',   label: '😩 지쳤어요',   sub: '몸도 마음도 무거워요', mood: 'recharge', cats: ['위로', '일상'] },
+    { k: 'anxious', adj: '불안한', label: '😟 불안해요',   sub: '걱정이 자꾸 앞서요',  mood: 'sleepless', cats: ['위로', '용기'] },
     { k: 'down', adj: '울적한',    label: '😢 울적해요',   sub: '괜히 마음이 가라앉아요', mood: 'comfort', cats: ['위로'] },
-    { k: 'calm', adj: '담담한',    label: '😐 담담해요',   sub: '그냥 평범한 하루예요',  mood: 'reflect', cats: ['일상', '성장'] },
-    { k: 'excited', adj: '설레는', label: '🥰 설레요',     sub: '무언가 기대되는 마음',  mood: 'morning', cats: ['사랑', '성장'] },
-    { k: 'good', adj: '뿌듯한',    label: '😊 뿌듯해요',   sub: '오늘은 꽤 괜찮았어요',  mood: 'courage', cats: ['성장', '용기'] } ],
+    { k: 'calm', adj: '담담한',    label: '😐 담담해요',   sub: '별일 없는 하루예요',  mood: 'reflect', cats: ['일상', '성장'] },
+    { k: 'excited', adj: '설레는', label: '🥰 설레요',     sub: '무언가 기다려져요',  mood: 'morning', cats: ['사랑', '성장'] },
+    { k: 'good', adj: '뿌듯한',    label: '😊 뿌듯해요',   sub: '오늘은 꽤 잘 해냈어요',  mood: 'courage', cats: ['성장', '용기'] } ],
     need: [
     { k: 'comfort',  label: '🤗 따뜻한 위로', sub: '괜찮다는 한마디',      mood: 'comfort',  cats: ['위로'] },
-    { k: 'courage',  label: '💪 다시 힘낼 용기', sub: '한 걸음 내디딜 힘',  mood: 'courage',  cats: ['용기'] },
+    { k: 'courage',  label: '💪 다시 해 볼 용기', sub: '한 걸음 내디딜 힘',  mood: 'courage',  cats: ['용기'] },
     { k: 'rest',     label: '☕ 잠깐의 쉼',   sub: '내려놓고 숨 고르기',    mood: 'rest',     cats: ['일상'] },
     { k: 'reflect',  label: '📝 생각 정리',   sub: '나를 돌아보는 시간',    mood: 'reflect',  cats: ['성장'] },
-    { k: 'people',   label: '💞 사람의 온기', sub: '곁에 있는 사람 생각',   mood: 'people',   cats: ['관계', '사랑'] },
+    { k: 'people',   label: '💞 사람의 온기', sub: '곁에 있는 고마운 사람',   mood: 'people',   cats: ['관계', '사랑'] },
     { k: 'tomorrow', label: '🌅 내일의 희망', sub: '나아질 거라는 믿음', mood: 'tomorrow', cats: ['용기', '성장'] } ] },
   { k: 'weather', q: '오늘 마음의 날씨는 어떤가요?', sub: '지금 마음과 닮은 날씨를 골라 주세요',
     q2: a => `${a ? a + ' 마음에' : '지금 마음에'}<br>어떤 날씨가 찾아오면 좋을까요?`, sub2: '그 날씨를 닮은 한 줄을 찾아 드릴게요',
     tag: (a, n) => `${a ? a + ' 마음' : '오늘 마음'} · ${n}`,
     opts: [
-    { k: 'sunny',  adj: '맑은',     label: '☀️ 맑음',   sub: '햇살처럼 환한 마음',     mood: 'morning',   cats: ['성장', '사랑'] },
-    { k: 'cloudy', adj: '흐린',     label: '☁️ 흐림',   sub: '조금 흐릿하고 무거워요', mood: 'reflect',   cats: ['일상', '위로'] },
+    { k: 'sunny',  adj: '맑은',     label: '☀️ 맑음',   sub: '햇살처럼 환해요',     mood: 'morning',   cats: ['성장', '사랑'] },
+    { k: 'cloudy', adj: '흐린',     label: '☁️ 흐림',   sub: '조금 흐리고 무거워요', mood: 'reflect',   cats: ['일상', '위로'] },
     { k: 'rainy',  adj: '비 내리는', label: '🌧️ 비',     sub: '마음에 비가 내려요',     mood: 'comfort',   cats: ['위로'] },
     { k: 'windy',  adj: '바람 부는', label: '🌬️ 바람',   sub: '마음이 자꾸 흔들려요',   mood: 'sleepless', cats: ['위로', '용기'] },
-    { k: 'foggy',  adj: '안개 낀',   label: '🌫️ 안개',   sub: '앞이 잘 안 보여요',      mood: 'tomorrow',  cats: ['용기', '성장'] },
-    { k: 'rainbow', adj: '비 갠',    label: '🌈 무지개', sub: '힘든 일 뒤에 개운해요',  mood: 'courage',   cats: ['용기', '성장'] } ],
+    { k: 'foggy',  adj: '안개 낀',   label: '🌫️ 안개',   sub: '앞이 잘 보이지 않아요',      mood: 'tomorrow',  cats: ['용기', '성장'] },
+    { k: 'rainbow', adj: '비 갠',    label: '🌈 무지개', sub: '힘든 일이 지나가 개운해요',  mood: 'courage',   cats: ['용기', '성장'] } ],
     need: [
     { k: 'sun',    label: '☀️ 따스한 햇살', sub: '마음을 데워 줄 위로',      mood: 'comfort',  cats: ['위로'] },
-    { k: 'shower', label: '🌦️ 소나기', sub: '답답함을 씻어 낼 용기',   mood: 'courage',  cats: ['용기'] },
-    { k: 'breeze', label: '🍃 잔잔한 바람', sub: '잠시 쉬어가는 여유',      mood: 'rest',     cats: ['일상'] },
+    { k: 'shower', label: '🌦️ 시원한 소나기', sub: '답답함을 씻어 낼 용기',   mood: 'courage',  cats: ['용기'] },
+    { k: 'breeze', label: '🍃 잔잔한 바람', sub: '잠시 쉬어 가는 여유',      mood: 'rest',     cats: ['일상'] },
     { k: 'stars',  label: '✨ 맑은 밤하늘', sub: '생각을 정리할 고요',       mood: 'reflect',  cats: ['성장'] },
     { k: 'spring', label: '🌸 봄바람',     sub: '누군가의 다정한 온기',      mood: 'people',   cats: ['관계', '사랑'] },
-    { k: 'clear',  label: '🌤️ 갠 하늘',    sub: '내일은 나아질 거야', mood: 'tomorrow', cats: ['용기', '성장'] } ] },
+    { k: 'clear',  label: '🌤️ 갠 하늘',    sub: '내일은 나아질 거예요', mood: 'tomorrow', cats: ['용기', '성장'] } ] },
   { k: 'day', q: '오늘 하루는 어땠나요?', sub: '가장 비슷한 걸 하나 골라 주세요',
     q2: a => `${a ? a + ' 하루 끝에,' : '하루 끝에,'}<br>누구의 말이 듣고 싶나요?`, sub2: '그 사람이 건넬 법한 한 줄을 찾아 드릴게요',
     tag: (a, n) => `${a ? a + ' 하루' : '오늘 하루'} · ${n}`,
     opts: [
     { k: 'busy',  adj: '바빴던',   label: '🌀 정신없었어요', sub: '숨 돌릴 틈도 없었어요',  mood: 'rest',     cats: ['일상', '위로'] },
-    { k: 'long',  adj: '길었던',   label: '⏳ 길었어요',     sub: '하루가 참 더디 갔어요',  mood: 'recharge', cats: ['위로'] },
+    { k: 'long',  adj: '길었던',   label: '⏳ 길었어요',     sub: '유난히 길게 느껴졌어요',  mood: 'recharge', cats: ['위로'] },
     { k: 'hurt',  adj: '속상했던', label: '😞 속상했어요',   sub: '서운한 일이 있었어요', mood: 'comfort', cats: ['위로', '관계'] },
     { k: 'usual', adj: '평범했던', label: '🙂 평범했어요',   sub: '여느 날과 같았어요',     mood: 'reflect',  cats: ['일상', '성장'] },
-    { k: 'lazy',  adj: '쉬고 싶던', label: '🛋️ 쉬고 싶었어요', sub: '꼼짝도 하기 싫었어요', mood: 'rest',   cats: ['일상'] },
-    { k: 'nice',  adj: '좋았던',   label: '🎉 좋은 일이 있었어요', sub: '작은 기쁨이 있었어요', mood: 'morning',  cats: ['사랑', '성장'] } ],
+    { k: 'lazy',  adj: '쉬고 싶던', label: '🛋️ 쉬고 싶었어요', sub: '아무것도 하기 싫었어요', mood: 'rest',   cats: ['일상'] },
+    { k: 'nice',  adj: '좋았던',   label: '🎉 좋은 일이 있었어요', sub: '오늘은 웃을 일이 있었어요', mood: 'morning',  cats: ['사랑', '성장'] } ],
     need: [
-    { k: 'mom',    label: '👩 엄마의 말',     sub: '괜찮다, 다 괜찮다',       mood: 'comfort',  cats: ['위로'] },
+    { k: 'mom',    label: '👩 엄마의 말',     sub: '힘들면 언제든 와',       mood: 'comfort',  cats: ['위로'] },
     { k: 'friend', label: '👫 오랜 친구의 말', sub: '너라면 할 수 있어',       mood: 'courage',  cats: ['용기'] },
     { k: 'senior', label: '🧓 인생 선배의 말', sub: '지나고 보면 별거 아니야', mood: 'reflect',  cats: ['성장'] },
-    { k: 'love',   label: '💌 다정한 이의 말', sub: '네가 있어서 다행이야',  mood: 'people',   cats: ['사랑', '관계'] },
-    { k: 'me',     label: '🙋 나 자신의 말',   sub: '오늘도 수고했어',         mood: 'rest',     cats: ['일상', '위로'] },
-    { k: 'future', label: '🔭 미래의 나의 말', sub: '그때 버텨줘서 고마워',   mood: 'tomorrow', cats: ['용기', '성장'] } ] }
+    { k: 'love',   label: '💌 다정한 사람의 말', sub: '네가 있어서 다행이야',  mood: 'people',   cats: ['사랑', '관계'] },
+    { k: 'me',     label: '🙋 나에게 하는 말',   sub: '오늘도 수고했어',         mood: 'rest',     cats: ['일상', '위로'] },
+    { k: 'future', label: '🔭 미래의 내 말', sub: '결국엔 다 잘됐어',   mood: 'tomorrow', cats: ['용기', '성장'] } ] }
 ];
 /* v11.106: 오늘의 마음 — 2단계 질문 3종류를 '한 번에 고르는 질문 6가지'로 나눔 (고르면 바로 글귀) */
 const MOOD_QS = [
   { k: 'feel',     q: '지금 마음은 어떤가요?',          sub: '가장 가까운 걸 하나 골라 주세요',     opts: MOOD_SETS[0].opts, tag: o => `${o.adj} 오늘` },
-  { k: 'need',     q: '오늘 무엇이 필요할까요?',        sub: '당신에게 어울리는 한 줄을 찾아 드릴게요', opts: MOOD_SETS[0].need, tag: o => o.label.replace(/^\S+\s/, '') },
+  { k: 'need',     q: '오늘 무엇이 필요할까요?',        sub: '마음에 꼭 맞는 한 줄을 찾아 드릴게요', opts: MOOD_SETS[0].need, tag: o => o.label.replace(/^\S+\s/, '') },
   { k: 'weather',  q: '오늘 마음의 날씨는 어떤가요?',   sub: '지금 마음과 닮은 날씨를 골라 주세요', opts: MOOD_SETS[1].opts, tag: o => `${o.adj} 마음` },
   { k: 'wish',     q: '어떤 날씨가 찾아오면 좋을까요?', sub: '그 날씨를 닮은 한 줄을 찾아 드릴게요', opts: MOOD_SETS[1].need, tag: o => o.label.replace(/^\S+\s/, '') },
   { k: 'day',      q: '오늘 하루는 어땠나요?',          sub: '가장 비슷한 걸 하나 골라 주세요',     opts: MOOD_SETS[2].opts, tag: o => `${o.adj} 하루`, evening: true },
-  { k: 'voice',    q: '누구의 말이 듣고 싶나요?',        sub: '그 사람이 건넬 법한 한 줄을 찾아 드릴게요', opts: MOOD_SETS[2].need, tag: o => o.label.replace(/^\S+\s/, '') }
+  { k: 'voice',    q: '누구의 말이 듣고 싶나요?',        sub: '그 사람이 해 줄 법한 한 줄을 찾아 드릴게요', opts: MOOD_SETS[2].need, tag: o => o.label.replace(/^\S+\s/, '') }
 ];
 /* v11.120: 오늘의 마음 — 고른 항목에 맞춘 시작 화면 문구 */
-const MOOD_MSG = {"tired": "몸도 마음도 지친 당신이\n기대어 쉴 문장을 찾고 있어요", "anxious": "불안한 마음을 가만히\n다독여 줄 글을 찾고 있어요", "down": "가라앉은 마음 곁에\n조용히 머물 글을 찾고 있어요", "calm": "담담한 오늘을 조금 더 깊게\n채워 줄 한 줄을 고르고 있어요", "excited": "설레는 이 마음을\n오래 간직할 한 줄을 찾고 있어요", "good": "뿌듯한 오늘의 당신에게\n건넬 박수 같은 글을 고르고 있어요", "comfort": "따뜻한 위로가 필요한 당신에게\n꼭 맞는 글을 찾고 있어요", "courage": "다시 한 걸음 내디딜 당신에게\n힘이 될 글을 찾고 있어요", "rest": "잠시 내려놓고 쉬어 가도록\n숨 고를 한 줄을 찾고 있어요", "reflect": "생각을 차분히 정리하도록\n곱씹을 한 줄을 찾고 있어요", "people": "곁에 있는 사람의 온기를\n떠올리게 할 글을 찾고 있어요", "tomorrow": "내일은 조금 더 나아질 거라는\n믿음을 담은 글을 찾고 있어요", "sunny": "햇살처럼 환한 마음에\n어울리는 한 줄을 찾고 있어요", "cloudy": "조금 흐린 마음 사이로\n볕이 들 글을 찾고 있어요", "rainy": "마음에 내리는 비를\n함께 맞아 줄 글을 찾고 있어요", "windy": "자꾸 흔들리는 마음을\n붙잡아 줄 한 줄을 찾고 있어요", "foggy": "안개 낀 마음에\n길을 비춰 줄 글을 찾고 있어요", "rainbow": "비 갠 뒤의 개운한 마음에\n어울리는 글을 찾고 있어요", "sun": "마음을 데워 줄\n햇살 같은 글을 찾고 있어요", "shower": "답답함을 시원하게 씻어 낼\n소나기 같은 글을 찾고 있어요", "breeze": "잔잔한 바람처럼\n쉬어 갈 한 줄을 찾고 있어요", "stars": "맑은 밤하늘처럼\n고요한 글을 찾고 있어요", "spring": "봄바람처럼 다정한\n온기를 담은 글을 찾고 있어요", "clear": "내일은 갤 거라고\n말해 줄 글을 찾고 있어요", "busy": "정신없던 하루 끝에\n숨 돌릴 한 줄을 찾고 있어요", "long": "유난히 길었던 오늘을\n토닥여 줄 글을 찾고 있어요", "hurt": "속상했던 마음을\n살며시 안아 줄 글을 찾고 있어요", "usual": "평범했던 하루를\n빛내 줄 한 줄을 찾고 있어요", "lazy": "쉬고 싶었던 당신에게\n쉼표 같은 글을 찾고 있어요", "nice": "좋은 일이 있었던 오늘을\n오래 기억할 글을 찾고 있어요", "mom": "엄마가 건넬 법한\n다정한 한마디를 찾고 있어요", "friend": "너라면 할 수 있다는\n오랜 친구의 말을 찾고 있어요", "senior": "먼저 걸어 본 인생 선배의\n지혜로운 말을 찾고 있어요", "love": "네가 있어 다행이라는\n다정한 말을 찾고 있어요", "me": "오늘도 수고한 나에게\n들려줄 말을 찾고 있어요", "future": "미래의 내가 보내는\n고마움의 말을 찾고 있어요"};
+const MOOD_MSG = {"tired": "몸도 마음도 지친 당신이\n기대어 쉴 문장을 찾고 있어요", "anxious": "불안한 마음을 가만히\n다독여 줄 글을 찾고 있어요", "down": "가라앉은 마음 곁에\n조용히 머물 글을 찾고 있어요", "calm": "담담한 오늘을 조금 더\n깊게 채워 줄 한 줄을 찾고 있어요", "excited": "설레는 이 마음을\n오래 간직할 한 줄을 찾고 있어요", "good": "오늘을 잘 해낸 당신에게\n박수 같은 글을 찾고 있어요", "comfort": "따뜻한 위로가 필요한 당신에게\n꼭 맞는 글을 찾고 있어요", "courage": "다시 한 걸음 내디딜 당신에게\n힘이 될 글을 찾고 있어요", "rest": "잠시 내려놓고 숨 고를 수 있게\n쉬어 가는 한 줄을 찾고 있어요", "reflect": "생각을 차분히 정리하도록\n곱씹을 한 줄을 찾고 있어요", "people": "곁에 있는 사람의 온기를\n떠올리게 할 글을 찾고 있어요", "tomorrow": "내일은 조금 더 나아질 거라는\n믿음을 담은 글을 찾고 있어요", "sunny": "햇살처럼 환한 마음에\n어울리는 한 줄을 찾고 있어요", "cloudy": "흐린 마음 사이로\n볕이 들게 할 글을 찾고 있어요", "rainy": "마음에 내리는 비를\n함께 맞아 줄 글을 찾고 있어요", "windy": "자꾸 흔들리는 마음을\n붙잡아 줄 한 줄을 찾고 있어요", "foggy": "안개 낀 마음에\n길을 비춰 줄 글을 찾고 있어요", "rainbow": "비 갠 뒤의 개운한 마음에\n어울리는 글을 찾고 있어요", "sun": "마음을 데워 줄\n햇살 같은 글을 찾고 있어요", "shower": "답답함을 시원하게 씻어 낼\n소나기 같은 글을 찾고 있어요", "breeze": "잔잔한 바람처럼\n쉬어 갈 한 줄을 찾고 있어요", "stars": "맑은 밤하늘처럼\n고요한 글을 찾고 있어요", "spring": "봄바람처럼 다정한\n온기를 담은 글을 찾고 있어요", "clear": "내일은 갤 거라고\n말해 줄 글을 찾고 있어요", "busy": "정신없던 하루 끝에\n숨 돌릴 한 줄을 찾고 있어요", "long": "유난히 길었던 오늘을\n토닥여 줄 글을 찾고 있어요", "hurt": "속상했던 마음을\n살며시 안아 줄 글을 찾고 있어요", "usual": "평범했던 하루를\n빛내 줄 한 줄을 찾고 있어요", "lazy": "쉬고 싶었던 당신에게\n쉼표 같은 글을 찾고 있어요", "nice": "좋은 일이 있었던 오늘을\n오래 기억할 글을 찾고 있어요", "mom": "엄마가 건넬 법한\n다정한 한마디를 찾고 있어요", "friend": "너라면 할 수 있다는\n오랜 친구의 말을 찾고 있어요", "senior": "먼저 걸어 본 인생 선배의\n지혜로운 말을 찾고 있어요", "love": "네가 있어서 다행이라는\n다정한 말을 찾고 있어요", "me": "오늘도 수고한 나에게\n해 주고 싶은 말을 찾고 있어요", "future": "결국엔 다 잘될 거라는\n미래의 내 말을 찾고 있어요"};
 /* v11.121: 오늘의 마음 — 항목마다 글 내용을 보고 직접 고른 명언 (엑셀 번호 + 2000) */
-const MOOD_PICKS = {"tired": [2007, 2023, 2025, 2022, 2038, 2057, 2117, 2140, 2172, 2248, 2249, 2077], "anxious": [2244, 2145, 2074, 2173, 2025, 2067, 2233, 2214, 2178, 2158, 2120], "down": [2025, 2043, 2132, 2096, 2079, 2170, 2229, 2206, 2266, 2172, 2263, 2265], "calm": [2086, 2044, 2172, 2032, 2233, 2107, 2155, 2241, 2243, 2131, 2160, 2030], "excited": [2140, 2148, 2188, 2263, 2265, 2122, 2215, 2019, 2042, 2166, 2247, 2093], "good": [2024, 2009, 2098, 2027, 2117, 2034, 2185, 2245, 2246, 2021, 2213, 2055], "comfort": [2025, 2023, 2043, 2096, 2132, 2170, 2079, 2174, 2229, 2003, 2057, 2172], "courage": [2017, 2060, 2100, 2101, 2130, 2187, 2158, 2228, 2179, 2074, 2266, 2014, 2241], "rest": [2022, 2038, 2082, 2044, 2155, 2107, 2099, 2131, 2188, 2246, 2143, 2058], "reflect": [2032, 2063, 2113, 2136, 2138, 2161, 2181, 2232, 2237, 2031, 2137, 2016], "people": [2003, 2039, 2048, 2157, 2231, 2236, 2142, 2184, 2050, 2040, 2253, 2018], "tomorrow": [2025, 2120, 2170, 2215, 2179, 2019, 2067, 2206, 2145, 2013, 2229, 2266], "sunny": [2080, 2140, 2164, 2188, 2263, 2265, 2096, 2169, 2086, 2010], "cloudy": [2174, 2250, 2233, 2032, 2117, 2244, 2156, 2171, 2007], "rainy": [2025, 2043, 2023, 2132, 2096, 2229, 2266, 2057, 2068, 2120], "windy": [2233, 2239, 2172, 2052, 2060, 2137, 2031, 2017, 2228, 2101], "foggy": [2215, 2145, 2074, 2179, 2189, 2067, 2047, 2017, 2158, 2025], "rainbow": [2096, 2079, 2170, 2229, 2127, 2183, 2019, 2120, 2266, 2007, 2171], "sun": [2096, 2025, 2132, 2079, 2174, 2003, 2170, 2023, 2080, 2263], "shower": [2014, 2060, 2187, 2228, 2227, 2241, 2100, 2130, 2101, 2019], "breeze": [2022, 2038, 2107, 2155, 2099, 2044, 2131, 2188, 2243, 2056], "stars": [2032, 2215, 2038, 2047, 2063, 2137, 2181, 2232, 2124, 2166], "spring": [2003, 2039, 2096, 2018, 2148, 2207, 2247, 2184, 2236, 2125], "clear": [2025, 2170, 2179, 2120, 2229, 2019, 2067, 2145, 2206, 2013], "busy": [2022, 2038, 2082, 2233, 2131, 2044, 2246, 2160, 2155, 2099], "long": [2025, 2007, 2023, 2117, 2248, 2249, 2077, 2221, 2057, 2172], "hurt": [2043, 2132, 2174, 2157, 2075, 2110, 2267, 2180, 2023, 2003], "usual": [2086, 2044, 2172, 2036, 2218, 2259, 2012, 2241, 2030, 2070], "lazy": [2022, 2038, 2188, 2082, 2044, 2099, 2155, 2246, 2058, 2143], "nice": [2080, 2010, 2164, 2263, 2265, 2188, 2169, 2034, 2036, 2024], "mom": [2025, 2023, 2079, 2174, 2132, 2026, 2050, 2172, 2170, 2197], "friend": [2017, 2060, 2101, 2158, 2179, 2228, 2077, 2098, 2051, 2074], "senior": [2174, 2244, 2250, 2047, 2067, 2117, 2183, 2233, 2156, 2007], "love": [2003, 2005, 2088, 2096, 2018, 2220, 2207, 2153, 2231, 2028], "me": [2117, 2121, 2194, 2232, 2009, 2012, 2058, 2172, 2007, 2024], "future": [2007, 2027, 2120, 2127, 2183, 2077, 2021, 2228, 2069, 2166]};
+const MOOD_PICKS = {"tired": [2007, 2023, 2025, 2022, 2038, 2057, 2117, 2140, 2172, 2248, 2249, 2077], "anxious": [2244, 2145, 2074, 2173, 2025, 2067, 2233, 2214, 2178, 2158, 2120], "down": [2025, 2043, 2132, 2096, 2079, 2170, 2229, 2206, 2266, 2172, 2263, 2265], "calm": [2086, 2044, 2172, 2032, 2233, 2107, 2155, 2243, 2131, 2160, 2030], "excited": [2140, 2148, 2188, 2263, 2265, 2122, 2215, 2019, 2042, 2166, 2247, 2093], "good": [2024, 2009, 2098, 2027, 2117, 2034, 2185, 2245, 2246, 2021, 2213, 2055], "comfort": [2025, 2023, 2043, 2096, 2132, 2170, 2079, 2174, 2229, 2003, 2057, 2172], "courage": [2017, 2060, 2100, 2101, 2130, 2187, 2158, 2228, 2179, 2074, 2266, 2014, 2241], "rest": [2022, 2038, 2082, 2044, 2155, 2107, 2099, 2131, 2188, 2246, 2143, 2058], "reflect": [2032, 2063, 2113, 2136, 2138, 2161, 2181, 2232, 2237, 2031, 2137, 2016], "people": [2003, 2039, 2048, 2157, 2231, 2236, 2142, 2184, 2050, 2040, 2253, 2018], "tomorrow": [2025, 2120, 2170, 2215, 2179, 2019, 2067, 2206, 2145, 2013, 2229, 2266], "sunny": [2080, 2140, 2164, 2188, 2263, 2265, 2096, 2169, 2086, 2010], "cloudy": [2174, 2250, 2233, 2032, 2117, 2244, 2156, 2171, 2007], "rainy": [2025, 2043, 2023, 2132, 2096, 2229, 2266, 2057, 2068, 2120], "windy": [2233, 2239, 2172, 2052, 2060, 2137, 2031, 2017, 2228, 2101], "foggy": [2215, 2145, 2074, 2179, 2189, 2067, 2047, 2017, 2158, 2025], "rainbow": [2096, 2079, 2170, 2229, 2127, 2183, 2019, 2120, 2266, 2007, 2171], "sun": [2096, 2025, 2132, 2079, 2174, 2003, 2170, 2023, 2080, 2263], "shower": [2014, 2060, 2187, 2228, 2227, 2241, 2100, 2130, 2101, 2019], "breeze": [2022, 2038, 2107, 2155, 2099, 2044, 2131, 2188, 2243, 2056], "stars": [2032, 2215, 2038, 2047, 2063, 2137, 2181, 2232, 2124, 2166], "spring": [2003, 2039, 2096, 2018, 2148, 2207, 2247, 2184, 2236, 2125], "clear": [2025, 2170, 2179, 2120, 2229, 2019, 2067, 2145, 2206, 2013], "busy": [2022, 2038, 2082, 2233, 2131, 2044, 2246, 2160, 2155, 2099], "long": [2025, 2007, 2023, 2117, 2248, 2249, 2077, 2221, 2057, 2172], "hurt": [2043, 2132, 2174, 2157, 2075, 2110, 2267, 2180, 2023, 2003], "usual": [2086, 2044, 2172, 2036, 2218, 2259, 2012, 2241, 2030, 2070], "lazy": [2022, 2038, 2188, 2082, 2044, 2099, 2155, 2246, 2058, 2143], "nice": [2080, 2010, 2164, 2263, 2265, 2188, 2169, 2034, 2036, 2024], "mom": [2025, 2023, 2079, 2174, 2132, 2026, 2050, 2172, 2170, 2197], "friend": [2017, 2060, 2101, 2158, 2179, 2228, 2077, 2098, 2051, 2074], "senior": [2174, 2244, 2250, 2047, 2067, 2117, 2183, 2233, 2156, 2007], "love": [2003, 2005, 2088, 2096, 2018, 2220, 2207, 2153, 2231, 2028], "me": [2117, 2121, 2194, 2232, 2009, 2012, 2058, 2007, 2024], "future": [2007, 2027, 2120, 2127, 2183, 2077, 2021, 2228, 2069, 2166]};
 let moodQ = MOOD_QS[0];
 let moodAsked = false;          // 이번 실행에서 이미 물어봤는지
 const moodCheckOn = true;   // v11.41: 오늘의 마음은 항상 켜짐 (설정에서 끄는 메뉴 제거)
@@ -3911,7 +3929,7 @@ function setIconDock(on) {
   iconDock = !!on; localStorage.setItem('iconDock', on ? '1' : '0');
   document.body.classList.toggle('icon-dock', iconDock); closeDocks();
   openSettingsModal('main');
-  showToast(on ? '버튼이 오른쪽 아래에 모아졌습니다.\n누르면 펼쳐져요.' : '버튼이 원래 자리로 돌아갔습니다.');
+  showToast(on ? '아이콘이 모아보기 설정으로 변경되었어요.' : '아이콘이 기본 설정으로 변경되었어요.');
 }
 document.addEventListener('click', e => { if (!e.target.closest('.dock')) closeDocks(); });
 document.addEventListener('scroll', () => closeDocks(), true);
@@ -3921,10 +3939,10 @@ function settingsIconHTML() {
     <div class="dock-pick">
       <button type="button" class="dock-opt ${iconDock ? '' : 'on'}" onclick="setIconDock(false)" aria-pressed="${!iconDock}">
         <span class="dock-pic"><i class="dp-a"></i><i class="dp-b"></i><i class="dp-c"></i><i class="dp-d"></i><i class="dp-e"></i><i class="dp-f"></i><em></em>${iconDock ? '' : '<span class="bt-check">✓</span>'}</span>
-        <b>따로 보기</b><small>버튼이 네 귀퉁이에</small></button>
+        <b>기본</b></button>
       <button type="button" class="dock-opt ${iconDock ? 'on' : ''}" onclick="setIconDock(true)" aria-pressed="${iconDock}">
         <span class="dock-pic one"><i class="dp-one"></i><em></em>${iconDock ? '<span class="bt-check">✓</span>' : ''}</span>
-        <b>한곳에 모아 보기</b><small>오른쪽 아래 버튼 하나</small></button>
+        <b>모아보기</b></button>
     </div>`;
 }
 
@@ -4810,8 +4828,8 @@ const TOP_MIN_LIKES = 10;   // v11.88: 공감 10개 이상 받은 댓글만 홈�
 const todayStart = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d.getTime(); };
 /* 밤 12시가 되면 카드를 새로 그림 (앱을 켜둔 채 자정을 넘겨도 초기화) */
 (function scheduleMidnightReset() {
-  const next = new Date(); next.setHours(24, 0, 1, 0);
-  setTimeout(() => { renderTopComment(); scheduleMidnightReset(); }, next - Date.now());
+  const next = (kstDayNum() + 1) * 86400000 - 9 * 3600000 + 1000;   // v11.191: 한국 시간 밤 12시
+  setTimeout(() => { topPickCache = null; renderTopComment(); scheduleMidnightReset(); }, Math.max(1000, next - Date.now()));
 })();
 let topPickCache = null;   // v11.130
 async function renderTopComment() {
@@ -4828,16 +4846,17 @@ async function renderTopComment() {
     if (pick && !isVisible(pick)) pick = null;
   } catch (e) { pick = null; }
   if (lab) lab.textContent = pick ? '오늘의 추천 명언' : '가장 많이 공감한 명언';   // v11.140
-  /* v11.128: '오늘의 BEST 명언' — 오늘 올라온 글 중 공감이 가장 많은 글 (같으면 최근 글) */
-  if (!pick) try { pick = (await getBoard().latest(20)).filter(isVisible).filter(x => !lsGet('reportedIds', []).includes('post_' + x.id)).filter(x => x.at >= todayStart()).sort((a, b) => b.likes - a.likes || b.at - a.at)[0] || null; } catch (e) { logErr('lab', e); }
+  /* v11.128: '오늘의 BEST 명언' → v11.191: 밤 12시(한국 시간)에 초기화 — 언제 올라온 글이든 오늘 받은 공감 수가 가장 많은 글 (같으면 최근 글).
+     예전 공감은 세지 않음. 오늘 공감받은 글이 없으면 '아직 없어요' */
+  if (!pick) try { pick = (await getBoard().topToday()).filter(isVisible).filter(x => !lsGet('reportedIds', []).includes('post_' + x.id)).sort((a, b) => b.dayLikes - a.dayLikes || b.at - a.at)[0] || null; } catch (e) { logErr('topToday', e); }
   topCommentQid = null;
   if (!pick) {
     card.classList.remove('has');
-    card.innerHTML = `<span class="tc-wait">아직 없어요<br><small>오늘의 첫 명언을 남겨 보세요!</small></span>`;
+    card.innerHTML = `<span class="tc-wait">아직 없어요<br><small>오늘 마음에 든 명언에 공감을 눌러 보세요!</small></span>`;
     return;
   }
   card.classList.add('has');
-  card.innerHTML = `<span class="tc-text">“${escapeHTML(pick.text.replace(/\s+/g, ' ').slice(0, 80))}”</span><span class="tc-by"><span class="tc-name">— ${escapeHTML(pick.author || '익명')}</span><span class="tc-likes"><span class="tc-heart">♥</span>${pick.likes}</span></span>`;
+  card.innerHTML = `<span class="tc-text">“${escapeHTML(pick.text.replace(/\s+/g, ' ').slice(0, 80))}”</span><span class="tc-by"><span class="tc-name">— ${escapeHTML(pick.author || '익명')}</span><span class="tc-likes"><span class="tc-heart">♥</span>${pick.dayLikes != null ? pick.dayLikes : pick.likes}</span></span>`;
 }
 (function () { const d = new Date(), el = document.getElementById('topDate'); if (el) el.textContent = `${d.getMonth() + 1}.${String(d.getDate()).padStart(2, '0')}`; })();
 function goTopComment() { openBoard(); }   // v11.115: 홈 카드 → 자유게시판
@@ -5658,7 +5677,7 @@ function openTipsModal() {
       <div class="tip-item"><span class="tip-ic">🔗</span><div><div class="tip-t">공유하기</div><div class="tip-d">왼쪽 아래 공유 버튼으로<br>가족·친구에게 보내거나<br>사진으로 저장할 수 있어요.</div></div></div>
       <div class="tip-sec">함께 나누기</div>
       <div class="tip-item"><span class="tip-ic">💬</span><div><div class="tip-t">댓글</div><div class="tip-d">명언마다 생각을 남길 수 있어요.<br>마음에 드는 댓글은<br>두 번 눌러 공감하고,<br>불편한 댓글은<br>길게 눌러 신고해 주세요.<br><small>신고된 댓글은 운영자가 확인한 뒤 삭제해요.</small></div></div></div>
-      <div class="tip-item"><span class="tip-ic">📋</span><div><div class="tip-t">명언 제작소</div><div class="tip-d">홈 화면의 <b>명언 제작소</b>에서<br>나만의 명언을<br>하루에 한 번 올릴 수 있어요.<br><small>올린 명언은 한 번만 고칠 수 있어요.</small></div></div></div>
+      <div class="tip-item"><span class="tip-ic">📋</span><div><div class="tip-t">명언 제작소</div><div class="tip-d">홈 화면의 <b>명언 제작소</b>에서<br>나만의 명언을<br>하루에 한 번 올릴 수 있어요.<br><small>홈 화면에 게시된 공감 1위는 매일 밤 12시에 초기화됩니다.</small></div></div></div>
       <div class="tip-sec">꾸미기와 편의</div>
       <div class="tip-item"><span class="tip-ic">🎨</span><div><div class="tip-t">글씨·배경 바꾸기</div><div class="tip-d">명언 화면 오른쪽 위 <svg class="tip-inline-ic" viewBox="0 0 24 24" aria-label="네모 두 개 아이콘"><rect x="3" y="4" width="13" height="13" rx="2.5"></rect><rect x="12" y="11" width="9" height="9" rx="2"></rect></svg> 버튼으로<br>배경과 글씨체, 글씨 크기를 바꿔요.</div></div></div>
       <div class="tip-item"><span class="tip-ic">🔔</span><div><div class="tip-t">알림</div><div class="tip-d"><b>설정 → 알림 설정</b>에서<br>원하는 시간에 명언을 받아 보세요.</div></div></div>
@@ -6803,7 +6822,17 @@ const LocalBoard = {
   },
   async edit(pp, text, by = '', note = '') { const a = this.load(), x = a.find(y => y.id === pp.id); if (x) { x.text = text; x.by = by; x.note = note; x.edited = true; } this.save(a); },
   async remove(pp) { this.save(this.load().filter(y => y.id !== pp.id)); },
-  async like(pp) { const a = this.load(), x = a.find(y => y.id === pp.id); if (x) { const lb = x.likedBy || []; x.likedBy = lb.includes('local-me') ? lb.filter(u => u !== 'local-me') : lb.concat('local-me'); } this.save(a); },
+  async like(pp) {
+    const a = this.load(), x = a.find(y => y.id === pp.id), me = 'local-me', today = kstDayNum();
+    if (x) {
+      const lb = x.likedBy || [], on = !lb.includes(me);
+      x.likedBy = on ? lb.concat(me) : lb.filter(u => u !== me);
+      if (on) { if (x.dayKey !== today) { x.dayKey = today; x.dayLikedBy = []; } x.dayLikedBy = (x.dayLikedBy || []).concat(me); }
+      else if (x.dayKey === today) x.dayLikedBy = (x.dayLikedBy || []).filter(u => u !== me);
+    }
+    this.save(a);
+  },
+  async topToday() { const today = kstDayNum(); return this.load().filter(x => x.dayKey === today && (x.dayLikedBy || []).length).map(x => ({ ...this.norm(x), dayLikes: x.dayLikedBy.length })); },
   async report(pp) { const a = this.load(), x = a.find(y => y.id === pp.id); if (x) x.reported = true; this.save(a); },
   async adminDelete(pp) { return this.remove(pp); }
 };
@@ -6848,8 +6877,16 @@ const ServerBoard = {
     await runTransaction(this.db, async tx => {
       const snap = await tx.get(ref); if (!snap.exists()) return;
       const liked = (snap.data().likedBy || []).includes(this.uid);
-      tx.update(ref, liked ? { likedBy: arrayRemove(this.uid), likeCount: increment(-1) } : { likedBy: arrayUnion(this.uid), likeCount: increment(1) });
+      /* v11.191: 오늘(한국 시간) 받은 공감도 따로 — dayKey가 오늘이 아니면 새로 시작. 홈의 '가장 많이 공감한 명언'은 이 값으로 뽑음 */
+      const d = snap.data(), today = kstDayNum(), isToday = d.dayKey === today;
+      if (liked) tx.update(ref, Object.assign({ likedBy: arrayRemove(this.uid), likeCount: increment(-1) }, isToday && (d.dayLikedBy || []).includes(this.uid) ? { dayLikedBy: arrayRemove(this.uid) } : {}));
+      else tx.update(ref, Object.assign({ likedBy: arrayUnion(this.uid), likeCount: increment(1) }, isToday ? { dayLikedBy: arrayUnion(this.uid) } : { dayKey: today, dayLikedBy: [this.uid] }));
     });
+  },
+  async topToday() {
+    const { collection, query, where, limit, getDocs } = this.fs;
+    const snap = await withTimeout(getDocs(query(collection(this.db, 'posts'), where('dayKey', '==', kstDayNum()), limit(60))), 10000, 'firestore/timeout');
+    return snap.docs.map(d => ({ ...this.norm(d), dayLikes: (d.data().dayLikedBy || []).length })).filter(x => x.dayLikes > 0);
   },
   async report(pp) {
     const { doc, collection, addDoc, runTransaction, serverTimestamp, arrayUnion } = this.fs;
@@ -7021,6 +7058,7 @@ async function likePost(id) {
 }
 /* v11.125: 나만의 명언은 하루에 한 번만 (한국 시간 기준 날짜). 서버도 postDay/{내 ID}로 한 번 더 확인 */
 const kstDay = ms => new Date(ms + 9 * 3600000).toISOString().slice(0, 10);
+function kstDayNum(ms = Date.now()) { return Math.floor((ms + 9 * 3600000) / 86400000); }   // v11.191: 한국 시간 날짜 번호 — 오늘 받은 공감(dayKey·dayLikedBy). 위쪽 자정 예약에서도 쓰므로 function
 const DAILY_MSG = '명언 제작소에는 하루에 한 번 명언을 쓸 수 있어요.';   // v11.150
 async function postedToday() {
   const today = kstDay(Date.now());
