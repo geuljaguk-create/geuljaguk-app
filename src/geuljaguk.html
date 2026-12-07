@@ -5984,7 +5984,7 @@ function openBook(id, tab) {
         <div class="bo-a">— ${escapeHTML(q.author)}</div>
         ${m ? `<div class="bo-memo">${f ? `<span class="memo-item-feel">${f.e} ${f.t}</span>` : ''}${m.text ? `<div>${escapeHTML(m.text).replace(/\n/g, '<br>')}</div>` : ''}<small>${memoDay(m.at)}</small></div>` : ''}
       </div>
-      <button type="button" class="bo-go" onclick="scrollToQuote(${id})">이 명언 보러 가기</button>
+      <button type="button" class="bo-go" onclick="scrollToQuote(${id})">보러 가기</button>
       <div class="bo-row">
         <button type="button" class="bo-sub" onclick="openMemo(${id}, 'library')">${m ? '메모 보기·고치기' : '메모 쓰기'}</button>
         ${rm}
