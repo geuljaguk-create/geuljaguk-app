@@ -597,6 +597,8 @@ button,input,select,textarea{font-family:inherit}
 #homeHeader .book-open i:nth-child(3){animation-delay:.36s}
 @keyframes bookNudge{0%,100%{opacity:.25}40%{opacity:1}}
 @media (prefers-reduced-motion:reduce){#homeHeader .book-open i{animation:none;opacity:.8}}
+/* v11.204: 홈 '오늘의 한 줄' 펼치기 화살표(›››)가 세로로 쌓이던 것 — v11.201 책 펼쳐 보기 창의 .book-open 규칙과 이름이 겹쳐서였음. 그 규칙을 지워 원래대로 가로 한 줄 */
+
 /* v11.13: 아이콘·설정을 페이지 모서리 쪽으로 */
 #homeHeader .book-top{margin:-14px -14px 0 -12px}
 @media (max-height:700px){#homeHeader .book-top{margin:-10px -12px 0 -10px}}
@@ -764,7 +766,6 @@ body.kb-open .modal.show{top:calc(var(--vvt,0px) + var(--vvh,100vh) / 2);max-hei
 #infoModal.shelf-mode{display:flex;flex-direction:column;height:88vh;height:88dvh;max-height:88dvh;overflow:hidden}
 #infoModal.shelf-mode #modalContent{flex:1;min-height:0;display:flex;flex-direction:column}
 #infoModal.shelf-mode .lib-scroll{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;margin:0 -6px;padding:0 6px 6px}
-#infoModal.shelf-mode .book-open{overflow-y:auto;min-height:0;flex:1}
 
 .lib-stats{display:flex;gap:8px}
 .lib-stat{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 0 10px;border-radius:16px;background:#fff;border:1.5px solid #e3d8cb;font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -780,7 +781,6 @@ body.kb-open .modal.show{top:calc(var(--vvt,0px) + var(--vvh,100vh) / 2);max-hei
 .lb-t{flex:1;min-height:0;width:42px;overflow:hidden;writing-mode:vertical-lr;font-family:'Gowun Batang',serif;font-size:.8rem;line-height:1.6;letter-spacing:.06em;white-space:normal;word-break:keep-all;text-align:start}
 .lb-f{font-size:.62rem;opacity:.85;margin-top:5px;white-space:nowrap}
 .lib-hint{text-align:center;font-size:.78rem;color:#9a8f86;margin:4px 0 6px}
-.book-open{display:flex;flex-direction:column;gap:12px}
 .bo-page{background:#fffdf8;border-radius:6px 14px 14px 6px;border-left:8px solid var(--bc);padding:18px 18px 16px;box-shadow:0 3px 12px rgba(42,33,27,.1)}
 .bo-cat{font-size:.78rem;font-weight:700;color:var(--bc)}
 .bo-q{font-family:'Gowun Batang',serif;font-size:1.08rem;line-height:1.7;margin:8px 0;word-break:keep-all;color:#2a211b}
@@ -2132,7 +2132,7 @@ button,[role="button"],[role="tab"],.modal-list-item,.act-item,.avatar-opt{trans
 <script>
 /* ===== v11.175: 오류 기록 — 그냥 넘기던 오류를 이 기기에 최근 30개까지 남김 (같은 오류는 횟수만 늘림)
    설정 → 문의사항에서 '오류 기록'을 복사·이메일로 보낼 수 있음. 서버로는 보내지 않음(사용자가 직접 보낼 때만) ===== */
-const ERR_KEY = 'errLog', ERR_MAX = 30, APP_BUILD = 'v11.203';
+const ERR_KEY = 'errLog', ERR_MAX = 30, APP_BUILD = 'v11.204';
 let errLogMem = null, errSaveTimer = null;
 function errLogAll() {
   if (!errLogMem) { try { const a = JSON.parse(localStorage.getItem(ERR_KEY) || '[]'); errLogMem = Array.isArray(a) ? a : []; } catch (_) { errLogMem = []; } }
@@ -6015,7 +6015,7 @@ function openBook(id, tab) {
   const rm = tab === 'likes' ? `<button type="button" class="bo-sub" onclick="removeBookmark(event, ${id})">좋아요 취소</button>`
     : tab === 'shared' ? `<button type="button" class="bo-sub" onclick="removeShared(event, ${id})">공유 기록 지우기</button>` : '';
   document.getElementById('modalContent').innerHTML = `
-    <div class="book-open">
+    <div class="book-view">
       <button type="button" class="memo-back book-back" onclick="openLibraryModal(libraryTab)">‹ 책장으로</button>
       <div class="bo-page" style="--bc:${bc}">
         <div class="bo-cat">#${escapeHTML(toAppCat(q.cat))}</div>
