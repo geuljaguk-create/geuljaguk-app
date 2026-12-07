@@ -736,6 +736,45 @@ body.kb-open .modal.show{top:calc(var(--vvt,0px) + var(--vvh,100vh) / 2);max-hei
 .memo-save{background:#6b4a32;color:#fff;border:none}
 .memo-del{background:transparent;color:#b3261e;border:1.5px solid #e6cfcc;flex:0 0 92px!important}
 .memo-del.sure{background:#b3261e;color:#fff;border-color:#b3261e}
+/* v11.201: 메모 일기장 — 큰 날짜, 감상 칩, 짧은 인용 */
+.memo-day{display:flex;align-items:baseline;gap:6px;font-family:'Gowun Batang',serif;font-size:.95rem;color:#6b4a32;padding:0 2px}
+.memo-day b{font-size:1.55rem;color:#2a211b;font-weight:700}
+.memo-day span{margin-left:auto;font-family:SUIT,sans-serif;font-size:.72rem;color:#a69f99}
+.memo-feel{display:flex;gap:6px;flex-wrap:wrap}
+#infoModal .memo-wrap .memo-paper{min-height:150px;height:28vh;max-height:260px}   /* v11.201: 날짜·감상이 늘어 줄 노트는 조금 낮게 */
+.memo-feel button{height:38px;padding:0 11px;border-radius:19px;border:1.5px solid #e3d8cb;background:#fff;color:#3b322b;font-family:inherit;font-size:.86rem;font-weight:500;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.memo-feel button.on{border-color:#6b4a32;background:#f6ede2;font-weight:700;box-shadow:inset 0 0 0 .5px #6b4a32}
+.memo-feel button:active{transform:scale(.97)}
+#infoModal .memo-wrap .memo-quote{background:transparent!important;border-left:3px solid #c9b8a8!important;border-radius:0!important;padding:3px 0 3px 11px;font-size:.84rem;color:#6b625a}
+#infoModal .memo-wrap .memo-quote small{font-size:.72rem}
+#infoModal .memo-wrap .memo-quote{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+/* v11.201: 내 보관함 책장 */
+.lib-stats{display:flex;gap:8px}
+.lib-stat{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 0 10px;border-radius:16px;background:#fff;border:1.5px solid #e3d8cb;font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.lib-stat b{font-size:1.6rem;line-height:1.15;color:#6b4a32;font-weight:800}
+.lib-stat span{font-size:.8rem;color:#8a7f76;font-weight:600}
+.lib-stat.on{border-color:#6b4a32;background:#fbf6ef;box-shadow:inset 0 0 0 1px #6b4a32}
+.lib-stat:active{transform:scale(.98)}
+.lib-msg{text-align:center;font-size:.86rem;color:#6b625a;margin:10px 0 14px}
+.lib-msg b{color:#a0442c}
+.lib-shelf{display:grid;grid-template-columns:repeat(auto-fill,58px);justify-content:center;column-gap:6px;grid-auto-rows:206px;padding:0 4px;background:repeating-linear-gradient(to bottom,transparent 0 184px,#8a6a4f 184px 194px,rgba(0,0,0,.07) 194px 197px,transparent 197px 206px)}
+.lib-book{align-self:start;margin-top:calc(184px - var(--bh));width:58px;height:var(--bh);border:none;border-radius:4px 4px 1px 1px;background:var(--bc);color:#fff;padding:10px 7px 6px;display:flex;flex-direction:column;align-items:center;cursor:pointer;font-family:inherit;box-shadow:inset -4px 0 0 rgba(0,0,0,.16),inset 3px 0 0 rgba(255,255,255,.12);-webkit-tap-highlight-color:transparent;transition:transform .15s}
+.lib-book:active{transform:translateY(-6px)}
+.lb-t{flex:1;min-height:0;width:42px;overflow:hidden;writing-mode:vertical-rl;font-family:'Gowun Batang',serif;font-size:.8rem;line-height:1.6;letter-spacing:.06em;white-space:normal;word-break:keep-all;text-align:start}
+.lb-f{font-size:.62rem;opacity:.85;margin-top:5px;white-space:nowrap}
+.lib-hint{text-align:center;font-size:.78rem;color:#9a8f86;margin:4px 0 6px}
+.book-open{display:flex;flex-direction:column;gap:12px}
+.bo-page{background:#fffdf8;border-radius:6px 14px 14px 6px;border-left:8px solid var(--bc);padding:18px 18px 16px;box-shadow:0 3px 12px rgba(42,33,27,.1)}
+.bo-cat{font-size:.78rem;font-weight:700;color:var(--bc)}
+.bo-q{font-family:'Gowun Batang',serif;font-size:1.08rem;line-height:1.7;margin:8px 0;word-break:keep-all;color:#2a211b}
+.bo-a{font-size:.82rem;color:#8a7f76}
+.bo-memo{margin-top:12px;padding:10px 12px;background:#fff8e6;border-radius:10px;font-family:'Gowun Batang',serif;font-size:.9rem;line-height:1.65;color:#4b423b}
+.bo-memo small{display:block;margin-top:4px;font-family:SUIT,sans-serif;font-size:.72rem;color:#a69f99}
+.bo-go{height:50px;border:none;border-radius:14px;background:#6b4a32;color:#fff;font-family:inherit;font-size:.98rem;font-weight:700;cursor:pointer}
+.bo-row{display:flex;gap:8px}
+.bo-sub{flex:1;height:46px;border-radius:14px;border:1.5px solid #e3d8cb;background:#fff;color:#6b4a32;font-family:inherit;font-size:.9rem;font-weight:700;cursor:pointer}
+.memo-item-feel{display:inline-block;font-size:.78rem;font-weight:700;color:#6b4a32;background:#f6ede2;border-radius:10px;padding:2px 8px;margin-bottom:4px}
+
 .memo-go{background:none;border:none;color:#6b4a32;font-size:.85rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer;align-self:center;padding:6px}
 .category-tabs.split-tabs.three{grid-template-columns:1fr 1fr 1fr;gap:6px}
 .category-tabs.split-tabs.three .cat-tab{padding:9px 2px;font-size:.8rem;gap:3px}
@@ -1063,6 +1102,12 @@ body.bg-oldpaper-mode .quote-box-wrapper,body.bg-spring-mode .quote-box-wrapper{
 .bf-book .bb-l::after,.bf-book .bb-r::after{content:'';position:absolute;left:7px;right:7px;top:12px;height:12px;background:repeating-linear-gradient(to bottom,rgba(107,74,50,.28) 0 1.4px,transparent 1.4px 6px)}
 @keyframes bbFlip{0%{transform:rotateY(0)}60%,100%{transform:rotateY(-180deg)}}
 @media (prefers-reduced-motion:reduce){.bf-book .bb-p{animation:none;opacity:0}}
+/* v11.201: 버퍼링 — 책장 넘기기 대신 '잉크 세 방울' (차례로 번졌다 옅어짐) */
+.bf-ink{display:flex;gap:16px;align-items:center;height:46px}
+.bf-ink i{width:13px;height:13px;border-radius:50%;background:#2a211b;animation:bfInk 1.5s ease-in-out infinite}
+.bf-ink i:nth-child(2){animation-delay:.25s}.bf-ink i:nth-child(3){animation-delay:.5s}
+@keyframes bfInk{0%,100%{transform:scale(.4);opacity:.15}40%{transform:scale(1.15);opacity:.9}}
+@media (prefers-reduced-motion:reduce){.bf-ink i{animation:none;opacity:.5}}
 .gate-err{margin-top:4px;padding:12px 14px;border-radius:12px;background:#fbeee9;color:#9a3f2c;font-size:.88rem;line-height:1.55;text-align:center;word-break:keep-all}
 .gate-err small{display:block;margin-top:4px;font-size:.75rem;color:#b5523b;word-break:break-all;user-select:text;-webkit-user-select:text}
 
@@ -1550,6 +1595,32 @@ button:active,.theme-card:active,.mood-opt:active,.toc-tile:active,.settings-nav
 .comment-actions .c-reply.has-n svg{transition:transform .2s}
 .comment-actions .c-reply.has-n.open svg{transform:rotate(180deg)}
 .comment-gone .comment-actions{margin-top:6px}
+/* v11.201: 댓글창 — 이어지는 실 (댓글과 답글을 세로 실선으로 잇고, 답글은 바로 아래) */
+#commentList .c-thread{position:relative;border-bottom:1px solid #efe9e2}
+#commentList .c-thread .comment-item{border-bottom:none}
+#commentList .c-thread.has-kids::before{content:'';position:absolute;left:16px;top:50px;bottom:30px;width:2px;background:#e3d8cb;border-radius:1px}
+#commentList .reply-list{margin:-6px 0 6px 34px;border-left:none;padding-left:0}
+#commentList .reply-list .comment-item{position:relative}
+#commentList .reply-list .comment-item::before{content:'';position:absolute;left:-17px;top:22px;width:14px;height:12px;border-left:2px solid #e3d8cb;border-bottom:2px solid #e3d8cb;border-bottom-left-radius:10px;transform:translateY(-10px)}
+#commentList .comment-avatar{position:relative;z-index:1}
+/* v11.201: 검색 — 단어·작가·주제 */
+.s-tabs{display:flex;border-bottom:1px solid #e3d8cb;margin:0 0 10px}
+.s-tabs button{flex:1;height:42px;border:none;background:none;font-family:inherit;font-size:.95rem;color:#8a7f76;cursor:pointer;border-bottom:2.5px solid transparent;margin-bottom:-1px}
+.s-tabs button.on{color:#6b4a32;font-weight:800;border-bottom-color:#6b4a32}
+.s-index{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;margin:2px 0 8px}
+.s-index button{min-width:28px;height:30px;border:none;border-radius:8px;background:none;font-family:inherit;font-size:.88rem;color:#6b4a32;font-weight:700;cursor:pointer}
+.s-index button.on{background:#6b4a32;color:#fff}
+.s-index button:disabled{color:#d3cbc3;cursor:default}
+.s-authors,.s-topics{display:flex;flex-direction:column}
+.s-author,.s-topic{display:flex;align-items:center;gap:12px;padding:11px 4px;border:none;border-bottom:1px solid #f0e9e0;background:none;font-family:inherit;text-align:left;cursor:pointer;color:#2a211b}
+.s-author:active,.s-topic:active{background:#f7f2ec}
+.s-ini{width:36px;height:36px;border-radius:50%;background:#efe6d6;color:#6b4a32;font-family:'Gowun Batang',serif;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+.s-author b,.s-topic b{font-size:1rem;flex:1}
+.s-cnt{font-size:.8rem;color:#6b4a32;background:#f6efe5;border-radius:10px;padding:2px 9px;font-weight:700}
+.s-dot{width:14px;height:14px;border-radius:4px;flex:none;margin-left:4px}
+.s-head{font-family:'Gowun Batang',serif;font-size:1.15rem;font-weight:700;margin:10px 2px 6px}
+.s-head small{font-family:SUIT,sans-serif;font-size:.78rem;color:#9a8f86;font-weight:600;margin-left:4px}
+.s-back{margin-top:2px}
 .reply-write{display:block;margin:2px 0 6px;padding:6px 2px;border:none;background:none;color:#64748b;font-family:inherit;font-size:.82rem;font-weight:600;cursor:pointer}
 .comment-item.c-flash{animation:cflash 1.6s ease}
 @keyframes cflash{0%,60%{background:rgba(138,90,59,.12)}100%{background:transparent}}
@@ -2038,13 +2109,13 @@ button,[role="button"],[role="tab"],.modal-list-item,.act-item,.avatar-opt{trans
 </div>
 <div class="ptr" id="ptr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg></div>
 <div class="loading-overlay" id="loadingOverlay"><div class="spinner"></div></div>
-<div id="bufferScreen" role="status" aria-live="polite"><img id="bufferIcon" alt=""><div class="bf-name">글자국</div><div class="bf-line">글 한 줄, 마음 한 걸음</div><div class="bf-steps" aria-hidden="true"><span class="bf-book"><i class="bb-l"></i><i class="bb-r"></i><i class="bb-p"></i><i class="bb-p bb-p2"></i></span></div><div class="bf-msg" id="bufferMsg"></div></div>
+<div id="bufferScreen" role="status" aria-live="polite"><img id="bufferIcon" alt=""><div class="bf-name">글자국</div><div class="bf-line">글 한 줄, 마음 한 걸음</div><div class="bf-steps" aria-hidden="true"><span class="bf-ink"><i></i><i></i><i></i></span></div><div class="bf-msg" id="bufferMsg"></div></div>
 <div class="toast" id="toast">알림 메시지</div>
 
 <script>
 /* ===== v11.175: 오류 기록 — 그냥 넘기던 오류를 이 기기에 최근 30개까지 남김 (같은 오류는 횟수만 늘림)
    설정 → 문의사항에서 '오류 기록'을 복사·이메일로 보낼 수 있음. 서버로는 보내지 않음(사용자가 직접 보낼 때만) ===== */
-const ERR_KEY = 'errLog', ERR_MAX = 30, APP_BUILD = 'v11.200';
+const ERR_KEY = 'errLog', ERR_MAX = 30, APP_BUILD = 'v11.201';
 let errLogMem = null, errSaveTimer = null;
 function errLogAll() {
   if (!errLogMem) { try { const a = JSON.parse(localStorage.getItem(ERR_KEY) || '[]'); errLogMem = Array.isArray(a) ? a : []; } catch (_) { errLogMem = []; } }
@@ -4047,7 +4118,7 @@ function toggleBookmark(id) {
   if (bookmarks.includes(id)) {
     bookmarks = bookmarks.filter(b => b !== id); if (btn) btn.classList.remove('active'); showToast('좋아요 목록에서 삭제되었습니다.');
   } else {
-    bookmarks.push(id); if (btn) btn.classList.add('active'); showToast('좋아요 목록에 추가되었습니다!');
+    bookmarks.push(id); libMark('likes', id); if (btn) btn.classList.add('active'); showToast('좋아요 목록에 추가되었습니다!');
   }
   localStorage.setItem('bookmarkedQuotes', JSON.stringify(bookmarks));
   syncDock(id);
@@ -4563,10 +4634,10 @@ function renderComments() {
   document.getElementById('commentList').innerHTML = list.length === 0
     ? `<div class="comment-empty">💬<br>아직 댓글이 없어요.<br><b>첫 번째 생각을 남겨보세요!</b></div>`
     : tops.map(c => {
-        /* v11.113: 답글은 접어 두고 '답글 N'을 눌러야 펼쳐짐 */
-        const n = kids[c.id] ? kids[c.id].length : 0, open = n && openReplies.has(c.id);
-        const head = c.gone ? `<div class="comment-item comment-gone">삭제된 댓글이에요${n ? `<div class="comment-actions">${replyToggleHTML(c.id, n)}</div>` : ''}</div>` : commentItemHTML(c, false, n);
-        return head + (open ? `<div class="reply-list">${kids[c.id].map(r => commentItemHTML(r, true)).join('')}${c.gone ? '' : `<button type="button" class="reply-write" onclick="startReply('${c.id}')">✏️ 답글 쓰기</button>`}</div>` : '');
+        /* v11.201: 댓글창 '이어지는 실' — 답글은 접지 않고 원래 댓글 바로 아래에, 세로 실선으로 이어 줌 */
+        const n = kids[c.id] ? kids[c.id].length : 0;
+        const head = c.gone ? `<div class="comment-item comment-gone">삭제된 댓글이에요</div>` : commentItemHTML(c, false, 0);
+        return `<div class="c-thread ${n ? 'has-kids' : ''}">` + head + (n ? `<div class="reply-list">${kids[c.id].map(r => commentItemHTML(r, true)).join('')}</div>` : '') + `</div>`;
       }).join('') + (commentHasMore ? `<button type="button" class="load-more" id="commentMore" onclick="loadMoreComments()">${commentSort === 'likes' ? '댓글 더 보기' : '이전 댓글 더 보기'}</button>` : '');
   if (focusReplyOf) {   // 알림으로 들어오면 그 댓글로 이동
     const el = document.getElementById(`ci-${focusReplyOf}`); focusReplyOf = null;
@@ -5710,7 +5781,7 @@ function closeModal() {
   document.getElementById('infoModal').classList.remove('compact', 'mood'); document.getElementById('modalBackdrop').classList.remove('show'); document.getElementById('infoModal').classList.remove('show'); document.getElementById('searchInput').style.display = 'none'; }
 function prepModal(title, withSearch = false) {
   closeSettingsPanel();   // 설정의 바로가기에서 열면 설정 패널은 닫고 목록을 띄움
-  document.getElementById('infoModal').classList.remove('lib-mode');
+  document.getElementById('infoModal').classList.remove('lib-mode', 'shelf-mode');
   document.getElementById('searchInput').style.display = withSearch ? 'block' : 'none';
   document.getElementById('categoryTabs').style.display = withSearch ? 'flex' : 'none';
   document.getElementById('modalTitle').innerText = title;
@@ -5788,7 +5859,14 @@ let libraryTab = 'likes';
 /* ===== v11.51: 메모 — 글귀마다 일기처럼 적어 두기 (이 기기에 저장) ===== */
 const MEMO_MAX = 1000;
 let memos = {}; try { memos = JSON.parse(localStorage.getItem('memos') || '{}') || {}; } catch (e) { memos = {}; }
-const memoOf = id => memos[id] && memos[id].text ? memos[id] : null;
+const memoOf = id => memos[id] && (memos[id].text || memos[id].feel) ? memos[id] : null;   // v11.201: 감상만 골라도 메모
+/* v11.201: 메모 = 일기장 — 큰 날짜 + 감상 하나 고르기 + 줄 노트 */
+const MEMO_FEEL = [{ k: 'like', e: '💛', t: '와닿아요' }, { k: 'think', e: '🤔', t: '생각해 볼게요' }, { k: 'do', e: '✊', t: '실천할게요' }];
+const feelOf = k => MEMO_FEEL.find(f => f.k === k);
+function pickFeel(k) {
+  triggerHaptic();
+  document.querySelectorAll('.memo-feel button').forEach(b => { const on = b.dataset.k === k && !b.classList.contains('on'); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+}
 const saveMemos = () => { try { localStorage.setItem('memos', JSON.stringify(memos)); } catch (e) { showToast('저장 공간이 부족해요'); } };
 const WEEK = ['일', '월', '화', '수', '목', '금', '토'];
 const memoDay = t => { const d = new Date(t); return `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일 ${WEEK[d.getDay()]}요일`; };
@@ -5802,9 +5880,10 @@ function openMemo(id, from = '') {
   document.getElementById('categoryTabs').style.display = 'none';
   document.getElementById('modalContent').innerHTML = `
     <div class="memo-wrap">
-      ${from === 'library' ? `<button type="button" class="memo-back" onclick="openLibraryModal('memos')">‹ 메모 목록으로</button>` : ''}
-      <div class="memo-quote">${escapeHTML(flat(q.text))}<small>- ${escapeHTML(q.author)} -</small></div>
-      <div class="memo-date">${memoDay(m ? m.created : Date.now())}${m && m.at !== m.created ? `<span>${fmtDate(m.at)} 고침</span>` : ''}</div>
+      ${from === 'library' ? `<button type="button" class="memo-back" onclick="openLibraryModal(libraryTab)">‹ 책장으로</button>` : ''}
+      <div class="memo-day">${(d => `<b>${d.getMonth() + 1}월 ${d.getDate()}일</b> ${WEEK[d.getDay()]}요일`)(new Date(m ? m.created : Date.now()))}${m && m.at !== m.created ? `<span>${fmtDate(m.at)} 고침</span>` : ''}</div>
+      <div class="memo-feel" role="group" aria-label="이 명언, 어떠셨어요?">${MEMO_FEEL.map(f => `<button type="button" data-k="${f.k}" class="${m && m.feel === f.k ? 'on' : ''}" aria-pressed="${!!(m && m.feel === f.k)}" onclick="pickFeel('${f.k}')">${f.e} ${f.t}</button>`).join('')}</div>
+      <div class="memo-quote">“${escapeHTML(flat(q.text))}”<small>— ${escapeHTML(q.author)}</small></div>
       <textarea id="memoInput" class="memo-paper" maxlength="${MEMO_MAX}" placeholder="이 명언을 읽고 떠오른 생각이나&#10;오늘 하루를 적어 보세요.">${m ? escapeHTML(m.text) : ''}</textarea>
       <div class="memo-actions">
         ${m ? `<button type="button" class="memo-del" id="memoDel" onclick="deleteMemo(${id})">지우기</button>` : ''}
@@ -5816,12 +5895,14 @@ function openMemo(id, from = '') {
 }
 function saveMemo(id) {
   const text = (document.getElementById('memoInput').value || '').trim().slice(0, MEMO_MAX);
-  if (!text) { showToast('메모를 적어 주세요'); return; }
+  const onFeel = document.querySelector('.memo-feel button.on'), feel = onFeel ? onFeel.dataset.k : '';
+  if (!text && !feel) { showToast('감상을 고르거나 메모를 적어 주세요'); return; }
   triggerHaptic();
   const now = Date.now(), old = memos[id];
   memos[id] = { text, created: old && old.created ? old.created : now, at: now };
+  if (feel) memos[id].feel = feel;
   saveMemos(); refreshMemoBtn(id);
-  if (memoFrom === 'library') { openLibraryModal('memos'); } else { closeModal(); }
+  if (memoFrom === 'library') { openLibraryModal(libraryTab); } else { closeModal(); }
   showToast('메모를 저장했어요');
 }
 /* v11.70: 지우기 → 메모창 가운데에 '메모를 삭제할까요?' (예 / 아니오) */
@@ -5841,46 +5922,83 @@ function deleteMemo(id) {
 function closeMemoConfirm() { const c = document.getElementById('memoConfirm'); if (c) c.remove(); }
 function confirmDeleteMemo(id) {
   triggerHaptic(); delete memos[id]; saveMemos(); refreshMemoBtn(id);
-  if (memoFrom === 'library') openLibraryModal('memos'); else closeModal();
+  if (memoFrom === 'library') openLibraryModal(libraryTab); else closeModal();
   showToast('메모를 지웠어요');
 }
 function refreshMemoBtn(id) { const b = document.getElementById(`btn-memo-${id}`); if (b) b.classList.toggle('has-memo', !!memoOf(id)); syncDock(id); }
 const MEMO_ICON = '<svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg>';
 const HEART_OUTLINE = '<svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>';
 const LINK_ICON = '<svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>';
+/* v11.201: 내 보관함 = 책장 — 위에 좋아요·공유·메모 숫자 카드(누르면 그 칸), 아래 책장에 명언이 책처럼 꽂힘.
+   책 등에는 명언이 두 줄로 세로로 적히고, 색은 주제마다. 책을 누르면 펼쳐 보기(보러 가기·빼기·메모) */
+let libAt = {}; try { libAt = JSON.parse(localStorage.getItem('libAt') || '{}') || {}; } catch (e) { libAt = {}; }
+function libMark(kind, id) { try { (libAt[kind] = libAt[kind] || {})[id] = Date.now(); localStorage.setItem('libAt', JSON.stringify(libAt)); } catch (e) { logErr('libMark', e); } }
+const BOOK_COLOR = { '마음': '#3b3f6b', '위로': '#5f7f4e', '용기': '#a8662f', '희망': '#3f7a7b', '관계': '#4f7088', '사랑': '#a5505f', '시간': '#5e4f75', '성장': '#6b4a32', '지혜': '#9a4029', '일상': '#a87a38' };
+function libLists() {
+  const memoIds = Object.keys(memos).map(Number).filter(id => memoOf(id) && getQuote(id)).sort((a, b) => memos[b].at - memos[a].at);
+  const at = (k, id) => (libAt[k] && libAt[k][id]) || 0;
+  const likes = bookmarks.filter(id => getQuote(id)).sort((a, b) => at('likes', b) - at('likes', a) || bookmarks.indexOf(b) - bookmarks.indexOf(a));
+  const shared = sharedQuotes.filter(id => getQuote(id)).sort((a, b) => at('shared', b) - at('shared', a) || sharedQuotes.indexOf(b) - sharedQuotes.indexOf(a));
+  return { likes, shared, memos: memoIds };
+}
+function libMonthCount(L) {
+  const now = new Date(), y = now.getFullYear(), mo = now.getMonth();
+  const inMonth = t => { if (!t) return false; const d = new Date(t); return d.getFullYear() === y && d.getMonth() === mo; };
+  const set = new Set();
+  L.likes.forEach(id => { if (inMonth(libAt.likes && libAt.likes[id])) set.add(id); });
+  L.shared.forEach(id => { if (inMonth(libAt.shared && libAt.shared[id])) set.add(id); });
+  L.memos.forEach(id => { if (inMonth(memos[id].created) || inMonth(memos[id].at)) set.add(id); });
+  return { month: set.size, all: new Set([...L.likes, ...L.shared, ...L.memos]).size };
+}
+function bookHTML(id, tab) {
+  const q = getQuote(id); if (!q) return '';
+  const len = flat(q.text).length, h = Math.round(128 + Math.min(1, len / 90) * 40 + (id % 3) * 5);
+  const m = tab === 'memos' ? memos[id] : null, f = m && m.feel ? feelOf(m.feel) : null;
+  return `<button type="button" class="lib-book" style="--bc:${BOOK_COLOR[toAppCat(q.cat)] || '#6b4a32'};--bh:${h}px" onclick="openBook(${id},'${tab}')" aria-label="${escapeHTML(flat(q.text))} — ${escapeHTML(q.author)}"><span class="lb-t">${escapeHTML(flat(q.text))}</span><span class="lb-f">${f ? f.e : '#' + escapeHTML(toAppCat(q.cat))}</span></button>`;
+}
 function openLibraryModal(tab = libraryTab) {
   triggerHaptic();
   libraryTab = tab;
   prepModal('내 보관함');
-  document.getElementById('infoModal').classList.add('lib-mode');   // v11.161: 묶음 카드 모양
+  document.getElementById('infoModal').classList.add('lib-mode', 'shelf-mode');
   const tabs = document.getElementById('categoryTabs');
-  tabs.style.display = 'grid';
-  tabs.classList.add('split-tabs', 'three');
-  const memoIds = Object.keys(memos).map(Number).filter(id => memoOf(id) && getQuote(id)).sort((a, b) => memos[b].at - memos[a].at);
-  tabs.innerHTML = `
-    <div class="cat-tab ${tab === 'likes' ? 'active' : ''}" onclick="openLibraryModal('likes')">${HEART_OUTLINE} 좋아요 ${bookmarks.length}</div>
-    <div class="cat-tab ${tab === 'shared' ? 'active' : ''}" onclick="openLibraryModal('shared')">${LINK_ICON} 공유 ${sharedQuotes.length}</div>
-    <div class="cat-tab ${tab === 'memos' ? 'active' : ''}" onclick="openLibraryModal('memos')">${MEMO_ICON} 메모 ${memoIds.length}</div>`;
-  if (tab === 'memos') {
-    document.getElementById('modalContent').innerHTML = memoIds.length === 0
-      ? emptyItem(`아직 적어 둔 메모가 없어요.<br><small style="margin-top:8px;line-height:1.6;">명언 화면의 ${MEMO_ICON.replace('tab-ico', 'inline-ico')} 버튼을 눌러<br>일기처럼 적어 보세요</small>`)
-      : memoIds.map(id => { const q = getQuote(id), m = memos[id]; return `
-        <div class='modal-list-item memo-item' onclick="openMemo(${id}, 'library')">
-          <div class="memo-item-q">${escapeHTML(q.text).split('\n').map(keepTail).join('<br>')}<small>- ${escapeHTML(q.author)} -</small></div>
-          <div class="memo-item-note">${escapeHTML(m.text)}</div>
-          <div class="memo-item-date">${memoDay(m.at)}</div>
-        </div>`; }).join('');
-    showModalElement(); return;
-  }
-  const isLikes = tab === 'likes';
-  const ids = isLikes ? bookmarks : sharedQuotes;
-  const list = baseQuotes.filter(q => ids.includes(q.id));
-  const remover = isLikes ? 'removeBookmark' : 'removeShared';
-  document.getElementById('modalContent').innerHTML = list.length === 0
-    ? emptyItem(isLikes ? '아직 좋아요 누른 문장이 없어요.<br><small style="margin-top:8px;line-height:1.6;">명언 카드의 하트를 누르거나<br>화면을 두 번 톡톡 눌러 보세요</small>'
-                       : `아직 공유한 한 줄이 없어요.<br><small style="margin-top:8px;line-height:1.6;">${LINK_ICON.replace('tab-ico', 'inline-ico')} 버튼으로 소중한 사람에게<br>공유해보세요</small>`)
-    : list.map(q => listItem(q, `<div class="list-right-actions"><button type="button" class="remove-btn" title="삭제" onclick="${remover}(event, ${q.id})">✕</button></div>`)).join('');
+  tabs.classList.remove('split-tabs', 'three'); tabs.style.display = 'none'; tabs.innerHTML = '';
+  const L = libLists(), C = libMonthCount(L), ids = L[tab] || [];
+  const card = (k, n, label) => `<button type="button" class="lib-stat ${tab === k ? 'on' : ''}" aria-pressed="${tab === k}" onclick="openLibraryModal('${k}')"><b>${n}</b><span>${label}</span></button>`;
+  const msg = C.month ? `이번 달 <b>${C.month}개</b>의 명언을 간직했어요 📚` : C.all ? `지금까지 <b>${C.all}개</b>의 명언을 간직했어요 📚` : '마음에 드는 명언을 하나씩 간직해 보세요 📚';
+  const empty = {
+    likes: emptyItem('아직 좋아요 누른 문장이 없어요.<br><small style="margin-top:8px;line-height:1.6;">명언 카드의 하트를 누르거나<br>화면을 두 번 톡톡 눌러 보세요</small>'),
+    shared: emptyItem(`아직 공유한 한 줄이 없어요.<br><small style="margin-top:8px;line-height:1.6;">${LINK_ICON.replace('tab-ico', 'inline-ico')} 버튼으로 소중한 사람에게<br>공유해보세요</small>`),
+    memos: emptyItem(`아직 적어 둔 메모가 없어요.<br><small style="margin-top:8px;line-height:1.6;">명언 화면의 ${MEMO_ICON.replace('tab-ico', 'inline-ico')} 버튼을 눌러<br>일기처럼 적어 보세요</small>`)
+  }[tab];
+  document.getElementById('modalContent').innerHTML = `
+    <div class="lib-stats">${card('likes', L.likes.length, '좋아요')}${card('shared', L.shared.length, '공유')}${card('memos', L.memos.length, '메모')}</div>
+    <div class="lib-msg">${msg}</div>
+    ${ids.length ? `<div class="lib-shelf">${ids.map(id => bookHTML(id, tab)).join('')}</div><div class="lib-hint">책을 누르면 명언이 펼쳐져요</div>` : empty}`;
   showModalElement();
+}
+/* 책 펼쳐 보기 */
+function openBook(id, tab) {
+  triggerHaptic();
+  const q = getQuote(id); if (!q) return;
+  const m = memoOf(id), f = m && m.feel ? feelOf(m.feel) : null, bc = BOOK_COLOR[toAppCat(q.cat)] || '#6b4a32';
+  const rm = tab === 'likes' ? `<button type="button" class="bo-sub" onclick="removeBookmark(event, ${id})">좋아요 취소</button>`
+    : tab === 'shared' ? `<button type="button" class="bo-sub" onclick="removeShared(event, ${id})">공유 기록 지우기</button>` : '';
+  document.getElementById('modalContent').innerHTML = `
+    <div class="book-open">
+      <button type="button" class="memo-back book-back" onclick="openLibraryModal(libraryTab)">‹ 책장으로</button>
+      <div class="bo-page" style="--bc:${bc}">
+        <div class="bo-cat">#${escapeHTML(toAppCat(q.cat))}</div>
+        <div class="bo-q">${escapeHTML(q.text).split('\n').map(keepTail).join('<br>')}</div>
+        <div class="bo-a">— ${escapeHTML(q.author)}</div>
+        ${m ? `<div class="bo-memo">${f ? `<span class="memo-item-feel">${f.e} ${f.t}</span>` : ''}${m.text ? `<div>${escapeHTML(m.text).replace(/\n/g, '<br>')}</div>` : ''}<small>${memoDay(m.at)}</small></div>` : ''}
+      </div>
+      <button type="button" class="bo-go" onclick="scrollToQuote(${id})">이 명언 보러 가기</button>
+      <div class="bo-row">
+        <button type="button" class="bo-sub" onclick="openMemo(${id}, 'library')">${m ? '메모 보기·고치기' : '메모 쓰기'}</button>
+        ${rm}
+      </div>
+    </div>`;
 }
 
 /* ===== v7.2: 검색 — 처음엔 명언 목록 없이 검색창만, 입력하면 결과 표시 ===== */
@@ -5907,16 +6025,51 @@ function handleSearchInput() {
 }
 function renderSearchResults(keyword) {
   const box = document.getElementById('modalContent');
-  if (!keyword) {
-    box.innerHTML = `
-      <div class="search-empty">
-        <div class="search-empty-title">이런 단어로 찾아보세요</div>
-        <div class="search-chips">${SEARCH_SUGGEST.map(w => `<span class="search-chip" onclick="searchFor('${w}')">${w}</span>`).join('')}</div>
-      </div>`;
-    return;
-  }
+  if (!keyword) { renderSearchHome(); return; }
   const f = baseQuotes.filter(q => (q.text + ' ' + q.author + ' ' + q.cat + ' ' + (q.tone || '') + ' ' + (q.src || '') + ' ' + (q.guide || '')).toLowerCase().includes(keyword));
   box.innerHTML = f.length === 0 ? emptyItem('검색 결과가 없습니다.') : `<div class="search-count">${f.length}개의 문장</div>` + f.map(x => listItem(x)).join('');
+}
+/* v11.201: 검색 = 단어 · 작가 · 주제 세 칸. 작가는 가나다순(첫 자음으로 좁히기), 누르면 그 작가의 명언만 */
+let searchTab = 'author', searchInitial = '';
+const authorName = a => String(a || '').replace(/\s*\([^)]*\)/g, '').trim() || '작자 미상';
+function initialOf(name) {
+  const c = name.charCodeAt(0);
+  if (c >= 0xAC00 && c <= 0xD7A3) return 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'[Math.floor((c - 0xAC00) / 588)].replace('ㄲ', 'ㄱ').replace('ㄸ', 'ㄷ').replace('ㅃ', 'ㅂ').replace('ㅆ', 'ㅅ').replace('ㅉ', 'ㅈ');
+  return 'A';
+}
+function authorList() {
+  const m = new Map();
+  baseQuotes.forEach(q => { const n = authorName(q.author); m.set(n, (m.get(n) || 0) + 1); });
+  return [...m.entries()].map(([name, n]) => ({ name, n, ini: initialOf(name) })).sort((a, b) => a.name.localeCompare(b.name, 'ko'));
+}
+function setSearchTab(t) { triggerHaptic(); searchTab = t; searchInitial = ''; renderSearchHome(); }
+function setSearchInitial(c) { triggerHaptic(); searchInitial = searchInitial === c ? '' : c; renderSearchHome(); }
+function renderSearchHome() {
+  const box = document.getElementById('modalContent');
+  const tabs = `<div class="s-tabs" role="tablist">${[['word', '단어'], ['author', '작가'], ['topic', '주제']].map(([k, l]) => `<button type="button" role="tab" aria-selected="${searchTab === k}" class="${searchTab === k ? 'on' : ''}" onclick="setSearchTab('${k}')">${l}</button>`).join('')}</div>`;
+  let body = '';
+  if (searchTab === 'word') {
+    body = `<div class="search-empty"><div class="search-empty-title">이런 단어로 찾아보세요</div><div class="search-chips">${SEARCH_SUGGEST.map(w => `<span class="search-chip" onclick="searchFor('${w}')">${w}</span>`).join('')}</div></div>`;
+  } else if (searchTab === 'author') {
+    const all = authorList(), have = new Set(all.map(a => a.ini));
+    const list = searchInitial ? all.filter(a => a.ini === searchInitial) : all;
+    body = `<div class="s-index">${'ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎ'.split('').concat(have.has('A') ? ['A'] : []).map(c => `<button type="button" class="${searchInitial === c ? 'on' : ''}" ${have.has(c) ? '' : 'disabled'} onclick="setSearchInitial('${c}')">${c}</button>`).join('')}</div>
+      <div class="s-authors">${list.map(a => `<button type="button" class="s-author" onclick="openAuthor('${escapeHTML(a.name).replace(/'/g, '&#39;')}')"><span class="s-ini">${escapeHTML(a.name.charAt(0))}</span><b>${escapeHTML(a.name)}</b><span class="s-cnt">${a.n}</span></button>`).join('')}</div>`;
+  } else {
+    const cnt = {}; baseQuotes.forEach(q => { const c = toAppCat(q.cat); cnt[c] = (cnt[c] || 0) + 1; });
+    body = `<div class="s-topics">${CATEGORIES.filter(c => cnt[c]).map(c => `<button type="button" class="s-topic" onclick="openTopic('${c}')"><span class="s-dot" style="background:${BOOK_COLOR[c] || '#6b4a32'}"></span><b>${c}</b><span class="s-cnt">${cnt[c]}</span></button>`).join('')}</div>`;
+  }
+  box.innerHTML = tabs + body;
+}
+function openAuthor(name) {
+  triggerHaptic();
+  const f = baseQuotes.filter(q => authorName(q.author) === name);
+  document.getElementById('modalContent').innerHTML = `<button type="button" class="memo-back s-back" onclick="renderSearchHome()">‹ 작가 목록</button><div class="s-head">${escapeHTML(name)} <small>명언 ${f.length}개</small></div>` + f.map(x => listItem(x)).join('');
+}
+function openTopic(c) {
+  triggerHaptic();
+  const f = baseQuotes.filter(q => toAppCat(q.cat) === c);
+  document.getElementById('modalContent').innerHTML = `<button type="button" class="memo-back s-back" onclick="renderSearchHome()">‹ 주제 목록</button><div class="s-head">#${escapeHTML(c)} <small>명언 ${f.length}개</small></div>` + f.map(x => listItem(x)).join('');
 }
 const emailReady = () => !!CONTACT_EMAIL && !CONTACT_EMAIL.includes('TODO');
 function openContactModal() {
@@ -6600,6 +6753,7 @@ async function copyQuote(id) {
 }
 function recordShared(id) {
   if (!sharedQuotes.includes(id)) { sharedQuotes.push(id); localStorage.setItem('sharedQuotes', JSON.stringify(sharedQuotes)); }
+  libMark('shared', id);
 }
 
 /* ---------- 사진 복사: 배경 + 문장만 담은 PNG (버튼·아이콘 없음) ---------- */
@@ -7525,7 +7679,7 @@ if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App
     }
     if (document.getElementById('catPicker')) closeCatPicker();
     else if (document.getElementById('memoConfirm')) closeMemoConfirm();
-    else if (document.getElementById('infoModal').classList.contains('show')) { if (document.querySelector('#modalContent .memo-back')) openLibraryModal('memos'); else closeModal(); }
+    else if (document.getElementById('infoModal').classList.contains('show')) { if (document.querySelector('#modalContent .s-back')) renderSearchHome(); else if (document.querySelector('#modalContent .book-back, #modalContent .memo-back')) openLibraryModal(libraryTab); else closeModal(); }
     else if (document.getElementById('commentSheet').classList.contains('open')) closeComments();
     else if (document.getElementById('bpCompose')) closeBoardCompose();
     else if (document.getElementById('boardPage').classList.contains('open')) closeBoard();
