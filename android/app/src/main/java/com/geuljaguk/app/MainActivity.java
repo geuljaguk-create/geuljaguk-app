@@ -8,6 +8,7 @@ import com.kakao.sdk.common.KakaoSdk;
 public class MainActivity extends BridgeActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
+        registerPlugin(GjGallery.class);   // v11.199: 사진 저장(갤러리)
         super.onCreate(savedInstanceState);
         KakaoSdk.init(this, getString(R.string.kakao_app_key));   // 카카오 로그인
     }

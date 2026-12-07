@@ -2022,7 +2022,7 @@ button,[role="button"],[role="tab"],.modal-list-item,.act-item,.avatar-opt{trans
 <script>
 /* ===== v11.175: 오류 기록 — 그냥 넘기던 오류를 이 기기에 최근 30개까지 남김 (같은 오류는 횟수만 늘림)
    설정 → 문의사항에서 '오류 기록'을 복사·이메일로 보낼 수 있음. 서버로는 보내지 않음(사용자가 직접 보낼 때만) ===== */
-const ERR_KEY = 'errLog', ERR_MAX = 30, APP_BUILD = 'v11.198';
+const ERR_KEY = 'errLog', ERR_MAX = 30, APP_BUILD = 'v11.199';
 let errLogMem = null, errSaveTimer = null;
 function errLogAll() {
   if (!errLogMem) { try { const a = JSON.parse(localStorage.getItem(ERR_KEY) || '[]'); errLogMem = Array.isArray(a) ? a : []; } catch (_) { errLogMem = []; } }
@@ -6535,6 +6535,7 @@ function openShareModal(id) {
     <div class="share-list">
       <button type="button" class="share-option-btn" onclick="shareSystem(${id})">📤 공유하기</button>
       <button type="button" class="share-option-btn" onclick="copyQuoteImage(${id})">🖼️ 사진 복사</button>
+      <button type="button" class="share-option-btn" onclick="saveQuoteImage(${id})">💾 사진 저장</button>
     </div>`;
   showModalElement();
 }
@@ -6778,6 +6779,33 @@ async function copyQuoteImage(id) {
       closeModal(); showToast('복사가 안 되는 기기라 사진으로 저장했어요.');
     }
   } catch (e) { showLoading(false); if (e && e.name !== 'AbortError') showToast('사진을 만들지 못했어요.'); }
+}
+
+/* v11.199: 사진 저장 — 안드로이드 10 이상은 갤러리 '글자국' 앨범에 바로 저장(GjGallery, 권한 필요 없음).
+   안드로이드 9 이하·예전 앱은 공유 창을 열어 '갤러리에 저장'을 고르게, 웹은 파일로 내려받기 */
+async function saveQuoteImage(id) {
+  triggerHaptic();
+  const q = getQuote(id); if (!q) return;
+  showLoading(true);
+  try {
+    const blob = await makeQuotePNG(q);
+    const P = isNativeApp() && window.Capacitor && window.Capacitor.Plugins;
+    if (P) {
+      if (P.GjGallery) {
+        try {
+          await P.GjGallery.save({ data: await blobToB64(blob), name: `글자국-${q.id}-${Date.now()}.png` });
+          showLoading(false); closeModal(); showToast('사진을 갤러리에 저장했어요 🖼️'); return;
+        } catch (e) { if (!/OLD/.test(String((e && (e.code || e.message)) || ''))) logErr('saveImage', e); }
+      }
+      if (await shareQuoteImageNative(q, blob).catch(e => { logErr('saveImageShare', e); return false; })) {
+        showLoading(false); closeModal(); showToast("공유 창에서 '갤러리에 저장'을 골라 주세요."); return;
+      }
+      throw new Error('no save');
+    }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `글자국-${q.id}.png`;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    showLoading(false); closeModal(); showToast('사진을 저장했어요 🖼️');
+  } catch (e) { showLoading(false); if (!/cancel/i.test(e && e.message || '')) { logErr('saveImage', e); showToast('사진을 저장하지 못했어요.'); } }
 }
 
 /* ---------- 받은 사람 화면: 링크로 연 웹에서는 한 장만 보여주고 나머지는 앱 설치 안내 ---------- */
