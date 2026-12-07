@@ -11,7 +11,7 @@ with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page(viewport={'width': 360, 'height': 640}); errs = []
     pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.route('**/images.unsplash.com/**', lambda r: r.abort())
-    pg.goto(F); pg.evaluate("localStorage.setItem('coachDone2','1');localStorage.setItem('bookmarkedQuotes','[3057,3011]');localStorage.setItem('sharedQuotes','[3057]')"); pg.reload(); pg.wait_for_timeout(2500)
+    pg.goto(F); pg.evaluate("localStorage.setItem('coachDone2','1');localStorage.setItem('bookmarkedQuotes','[3057,2025]');localStorage.setItem('sharedQuotes','[3057]')"); pg.reload(); pg.wait_for_timeout(2500)
     pg.evaluate("document.getElementById('intro').classList.add('gone')")
     ok(pg.locator('#bufferScreen .bf-ink i').count() == 3, '버퍼링: 잉크 세 방울')
     pg.evaluate("openMemo(3057)"); pg.wait_for_timeout(400)
