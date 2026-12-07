@@ -60,7 +60,7 @@ async def main():
         await step('알림 시간 지우기', "await removeNotiTime('09:30')", "return !notiTimes.includes('09:30')")
         await step('알림 켜기(웹)', "toggleNotification()", "return true", 900)
         await step('이용 팁', "closeSettingsPanel(); openTipsModal()", "return document.getElementById('infoModal').textContent.includes('명언 제작소')")
-        await step('공유 창', f"closeModal(); openShareModal({q})", "return document.body.innerText.includes('공유 및 복사')")
+        await step('공유 창', f"closeModal(); openShareModal({q})", "return !!document.querySelector('#sharePrev') && document.querySelectorAll('.share-pick').length===3")
         await step('글 복사', f"await copyQuote({q})", "return window.__t.join().includes('복사')", 900)
         await step('댓글 열기', f"closeModal(); openComments({q})", "return !!document.getElementById('commentInput')")
         await step('댓글 쓰기', "document.getElementById('commentInput').value='좋은 글이에요'; await submitComment()", "return document.getElementById('commentSheet').innerText.includes('좋은 글이에요')", 900)
