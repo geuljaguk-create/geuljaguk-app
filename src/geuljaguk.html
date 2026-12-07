@@ -5960,9 +5960,15 @@ function openLibraryModal(tab = libraryTab) {
   document.getElementById('infoModal').classList.add('lib-mode', 'shelf-mode');
   const tabs = document.getElementById('categoryTabs');
   tabs.classList.remove('split-tabs', 'three'); tabs.style.display = 'none'; tabs.innerHTML = '';
-  const L = libLists(), C = libMonthCount(L), ids = L[tab] || [];
+  const L = libLists(), ids = L[tab] || [];
   const card = (k, n, label) => `<button type="button" class="lib-stat ${tab === k ? 'on' : ''}" aria-pressed="${tab === k}" onclick="openLibraryModal('${k}')"><b>${n}</b><span>${label}</span></button>`;
-  const msg = C.month ? `이번 달 <b>${C.month}개</b>의 명언을 간직했어요 📚` : C.all ? `지금까지 <b>${C.all}개</b>의 명언을 간직했어요 📚` : '마음에 드는 명언을 하나씩 간직해 보세요 📚';
+  /* v11.201(댓글): 칸마다 문구 — 좋아요 '간직했어요', 공유 '공유했어요', 메모 '메모를 작성했어요' */
+  const n = ids.length;
+  const msg = {
+    likes: n ? `<b>${n}개</b>의 명언을 간직했어요. 📚` : '마음에 드는 명언을 간직해 보세요. 📚',
+    shared: n ? `<b>${n}개</b>의 명언을 공유했어요. 💌` : '좋은 명언을 나눠 보세요. 💌',
+    memos: n ? `<b>${n}개</b>의 명언에 메모를 작성했어요. ✏️` : '명언을 읽고 메모를 남겨 보세요. ✏️'
+  }[tab];
   const empty = {
     likes: emptyItem('아직 좋아요 누른 문장이 없어요.<br><small style="margin-top:8px;line-height:1.6;">명언 카드의 하트를 누르거나<br>화면을 두 번 톡톡 눌러 보세요</small>'),
     shared: emptyItem(`아직 공유한 한 줄이 없어요.<br><small style="margin-top:8px;line-height:1.6;">${LINK_ICON.replace('tab-ico', 'inline-ico')} 버튼으로 소중한 사람에게<br>공유해보세요</small>`),
