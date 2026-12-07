@@ -740,15 +740,41 @@ body.kb-open .modal.show{top:calc(var(--vvt,0px) + var(--vvh,100vh) / 2);max-hei
 .memo-day{display:flex;align-items:baseline;gap:6px;font-family:'Gowun Batang',serif;font-size:.95rem;color:#6b4a32;padding:0 2px}
 .memo-day b{font-size:1.55rem;color:#2a211b;font-weight:700}
 .memo-day span{margin-left:auto;font-family:SUIT,sans-serif;font-size:.72rem;color:#a69f99}
-.memo-feel{display:flex;gap:6px;flex-wrap:wrap}
-#infoModal .memo-wrap .memo-paper{min-height:150px;height:28vh;max-height:260px}   /* v11.201: 날짜·감상이 늘어 줄 노트는 조금 낮게 */
-.memo-feel button{height:38px;padding:0 11px;border-radius:19px;border:1.5px solid #e3d8cb;background:#fff;color:#3b322b;font-family:inherit;font-size:.86rem;font-weight:500;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.memo-feel{display:flex;gap:5px;flex-wrap:nowrap}   /* v11.201: 휴대폰에서도 감상 세 개를 한 줄로 */
+#infoModal .memo-wrap .memo-paper{min-height:150px;height:28vh;max-height:260px}
+@media (max-height:700px){#infoModal .memo-wrap .memo-paper{min-height:112px;height:20vh}#infoModal .memo-wrap{gap:10px}.memo-day b{font-size:1.35rem}}   /* v11.201: 날짜·감상이 늘어 줄 노트는 조금 낮게 */
+.memo-feel button{flex:1 1 auto;min-width:0;white-space:nowrap;letter-spacing:-.03em;height:38px;padding:0 6px;border-radius:19px;border:1.5px solid #e3d8cb;background:#fff;color:#3b322b;font-family:inherit;font-size:clamp(.66rem,3.3vw,.86rem);font-weight:500;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .memo-feel button.on{border-color:#6b4a32;background:#f6ede2;font-weight:700;box-shadow:inset 0 0 0 .5px #6b4a32}
 .memo-feel button:active{transform:scale(.97)}
 #infoModal .memo-wrap .memo-quote{background:transparent!important;border-left:3px solid #c9b8a8!important;border-radius:0!important;padding:3px 0 3px 11px;font-size:.84rem;color:#6b625a}
 #infoModal .memo-wrap .memo-quote small{font-size:.72rem}
 #infoModal .memo-wrap .memo-quote{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+/* v11.202: 메모 창 — 명언과 내 메모만 담백하게 (줄 노트·큰 날짜 없앰) */
+#infoModal .memo-wrap .memo-quote{background:#f7f3ee!important;border-left:none!important;border-radius:12px!important;padding:12px 14px;font-family:'Gowun Batang',serif!important;font-size:.95rem;line-height:1.65;color:#3b322b;-webkit-line-clamp:5}
+#infoModal .memo-wrap .memo-quote small{display:block;margin-top:6px;font-family:SUIT,sans-serif;font-size:.76rem;color:#8b827b}
+#infoModal .memo-wrap .memo-paper.memo-plain{background-image:none!important;background-color:#fff!important;border:1.5px solid #e3d8cb;border-radius:12px;padding:12px 14px!important;font-family:'Gowun Batang',serif;font-size:1rem;line-height:1.75;min-height:170px;height:30vh;max-height:280px}
+#infoModal .memo-wrap .memo-paper.memo-plain:focus{border-color:#6b4a32}
+@media (max-height:700px){#infoModal .memo-wrap .memo-paper.memo-plain{min-height:120px;height:24vh}}
+/* v11.202: 보관함 책 — 누르면 살짝 꺼내지는 눌림 효과 뒤 바로 그 명언으로 */
+.lib-book:active,.lib-book.pulled{transform:translateY(-10px) scale(1.04);filter:brightness(1.08);box-shadow:inset -4px 0 0 rgba(0,0,0,.16),inset 3px 0 0 rgba(255,255,255,.12),0 10px 14px rgba(42,33,27,.28)}
+.lib-book{transition:transform .14s ease,box-shadow .14s ease,filter .14s ease}
+/* v11.202: 보관함 메모 칸 — 담백한 목록 */
+.lib-memos{display:flex;flex-direction:column;gap:10px}
+.lm-card{background:#fff;border:1px solid #ece3d6;border-radius:14px;padding:14px 16px 10px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.lm-card{transition:transform .12s,box-shadow .12s}
+.lm-card:active{background:#faf6f0;transform:scale(.985);box-shadow:inset 0 0 0 1px #d8cbbd}
+.lm-q{font-family:'Gowun Batang',serif;font-size:.86rem;line-height:1.6;color:#6b625a;border-left:3px solid #d8cbbd;padding-left:10px;word-break:keep-all}
+.lm-q small{display:block;font-family:SUIT,sans-serif;font-size:.72rem;color:#a69f99;margin-top:2px}
+.lm-t{font-family:'Gowun Batang',serif;font-size:1rem;line-height:1.7;color:#2a211b;margin-top:10px;word-break:keep-all}
+.lm-f{display:flex;align-items:center;justify-content:space-between;margin-top:8px;font-size:.74rem;color:#a69f99}
+.lm-f button{border:none;background:#f2ede6;color:#6b4a32;font-family:inherit;font-size:.78rem;font-weight:700;border-radius:12px;padding:5px 12px;cursor:pointer}
 /* v11.201: 내 보관함 책장 */
+/* v11.201(댓글): 보관함 창을 더 길게, 숫자 카드는 위에 두고 책장만 위아래로 스크롤 */
+#infoModal.shelf-mode{display:flex;flex-direction:column;height:88vh;height:88dvh;max-height:88dvh;overflow:hidden}
+#infoModal.shelf-mode #modalContent{flex:1;min-height:0;display:flex;flex-direction:column}
+#infoModal.shelf-mode .lib-scroll{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;margin:0 -6px;padding:0 6px 6px}
+#infoModal.shelf-mode .book-open{overflow-y:auto;min-height:0;flex:1}
+
 .lib-stats{display:flex;gap:8px}
 .lib-stat{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 0 10px;border-radius:16px;background:#fff;border:1.5px solid #e3d8cb;font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .lib-stat b{font-size:1.6rem;line-height:1.15;color:#6b4a32;font-weight:800}
@@ -760,7 +786,7 @@ body.kb-open .modal.show{top:calc(var(--vvt,0px) + var(--vvh,100vh) / 2);max-hei
 .lib-shelf{display:grid;grid-template-columns:repeat(auto-fill,58px);justify-content:center;column-gap:6px;grid-auto-rows:206px;padding:0 4px;background:repeating-linear-gradient(to bottom,transparent 0 184px,#8a6a4f 184px 194px,rgba(0,0,0,.07) 194px 197px,transparent 197px 206px)}
 .lib-book{align-self:start;margin-top:calc(184px - var(--bh));width:58px;height:var(--bh);border:none;border-radius:4px 4px 1px 1px;background:var(--bc);color:#fff;padding:10px 7px 6px;display:flex;flex-direction:column;align-items:center;cursor:pointer;font-family:inherit;box-shadow:inset -4px 0 0 rgba(0,0,0,.16),inset 3px 0 0 rgba(255,255,255,.12);-webkit-tap-highlight-color:transparent;transition:transform .15s}
 .lib-book:active{transform:translateY(-6px)}
-.lb-t{flex:1;min-height:0;width:42px;overflow:hidden;writing-mode:vertical-rl;font-family:'Gowun Batang',serif;font-size:.8rem;line-height:1.6;letter-spacing:.06em;white-space:normal;word-break:keep-all;text-align:start}
+.lb-t{flex:1;min-height:0;width:42px;overflow:hidden;writing-mode:vertical-lr;font-family:'Gowun Batang',serif;font-size:.8rem;line-height:1.6;letter-spacing:.06em;white-space:normal;word-break:keep-all;text-align:start}
 .lb-f{font-size:.62rem;opacity:.85;margin-top:5px;white-space:nowrap}
 .lib-hint{text-align:center;font-size:.78rem;color:#9a8f86;margin:4px 0 6px}
 .book-open{display:flex;flex-direction:column;gap:12px}
@@ -2115,7 +2141,7 @@ button,[role="button"],[role="tab"],.modal-list-item,.act-item,.avatar-opt{trans
 <script>
 /* ===== v11.175: 오류 기록 — 그냥 넘기던 오류를 이 기기에 최근 30개까지 남김 (같은 오류는 횟수만 늘림)
    설정 → 문의사항에서 '오류 기록'을 복사·이메일로 보낼 수 있음. 서버로는 보내지 않음(사용자가 직접 보낼 때만) ===== */
-const ERR_KEY = 'errLog', ERR_MAX = 30, APP_BUILD = 'v11.201';
+const ERR_KEY = 'errLog', ERR_MAX = 30, APP_BUILD = 'v11.202';
 let errLogMem = null, errSaveTimer = null;
 function errLogAll() {
   if (!errLogMem) { try { const a = JSON.parse(localStorage.getItem(ERR_KEY) || '[]'); errLogMem = Array.isArray(a) ? a : []; } catch (_) { errLogMem = []; } }
@@ -5859,9 +5885,9 @@ let libraryTab = 'likes';
 /* ===== v11.51: 메모 — 글귀마다 일기처럼 적어 두기 (이 기기에 저장) ===== */
 const MEMO_MAX = 1000;
 let memos = {}; try { memos = JSON.parse(localStorage.getItem('memos') || '{}') || {}; } catch (e) { memos = {}; }
-const memoOf = id => memos[id] && (memos[id].text || memos[id].feel) ? memos[id] : null;   // v11.201: 감상만 골라도 메모
-/* v11.201: 메모 = 일기장 — 큰 날짜 + 감상 하나 고르기 + 줄 노트 */
-const MEMO_FEEL = [{ k: 'like', e: '💛', t: '와닿아요' }, { k: 'think', e: '🤔', t: '생각해 볼게요' }, { k: 'do', e: '✊', t: '실천할게요' }];
+const memoOf = id => memos[id] && memos[id].text ? memos[id] : null;   // v11.202: 감상 단추를 없애 다시 글이 있어야 메모
+/* v11.201: 메모 = 일기장 — 큰 날짜 + 줄 노트 (v11.202: 감상 단추 없앰, 아래 MEMO_FEEL·pickFeel은 예전 메모 표시용으로만 남김) */
+const MEMO_FEEL = [{ k: 'like', t: '와닿아요' }, { k: 'think', t: '생각해 볼게요' }, { k: 'do', t: '실천할게요' }];   // v11.202: 이모티콘 없이 글자만
 const feelOf = k => MEMO_FEEL.find(f => f.k === k);
 function pickFeel(k) {
   triggerHaptic();
@@ -5880,27 +5906,22 @@ function openMemo(id, from = '') {
   document.getElementById('categoryTabs').style.display = 'none';
   document.getElementById('modalContent').innerHTML = `
     <div class="memo-wrap">
-      ${from === 'library' ? `<button type="button" class="memo-back" onclick="openLibraryModal(libraryTab)">‹ 책장으로</button>` : ''}
-      <div class="memo-day">${(d => `<b>${d.getMonth() + 1}월 ${d.getDate()}일</b> ${WEEK[d.getDay()]}요일`)(new Date(m ? m.created : Date.now()))}${m && m.at !== m.created ? `<span>${fmtDate(m.at)} 고침</span>` : ''}</div>
-      <div class="memo-feel" role="group" aria-label="이 명언, 어떠셨어요?">${MEMO_FEEL.map(f => `<button type="button" data-k="${f.k}" class="${m && m.feel === f.k ? 'on' : ''}" aria-pressed="${!!(m && m.feel === f.k)}" onclick="pickFeel('${f.k}')">${f.e} ${f.t}</button>`).join('')}</div>
-      <div class="memo-quote">“${escapeHTML(flat(q.text))}”<small>— ${escapeHTML(q.author)}</small></div>
-      <textarea id="memoInput" class="memo-paper" maxlength="${MEMO_MAX}" placeholder="이 명언을 읽고 떠오른 생각이나&#10;오늘 하루를 적어 보세요.">${m ? escapeHTML(m.text) : ''}</textarea>
+      ${from === 'library' ? `<button type="button" class="memo-back" onclick="openLibraryModal(libraryTab)">‹ ${libraryTab === 'memos' ? '메모 목록으로' : '책장으로'}</button>` : ''}
+      <div class="memo-quote">${escapeHTML(flat(q.text))}<small>— ${escapeHTML(q.author)}</small></div>
+      <textarea id="memoInput" class="memo-paper memo-plain" maxlength="${MEMO_MAX}" placeholder="이 명언을 읽고 떠오른 생각을 적어 보세요.">${m ? escapeHTML(m.text) : ''}</textarea>
       <div class="memo-actions">
         ${m ? `<button type="button" class="memo-del" id="memoDel" onclick="deleteMemo(${id})">지우기</button>` : ''}
         <button type="button" class="memo-save" onclick="saveMemo(${id})">저장하기</button>
       </div>
-      ${from === 'library' ? `<button type="button" class="memo-go" onclick="scrollToQuote(${id})">이 명언 보러 가기</button>` : ''}
     </div>`;
   showModalElement();
 }
 function saveMemo(id) {
   const text = (document.getElementById('memoInput').value || '').trim().slice(0, MEMO_MAX);
-  const onFeel = document.querySelector('.memo-feel button.on'), feel = onFeel ? onFeel.dataset.k : '';
-  if (!text && !feel) { showToast('감상을 고르거나 메모를 적어 주세요'); return; }
+  if (!text) { showToast('메모를 적어 주세요'); return; }
   triggerHaptic();
   const now = Date.now(), old = memos[id];
   memos[id] = { text, created: old && old.created ? old.created : now, at: now };
-  if (feel) memos[id].feel = feel;
   saveMemos(); refreshMemoBtn(id);
   if (memoFrom === 'library') { openLibraryModal(libraryTab); } else { closeModal(); }
   showToast('메모를 저장했어요');
@@ -5953,8 +5974,8 @@ function libMonthCount(L) {
 function bookHTML(id, tab) {
   const q = getQuote(id); if (!q) return '';
   const len = flat(q.text).length, h = Math.round(128 + Math.min(1, len / 90) * 40 + (id % 3) * 5);
-  const m = tab === 'memos' ? memos[id] : null, f = m && m.feel ? feelOf(m.feel) : null;
-  return `<button type="button" class="lib-book" style="--bc:${BOOK_COLOR[toAppCat(q.cat)] || '#6b4a32'};--bh:${h}px" onclick="openBook(${id},'${tab}')" aria-label="${escapeHTML(flat(q.text))} — ${escapeHTML(q.author)}"><span class="lb-t">${escapeHTML(flat(q.text))}</span><span class="lb-f">${f ? f.e : '#' + escapeHTML(toAppCat(q.cat))}</span></button>`;
+  /* v11.202: 누르면 펼쳐 보기 창 없이 바로 그 명언 화면으로 */
+  return `<button type="button" class="lib-book" style="--bc:${BOOK_COLOR[toAppCat(q.cat)] || '#6b4a32'};--bh:${h}px" onclick="pressBook(this, ${id})" aria-label="${escapeHTML(flat(q.text))} — ${escapeHTML(q.author)}"><span class="lb-t">${escapeHTML(flat(q.text))}</span><span class="lb-f">#${escapeHTML(toAppCat(q.cat))}</span></button>`;
 }
 function openLibraryModal(tab = libraryTab) {
   triggerHaptic();
@@ -5963,9 +5984,15 @@ function openLibraryModal(tab = libraryTab) {
   document.getElementById('infoModal').classList.add('lib-mode', 'shelf-mode');
   const tabs = document.getElementById('categoryTabs');
   tabs.classList.remove('split-tabs', 'three'); tabs.style.display = 'none'; tabs.innerHTML = '';
-  const L = libLists(), C = libMonthCount(L), ids = L[tab] || [];
+  const L = libLists(), ids = L[tab] || [];
   const card = (k, n, label) => `<button type="button" class="lib-stat ${tab === k ? 'on' : ''}" aria-pressed="${tab === k}" onclick="openLibraryModal('${k}')"><b>${n}</b><span>${label}</span></button>`;
-  const msg = C.month ? `이번 달 <b>${C.month}개</b>의 명언을 간직했어요 📚` : C.all ? `지금까지 <b>${C.all}개</b>의 명언을 간직했어요 📚` : '마음에 드는 명언을 하나씩 간직해 보세요 📚';
+  /* v11.201(댓글): 칸마다 문구 — 좋아요 '간직했어요', 공유 '공유했어요', 메모 '메모를 작성했어요' */
+  const n = ids.length;
+  const msg = {
+    likes: n ? `<b>${n}개</b>의 명언을 간직했어요. 📚` : '마음에 드는 명언을 간직해 보세요. 📚',
+    shared: n ? `<b>${n}개</b>의 명언을 공유했어요. 💌` : '좋은 명언을 나눠 보세요. 💌',
+    memos: n ? `<b>${n}개</b>의 명언에 메모를 작성했어요. ✏️` : '명언을 읽고 메모를 남겨 보세요. ✏️'
+  }[tab];
   const empty = {
     likes: emptyItem('아직 좋아요 누른 문장이 없어요.<br><small style="margin-top:8px;line-height:1.6;">명언 카드의 하트를 누르거나<br>화면을 두 번 톡톡 눌러 보세요</small>'),
     shared: emptyItem(`아직 공유한 한 줄이 없어요.<br><small style="margin-top:8px;line-height:1.6;">${LINK_ICON.replace('tab-ico', 'inline-ico')} 버튼으로 소중한 사람에게<br>공유해보세요</small>`),
@@ -5974,10 +6001,22 @@ function openLibraryModal(tab = libraryTab) {
   document.getElementById('modalContent').innerHTML = `
     <div class="lib-stats">${card('likes', L.likes.length, '좋아요')}${card('shared', L.shared.length, '공유')}${card('memos', L.memos.length, '메모')}</div>
     <div class="lib-msg">${msg}</div>
-    ${ids.length ? `<div class="lib-shelf">${ids.map(id => bookHTML(id, tab)).join('')}</div><div class="lib-hint">책을 누르면 명언이 펼쳐져요</div>` : empty}`;
+    ${!ids.length ? empty : tab === 'memos'
+      ? `<div class="lib-scroll lib-memos">${ids.map(memoCardHTML).join('')}</div>`
+      : `<div class="lib-scroll"><div class="lib-shelf">${ids.map(id => bookHTML(id, tab)).join('')}</div><div class="lib-hint">책을 누르면 그 명언으로 가요</div></div>`}`;
   showModalElement();
 }
-/* 책 펼쳐 보기 */
+function pressBook(el, id) { triggerHaptic(); el.classList.add('pulled'); setTimeout(() => scrollToQuote(id), 170); }   // v11.202: 눌리는 느낌
+/* v11.202: 메모 칸 — 명언과 내가 쓴 메모만 담백하게 (누르면 그 명언으로, '고치기'는 메모 창) */
+function memoCardHTML(id) {
+  const q = getQuote(id), m = memos[id]; if (!q || !m) return '';
+  return `<div class="lm-card" role="button" tabindex="0" onclick="scrollToQuote(${id})">
+    <div class="lm-q">${escapeHTML(flat(q.text))}<small>— ${escapeHTML(q.author)}</small></div>
+    ${m.text ? `<div class="lm-t">${escapeHTML(m.text).replace(/\n/g, '<br>')}</div>` : ''}
+    <div class="lm-f"><span>${memoDay(m.at)}</span><button type="button" onclick="event.stopPropagation(); openMemo(${id}, 'library')">고치기</button></div>
+  </div>`;
+}
+/* 책 펼쳐 보기 (v11.202부터 안 씀 — 책을 누르면 바로 명언으로) */
 function openBook(id, tab) {
   triggerHaptic();
   const q = getQuote(id); if (!q) return;
@@ -5991,9 +6030,9 @@ function openBook(id, tab) {
         <div class="bo-cat">#${escapeHTML(toAppCat(q.cat))}</div>
         <div class="bo-q">${escapeHTML(q.text).split('\n').map(keepTail).join('<br>')}</div>
         <div class="bo-a">— ${escapeHTML(q.author)}</div>
-        ${m ? `<div class="bo-memo">${f ? `<span class="memo-item-feel">${f.e} ${f.t}</span>` : ''}${m.text ? `<div>${escapeHTML(m.text).replace(/\n/g, '<br>')}</div>` : ''}<small>${memoDay(m.at)}</small></div>` : ''}
+        ${m ? `<div class="bo-memo">${f ? `<span class="memo-item-feel">${f.t}</span>` : ''}${m.text ? `<div>${escapeHTML(m.text).replace(/\n/g, '<br>')}</div>` : ''}<small>${memoDay(m.at)}</small></div>` : ''}
       </div>
-      <button type="button" class="bo-go" onclick="scrollToQuote(${id})">이 명언 보러 가기</button>
+      <button type="button" class="bo-go" onclick="scrollToQuote(${id})">보러 가기</button>
       <div class="bo-row">
         <button type="button" class="bo-sub" onclick="openMemo(${id}, 'library')">${m ? '메모 보기·고치기' : '메모 쓰기'}</button>
         ${rm}
