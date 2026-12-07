@@ -741,6 +741,12 @@ body.kb-open .modal.show{top:calc(var(--vvt,0px) + var(--vvh,100vh) / 2);max-hei
 #infoModal .memo-wrap .memo-quote small{font-size:.72rem}
 #infoModal .memo-wrap .memo-quote{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 /* v11.201: 내 보관함 책장 */
+/* v11.201(댓글): 보관함 창을 더 길게, 숫자 카드는 위에 두고 책장만 위아래로 스크롤 */
+#infoModal.shelf-mode{display:flex;flex-direction:column;height:88vh;height:88dvh;max-height:88dvh;overflow:hidden}
+#infoModal.shelf-mode #modalContent{flex:1;min-height:0;display:flex;flex-direction:column}
+#infoModal.shelf-mode .lib-scroll{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;margin:0 -6px;padding:0 6px 6px}
+#infoModal.shelf-mode .book-open{overflow-y:auto;min-height:0;flex:1}
+
 .lib-stats{display:flex;gap:8px}
 .lib-stat{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 0 10px;border-radius:16px;background:#fff;border:1.5px solid #e3d8cb;font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .lib-stat b{font-size:1.6rem;line-height:1.15;color:#6b4a32;font-weight:800}
@@ -5965,7 +5971,7 @@ function openLibraryModal(tab = libraryTab) {
   document.getElementById('modalContent').innerHTML = `
     <div class="lib-stats">${card('likes', L.likes.length, '좋아요')}${card('shared', L.shared.length, '공유')}${card('memos', L.memos.length, '메모')}</div>
     <div class="lib-msg">${msg}</div>
-    ${ids.length ? `<div class="lib-shelf">${ids.map(id => bookHTML(id, tab)).join('')}</div><div class="lib-hint">책을 누르면 명언이 펼쳐져요</div>` : empty}`;
+    ${ids.length ? `<div class="lib-scroll"><div class="lib-shelf">${ids.map(id => bookHTML(id, tab)).join('')}</div><div class="lib-hint">책을 누르면 명언이 펼쳐져요</div></div>` : empty}`;
   showModalElement();
 }
 /* 책 펼쳐 보기 */
