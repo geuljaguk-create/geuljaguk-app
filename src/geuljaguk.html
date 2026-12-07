@@ -2132,7 +2132,7 @@ button,[role="button"],[role="tab"],.modal-list-item,.act-item,.avatar-opt{trans
 <script>
 /* ===== v11.175: 오류 기록 — 그냥 넘기던 오류를 이 기기에 최근 30개까지 남김 (같은 오류는 횟수만 늘림)
    설정 → 문의사항에서 '오류 기록'을 복사·이메일로 보낼 수 있음. 서버로는 보내지 않음(사용자가 직접 보낼 때만) ===== */
-const ERR_KEY = 'errLog', ERR_MAX = 30, APP_BUILD = 'v11.204';
+const ERR_KEY = 'errLog', ERR_MAX = 30, APP_BUILD = 'v11.205';
 let errLogMem = null, errSaveTimer = null;
 function errLogAll() {
   if (!errLogMem) { try { const a = JSON.parse(localStorage.getItem(ERR_KEY) || '[]'); errLogMem = Array.isArray(a) ? a : []; } catch (_) { errLogMem = []; } }
@@ -5846,26 +5846,26 @@ function openTipsModal() {
   triggerHaptic(); prepModal("이용 팁");
   /* v11.11: 처음 쓰는 분도 알아보기 쉽게, 한 항목에 한두 줄 */
   document.getElementById('modalContent').innerHTML = `
-    <!-- v11.157: 이용 팁 다듬기 — 읽기·간직하기·함께 나누기·꾸미기와 편의 네 묶음, 한 항목 두세 줄 -->
+    <!-- v11.157: 이용 팁 다듬기 — 읽기·간직하기·함께 나누기·꾸미기와 편의 네 묶음 · v11.205: 지금 화면에 맞게 다시 다듬음(검색 단어·작가·주제, 보관함 책장, 사진 저장, 꾹 눌러 신고·차단), 줄바꿈은 뜻 단위로 -->
     <div class="tip-list">
       ${appIntroHTML()}
       <div class="tip-sec">읽기</div>
       <div class="tip-item"><span class="tip-ic">📖</span><div><div class="tip-t">명언 넘기기</div><div class="tip-d">화면을 위로 밀면<br>다음 명언이 나와요.</div></div></div>
-      <div class="tip-item"><span class="tip-ic">🏷️</span><div><div class="tip-t">주제별로 보기</div><div class="tip-d">왼쪽 위 <b>#주제</b> 버튼을 누르면<br>사랑·위로처럼 원하는 주제의<br>명언만 모아 볼 수 있어요.</div></div></div>
-      <div class="tip-item"><span class="tip-ic">💡</span><div><div class="tip-t">오늘의 한 걸음</div><div class="tip-d">명언 오른쪽 아래 💡를 누르면<br>오늘 해 볼 작은 실천을 알려 줘요.</div></div></div>
-      <div class="tip-item"><span class="tip-ic">🔍</span><div><div class="tip-t">검색</div><div class="tip-d">홈 화면의 <b>검색</b>에서<br>낱말이나 작가 이름으로<br>명언을 찾을 수 있어요.</div></div></div>
+      <div class="tip-item"><span class="tip-ic">🏷️</span><div><div class="tip-t">주제별로 보기</div><div class="tip-d">위쪽 <b>#주제</b> 단추를 누르면<br>위로·사랑처럼 원하는 주제만<br>골라 볼 수 있어요.</div></div></div>
+      <div class="tip-item"><span class="tip-ic">💡</span><div><div class="tip-t">오늘의 한 걸음</div><div class="tip-d">명언 상자 안의 전구를 누르면<br>오늘 해 볼 작은 실천을<br>알려 드려요.</div></div></div>
+      <div class="tip-item"><span class="tip-ic">🔍</span><div><div class="tip-t">명언 찾기</div><div class="tip-d">홈 화면의 <b>검색</b>에서<br>단어·작가·주제로<br>명언을 찾을 수 있어요.</div></div></div>
       <div class="tip-sec">간직하기</div>
-      <div class="tip-item"><span class="tip-ic">🤍</span><div><div class="tip-t">좋아요</div><div class="tip-d">하트를 누르거나<br>화면을 두 번 톡톡 두드리면<br><b>내 보관함</b>에 담겨요.</div></div></div>
-      <div class="tip-item"><span class="tip-ic">✏️</span><div><div class="tip-t">메모</div><div class="tip-d">왼쪽 아래 연필을 누르면<br>명언을 읽고 든 생각이나<br>일기를 적어 둘 수 있어요.<br><small>메모는 나만 볼 수 있어요.</small></div></div></div>
-      <div class="tip-item"><span class="tip-ic">🔗</span><div><div class="tip-t">공유하기</div><div class="tip-d">왼쪽 아래 공유 버튼으로<br>가족·친구에게 보내거나<br>사진으로 저장할 수 있어요.</div></div></div>
+      <div class="tip-item"><span class="tip-ic">🤍</span><div><div class="tip-t">좋아요</div><div class="tip-d">하트를 누르거나<br>화면을 두 번 톡톡 두드리면<br><b>내 보관함</b> 책장에 꽂혀요.</div></div></div>
+      <div class="tip-item"><span class="tip-ic">✏️</span><div><div class="tip-t">메모</div><div class="tip-d">연필 단추를 누르면<br>명언을 읽고 든 생각을<br>적어 둘 수 있어요.<br><small>메모는 나만 볼 수 있어요.</small></div></div></div>
+      <div class="tip-item"><span class="tip-ic">🔗</span><div><div class="tip-t">공유하기</div><div class="tip-d">고리 모양 단추를 누르면<br>가족·친구에게 링크나 사진으로<br>보낼 수 있어요.<br>휴대폰에 사진으로 저장도 돼요.</div></div></div>
       <div class="tip-sec">함께 나누기</div>
-      <div class="tip-item"><span class="tip-ic">💬</span><div><div class="tip-t">댓글</div><div class="tip-d">명언마다 생각을 남길 수 있어요.<br>마음에 드는 댓글은<br>두 번 눌러 공감하고,<br>불편한 댓글은<br>길게 눌러 신고해 주세요.<br><small>신고된 댓글은 운영자가 확인한 뒤 삭제해요.</small></div></div></div>
-      <div class="tip-item"><span class="tip-ic">📋</span><div><div class="tip-t">명언 제작소</div><div class="tip-d">홈 화면의 <b>명언 제작소</b>에서<br>나만의 명언을<br>하루에 한 번 올릴 수 있어요.<br><small>홈 화면에 게시된 공감 1위는 매일 밤 12시에 초기화됩니다.</small></div></div></div>
+      <div class="tip-item"><span class="tip-ic">💬</span><div><div class="tip-t">댓글</div><div class="tip-d">명언마다 생각을 남기고<br>다른 분들의 생각도 읽어 보세요.<br>마음에 드는 댓글은<br>두 번 톡톡 눌러 공감해요.<br><small>불편한 댓글은 꾹 눌러<br>신고하거나 차단할 수 있어요.</small></div></div></div>
+      <div class="tip-item"><span class="tip-ic">📋</span><div><div class="tip-t">명언 제작소</div><div class="tip-d">홈 화면의 <b>명언 제작소</b>에서<br>나만의 명언을<br>하루에 한 번 올릴 수 있어요.<br><small>공감을 가장 많이 받은 명언은<br>홈 화면에 소개되고,<br>매일 밤 12시에 새로 뽑혀요.</small></div></div></div>
       <div class="tip-sec">꾸미기와 편의</div>
-      <div class="tip-item"><span class="tip-ic">🎨</span><div><div class="tip-t">글씨·배경 바꾸기</div><div class="tip-d">명언 화면 오른쪽 위 <svg class="tip-inline-ic" viewBox="0 0 24 24" aria-label="네모 두 개 아이콘"><rect x="3" y="4" width="13" height="13" rx="2.5"></rect><rect x="12" y="11" width="9" height="9" rx="2"></rect></svg> 버튼으로<br>배경과 글씨체, 글씨 크기를 바꿔요.</div></div></div>
-      <div class="tip-item"><span class="tip-ic">🔔</span><div><div class="tip-t">알림</div><div class="tip-d"><b>설정 → 알림 설정</b>에서<br>원하는 시간에 명언을 받아 보세요.</div></div></div>
-      <div class="tip-item"><span class="tip-ic">📱</span><div><div class="tip-t">위젯</div><div class="tip-d">휴대폰 바탕화면을 길게 누르고<br><b>위젯</b>에서 글자국을 고르면<br>앱을 열지 않아도<br>바탕화면에서 명언을 볼 수 있어요.<br><b>한 걸음 도장</b> 위젯에서는 실천한 날<br>'했어요'를 눌러 도장을 찍어요.</div></div></div>
-      <div class="tip-item"><span class="tip-ic">🔄</span><div><div class="tip-t">새로고침 · 홈</div><div class="tip-d">홈 화면을 아래로 당기면<br>새로고침돼요.<br>집 모양 버튼을 누르면<br>홈으로 돌아와요.</div></div></div>
+      <div class="tip-item"><span class="tip-ic">🎨</span><div><div class="tip-t">글씨·배경 바꾸기</div><div class="tip-d">명언 화면 오른쪽 위 <svg class="tip-inline-ic" viewBox="0 0 24 24" aria-label="네모 두 개 아이콘"><rect x="3" y="4" width="13" height="13" rx="2.5"></rect><rect x="12" y="11" width="9" height="9" rx="2"></rect></svg> 단추에서<br>배경과 글씨체, 글씨 크기를<br>바꿀 수 있어요.</div></div></div>
+      <div class="tip-item"><span class="tip-ic">🔔</span><div><div class="tip-t">알림</div><div class="tip-d"><b>설정 → 알림 설정</b>에서<br>시간을 고르면<br>그 시간에 명언이 찾아와요.</div></div></div>
+      <div class="tip-item"><span class="tip-ic">📱</span><div><div class="tip-t">위젯</div><div class="tip-d">바탕화면 빈 곳을 길게 누르고<br><b>위젯 → 글자국</b>을 고르면<br>앱을 열지 않아도<br>명언을 볼 수 있어요.<br><small>'한 걸음 도장' 위젯에서는<br>실천한 날 '했어요'를 눌러<br>도장을 찍어요.</small></div></div></div>
+      <div class="tip-item"><span class="tip-ic">🏠</span><div><div class="tip-t">홈으로 · 새로고침</div><div class="tip-d">집 모양 단추를 누르면<br>홈 화면으로 돌아와요.<br>홈 화면을 아래로 당기면<br>새로고침돼요.</div></div></div>
     </div>`;
   showModalElement();
 }
