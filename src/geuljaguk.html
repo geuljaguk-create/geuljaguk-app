@@ -2132,7 +2132,7 @@ button,[role="button"],[role="tab"],.modal-list-item,.act-item,.avatar-opt{trans
 <script>
 /* ===== v11.175: 오류 기록 — 그냥 넘기던 오류를 이 기기에 최근 30개까지 남김 (같은 오류는 횟수만 늘림)
    설정 → 문의사항에서 '오류 기록'을 복사·이메일로 보낼 수 있음. 서버로는 보내지 않음(사용자가 직접 보낼 때만) ===== */
-const ERR_KEY = 'errLog', ERR_MAX = 30, APP_BUILD = 'v11.202';
+const ERR_KEY = 'errLog', ERR_MAX = 30, APP_BUILD = 'v11.203';
 let errLogMem = null, errSaveTimer = null;
 function errLogAll() {
   if (!errLogMem) { try { const a = JSON.parse(localStorage.getItem(ERR_KEY) || '[]'); errLogMem = Array.isArray(a) ? a : []; } catch (_) { errLogMem = []; } }
@@ -5998,13 +5998,13 @@ function openLibraryModal(tab = libraryTab) {
   showModalElement();
 }
 function pressBook(el, id) { triggerHaptic(); el.classList.add('pulled'); setTimeout(() => scrollToQuote(id), 170); }   // v11.202: 눌리는 느낌
-/* v11.202: 메모 칸 — 명언과 내가 쓴 메모만 담백하게 (누르면 그 명언으로, '고치기'는 메모 창) */
+/* v11.202: 메모 칸 — 명언과 내가 쓴 메모만 담백하게 (누르면 그 명언으로 — 고치기는 그 명언 화면의 메모 단추로, v11.203에서 '고치기' 단추 없앰) */
 function memoCardHTML(id) {
   const q = getQuote(id), m = memos[id]; if (!q || !m) return '';
   return `<div class="lm-card" role="button" tabindex="0" onclick="scrollToQuote(${id})">
     <div class="lm-q">${escapeHTML(flat(q.text))}<small>— ${escapeHTML(q.author)}</small></div>
     ${m.text ? `<div class="lm-t">${escapeHTML(m.text).replace(/\n/g, '<br>')}</div>` : ''}
-    <div class="lm-f"><span>${memoDay(m.at)}</span><button type="button" onclick="event.stopPropagation(); openMemo(${id}, 'library')">고치기</button></div>
+    <div class="lm-f"><span>${memoDay(m.at)}</span></div>
   </div>`;
 }
 /* 책 펼쳐 보기 (v11.202부터 안 씀 — 책을 누르면 바로 명언으로) */
