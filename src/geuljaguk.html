@@ -1522,6 +1522,15 @@ body.share-view .quote-box.has-guide{padding-bottom:32px!important}
 .ai-name{font-family:'GJ Pen','Gowun Batang',serif;font-size:1.9rem;color:#2a211b;margin-top:8px}
 .ai-line{font-family:'Gowun Batang',serif;font-size:.92rem;color:#4b423b;margin-top:2px}
 .ai-desc{font-size:.9rem;line-height:1.7;color:#5f564e;margin:10px 0 0;word-break:keep-all}
+/* v11.210: 소개 세 줄 카드 (읽고·간직하고·나누는 곳) */
+.ai-rows{display:flex;flex-direction:column;gap:9px;margin:18px 0 4px;text-align:left}
+.ai-row{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:16px;background:#f7f2ea;border:1px solid #eadfce}
+.ai-ric{flex:none;width:40px;height:40px;border-radius:12px;background:linear-gradient(160deg,#8a6446,#6b4a32);display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(107,74,50,.28)}
+.ai-ric svg{width:22px;height:22px;fill:none;stroke:#fbf3e6;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ai-ric svg .ai-fill{fill:#fbf3e6;stroke:none}
+.app-intro .ai-row b{display:block;font-size:1rem;color:#2a211b!important;font-weight:800;line-height:1.3}
+.ai-row small{display:block;font-size:.84rem;color:#7a6e64;margin-top:2px;line-height:1.35;word-break:keep-all}
+.app-intro .ai-desc{margin-top:14px}
 #homeHeader .book-icon{cursor:pointer}
 .ai-tips{margin-top:4px}
 /* 버튼 안내: 하얀 상자 없이 화살표 + 글씨 */
@@ -2142,7 +2151,7 @@ button,[role="button"],[role="tab"],.modal-list-item,.act-item,.avatar-opt{trans
 <script>
 /* ===== v11.175: 오류 기록 — 그냥 넘기던 오류를 이 기기에 최근 30개까지 남김 (같은 오류는 횟수만 늘림)
    설정 → 문의사항에서 '오류 기록'을 복사·이메일로 보낼 수 있음. 서버로는 보내지 않음(사용자가 직접 보낼 때만) ===== */
-const ERR_KEY = 'errLog', ERR_MAX = 30, APP_BUILD = 'v11.209';
+const ERR_KEY = 'errLog', ERR_MAX = 30, APP_BUILD = 'v11.210';
 let errLogMem = null, errSaveTimer = null;
 function errLogAll() {
   if (!errLogMem) { try { const a = JSON.parse(localStorage.getItem(ERR_KEY) || '[]'); errLogMem = Array.isArray(a) ? a : []; } catch (_) { errLogMem = []; } }
@@ -5848,12 +5857,17 @@ async function openNoticeModal() {
   await syncNotices(true); draw();
   if (noticeCache[0]) localStorage.setItem('noticeSeenAt', String(noticeCache[0].at || 0));
 }
-/* v11.208: 소개 문구 '발자국' → '하루' · v11.103: 글자국 소개 (이용 팁 맨 위 · 홈 화면 아이콘을 누르면 단독으로) */
+/* v11.210: 읽고·간직하고·나누는 곳 세 줄 카드 · v11.208: 소개 문구 '발자국' → '하루' · v11.103: 글자국 소개 (이용 팁 맨 위 · 홈 화면 아이콘을 누르면 단독으로) */
 function appIntroHTML() {
   const ic = (document.querySelector('#homeHeader .book-icon') || {}).src || '';
   return `<div class="app-intro"><img class="ai-icon" src="${ic}" alt=""><div class="ai-name">글자국</div>
     <div class="ai-line">글 한 줄, 마음 한 걸음</div>
-    <p class="ai-desc">읽고, 간직하고, 나누는 곳.<br>오늘의 한 줄이 당신의 하루가 돼요.</p></div>`;
+    <div class="ai-rows">   <!-- v11.210: 읽고 · 간직하고 · 나누는 곳 세 줄 카드 -->
+      <div class="ai-row"><span class="ai-ric"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10.3 5.3 7.9 4.8 4 5v13c3.9-.2 6.3.3 8 1.5 1.7-1.2 4.1-1.7 8-1.5V5c-3.9-.2-6.3.3-8 1.5z"/><path d="M12 6.5v13"/><path d="M6.6 9h2.8M6.6 12h2.8M14.6 9h2.8M14.6 12h2.8"/></svg></span><div><b>읽고</b><small>매일 새로운 명언 한 줄</small></div></div>
+      <div class="ai-row"><span class="ai-ric"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h10a1 1 0 0 1 1 1v16l-6-4-6 4v-16a1 1 0 0 1 1-1z"/><path class="ai-fill" d="M12 7.2l1.05 2.15 2.35.33-1.7 1.66.4 2.34L12 12.57l-2.1 1.11.4-2.34-1.7-1.66 2.35-.33z"/></svg></span><div><b>간직하고</b><small>마음에 남는 글은 보관함에</small></div></div>
+      <div class="ai-row"><span class="ai-ric"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/><path class="ai-fill" d="M12 18.2l-2.3-2.1a1.35 1.35 0 0 1 1.9-1.9l.4.4.4-.4a1.35 1.35 0 0 1 1.9 1.9z"/></svg></span><div><b>나누는 곳</b><small>좋은 글은 가족·친구와 함께</small></div></div>
+    </div>
+    <p class="ai-desc">오늘의 한 줄이 당신의 하루가 돼요.</p></div>`;
 }
 /* v11.110: 웹페이지는 휴대폰 브라우저로 열기 */
 function openExternal(url) { triggerHaptic(); try { window.open(url, '_blank'); } catch (e) { location.href = url; } }
