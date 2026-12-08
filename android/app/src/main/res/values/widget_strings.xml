@@ -8,6 +8,6 @@
     <string name="w_quote_desc">매일 바뀌는 명언을 보여줘요.</string>
     <string name="w_step">한 걸음 도장 찍기</string>
     <string name="w_step_desc">오늘의 한 걸음을 해내면 도장을 찍어요.</string>
-    <string name="w_sky">시간 따라 바뀌는 하늘</string>
+    <string name="w_sky">하늘 시계</string>   <!-- v11.207: 위젯 목록이 이름 가나다순이라 새 위젯이 맨 아래 오게(지금의 → 하늘 → 한 걸음) -->
     <string name="w_sky_desc">큰 시계와 시간대별 한 줄, 하늘이 시간 따라 바뀌어요.</string>
 </resources>

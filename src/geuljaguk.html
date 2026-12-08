@@ -763,7 +763,8 @@ body.kb-open .modal.show{top:calc(var(--vvt,0px) + var(--vvh,100vh) / 2);max-hei
 .lm-f button{border:none;background:#f2ede6;color:#6b4a32;font-family:inherit;font-size:.78rem;font-weight:700;border-radius:12px;padding:5px 12px;cursor:pointer}
 /* v11.201: 내 보관함 책장 */
 /* v11.201(댓글): 보관함 창을 더 길게, 숫자 카드는 위에 두고 책장만 위아래로 스크롤 */
-#infoModal.shelf-mode{display:flex;flex-direction:column;height:88vh;height:88dvh;max-height:88dvh;overflow:hidden}
+#infoModal.shelf-mode{flex-direction:column;height:88vh;height:88dvh;max-height:88dvh;overflow:hidden}
+#infoModal.shelf-mode.show{display:flex}   /* v11.207: 닫힌 뒤에도 보관함이 보이지 않게 화면을 덮던 오류 — 열렸을 때만 flex */
 #infoModal.shelf-mode #modalContent{flex:1;min-height:0;display:flex;flex-direction:column}
 #infoModal.shelf-mode .lib-scroll{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;margin:0 -6px;padding:0 6px 6px}
 
@@ -2132,7 +2133,7 @@ button,[role="button"],[role="tab"],.modal-list-item,.act-item,.avatar-opt{trans
 <script>
 /* ===== v11.175: 오류 기록 — 그냥 넘기던 오류를 이 기기에 최근 30개까지 남김 (같은 오류는 횟수만 늘림)
    설정 → 문의사항에서 '오류 기록'을 복사·이메일로 보낼 수 있음. 서버로는 보내지 않음(사용자가 직접 보낼 때만) ===== */
-const ERR_KEY = 'errLog', ERR_MAX = 30, APP_BUILD = 'v11.206';
+const ERR_KEY = 'errLog', ERR_MAX = 30, APP_BUILD = 'v11.207';
 let errLogMem = null, errSaveTimer = null;
 function errLogAll() {
   if (!errLogMem) { try { const a = JSON.parse(localStorage.getItem(ERR_KEY) || '[]'); errLogMem = Array.isArray(a) ? a : []; } catch (_) { errLogMem = []; } }
@@ -5793,7 +5794,7 @@ function settingsBgmHTML() {
 /* ===== 모달 ===== */
 function showModalElement() { document.getElementById('modalBackdrop').classList.add('show'); document.getElementById('infoModal').classList.add('show'); }
 function closeModal() {
-  document.getElementById('infoModal').classList.remove('compact', 'mood'); document.getElementById('modalBackdrop').classList.remove('show'); document.getElementById('infoModal').classList.remove('show'); document.getElementById('searchInput').style.display = 'none'; }
+  document.getElementById('infoModal').classList.remove('compact', 'mood', 'lib-mode', 'shelf-mode'); document.getElementById('modalBackdrop').classList.remove('show'); document.getElementById('infoModal').classList.remove('show'); document.getElementById('searchInput').style.display = 'none'; }
 function prepModal(title, withSearch = false) {
   closeSettingsPanel();   // 설정의 바로가기에서 열면 설정 패널은 닫고 목록을 띄움
   document.getElementById('infoModal').classList.remove('lib-mode', 'shelf-mode');

@@ -20,7 +20,7 @@
             <TextView android:id="@id/w_s4" style="@style/WStamp" android:text="금" />
             <TextView android:id="@id/w_s5" style="@style/WStamp" android:text="토" />
             <TextView android:id="@id/w_s6" style="@style/WStamp" android:text="일" />
-            <View android:layout_width="0dip" android:layout_height="1dip" android:layout_weight="1" />
+            <FrameLayout android:layout_width="0dip" android:layout_height="1dip" android:layout_weight="1" />   <!-- v11.207: 위젯에서는 View를 쓸 수 없어 FrameLayout으로 -->
             <TextView android:id="@id/w_btn" android:layout_width="wrap_content" android:layout_height="32dip" android:gravity="center" android:paddingLeft="12dip" android:paddingRight="12dip"
                 android:background="@drawable/w_btn" android:text="✓ 했어요" android:textColor="#ffffffff" android:textSize="13sp" android:textStyle="bold" android:maxLines="1" />
         </LinearLayout>
