@@ -772,7 +772,8 @@ body.kb-open .modal.show{top:calc(var(--vvt,0px) + var(--vvh,100vh) / 2);max-hei
 .lm-f button{border:none;background:#f2ede6;color:#6b4a32;font-family:inherit;font-size:.78rem;font-weight:700;border-radius:12px;padding:5px 12px;cursor:pointer}
 /* v11.201: 내 보관함 책장 */
 /* v11.201(댓글): 보관함 창을 더 길게, 숫자 카드는 위에 두고 책장만 위아래로 스크롤 */
-#infoModal.shelf-mode{display:flex;flex-direction:column;height:88vh;height:88dvh;max-height:88dvh;overflow:hidden}
+#infoModal.shelf-mode{flex-direction:column;height:88vh;height:88dvh;max-height:88dvh;overflow:hidden}
+#infoModal.shelf-mode.show{display:flex}   /* v11.207: 닫힌 뒤에도 보관함이 보이지 않게 화면을 덮던 오류 — 열렸을 때만 flex */
 #infoModal.shelf-mode #modalContent{flex:1;min-height:0;display:flex;flex-direction:column}
 #infoModal.shelf-mode .lib-scroll{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;margin:0 -6px;padding:0 6px 6px}
 
@@ -790,6 +791,32 @@ body.kb-open .modal.show{top:calc(var(--vvt,0px) + var(--vvh,100vh) / 2);max-hei
 .lb-t{flex:1;min-height:0;width:42px;overflow:hidden;writing-mode:vertical-lr;font-family:'Gowun Batang',serif;font-size:.8rem;line-height:1.6;letter-spacing:.06em;white-space:normal;word-break:keep-all;text-align:start}
 .lb-f{font-size:.62rem;opacity:.85;margin-top:5px;white-space:nowrap}
 .lib-hint{text-align:center;font-size:.78rem;color:#9a8f86;margin:4px 0 6px}
+/* ===== v11.211: 내 보관함 새 모양 — 아이콘 숫자 카드(고른 칸은 갈색), 베이지 책장에 세 권씩, 금색 두 줄 테두리 책, 작가 이름, 메모 책갈피 ===== */
+.lib-stats{gap:10px}
+.lib-stat{padding:12px 0 10px;border-radius:18px;border:1.5px solid #eadfd2;gap:1px;transition:transform .12s ease}
+.lib-stat .ls-ic{width:22px;height:22px;fill:none;stroke:#8a6446;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:2px}
+.lib-stat b{font-size:1.75rem}
+.lib-stat span{font-size:.84rem;color:#8a7f76;font-weight:600}
+.lib-stat.on{border-color:transparent;background:linear-gradient(160deg,#82603f,#5d3f2a);box-shadow:0 6px 14px rgba(93,63,42,.32)}
+.lib-stat.on .ls-ic{stroke:#fbf3e6}
+#infoModal .lib-stat.on b{color:#fff}
+.lib-stat.on span{color:#f3e7d8}
+.lib-msg{font-size:.92rem;margin:14px 0 14px}
+.lib-msg b{color:#6b4a32;font-family:'Gowun Batang',serif;font-weight:800}
+.lib-shelf{display:block;background:#f5ece1;border:1px solid #eadcc9;border-radius:18px;padding:24px 0 6px;grid-template-columns:none;grid-auto-rows:auto}
+.lib-row{display:grid;grid-template-columns:repeat(3,1fr);column-gap:12px;align-items:end;padding:0 16px}
+.lib-plank{height:14px;margin:0 0 26px;background:linear-gradient(to bottom,#9a7253,#7d5a40 70%,#6a4b35);box-shadow:0 5px 8px rgba(60,40,25,.22);border-radius:2px}
+.lib-book{position:relative;align-self:end;margin:0 auto;width:100%;max-width:92px;height:var(--bh);border-radius:6px 6px 2px 2px;color:#fff;padding:0;display:block;
+  background:linear-gradient(90deg,color-mix(in srgb,var(--bc) 78%,#000) 0,var(--bc) 10%,color-mix(in srgb,var(--bc) 86%,#fff) 46%,var(--bc) 84%,color-mix(in srgb,var(--bc) 80%,#000) 100%);
+  box-shadow:0 2px 4px rgba(42,33,27,.18)}
+.lib-book::before,.lib-book::after{content:'';position:absolute;left:7px;right:7px;height:3px;border-top:1px solid rgba(240,214,160,.85);border-bottom:1px solid rgba(240,214,160,.85)}
+.lib-book::before{top:12px}
+.lib-book::after{bottom:30px}
+.lib-book .lb-t{position:absolute;top:24px;left:0;right:0;bottom:40px;width:auto;display:flex;flex-direction:row;justify-content:center;gap:6px;writing-mode:horizontal-tb;overflow:hidden;font-family:inherit;font-size:inherit}
+.lib-book .lb-c{writing-mode:vertical-lr;text-orientation:mixed;font-size:.95rem;line-height:1;letter-spacing:.04em;word-spacing:-.18em;white-space:nowrap;font-weight:600;text-shadow:0 1px 2px rgba(0,0,0,.18)}
+.lib-book .lb-f{position:absolute;left:6px;right:6px;bottom:9px;margin:0;font-size:.72rem;opacity:.92;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lb-rib{position:absolute;top:-4px;right:16px;width:12px;height:30px;background:#c2472d;clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);box-shadow:none}
+.lib-hint{margin:10px 0 6px}
 .bo-page{background:#fffdf8;border-radius:6px 14px 14px 6px;border-left:8px solid var(--bc);padding:18px 18px 16px;box-shadow:0 3px 12px rgba(42,33,27,.1)}
 .bo-cat{font-size:.78rem;font-weight:700;color:var(--bc)}
 .bo-q{font-family:'Gowun Batang',serif;font-size:1.08rem;line-height:1.7;margin:8px 0;word-break:keep-all;color:#2a211b}
@@ -1349,7 +1376,8 @@ body.bg-notepad-mode .quote-box.has-guide,body.bg-oldpaper-mode .quote-box.has-g
 /* 3. 긴 글·큰 글씨에서 글상자가 위아래 버튼을 덮지 않게 — JS가 슬라이드마다 --fit(글씨 비율)을 줄임 */
 .quote-slide .quote-text{font-size:calc(var(--quote-size,1.25rem) * var(--fit,1))!important}
 .quote-slide .quote-author{font-size:calc(.92rem * var(--fit,1))}
-.quote-slide .interpretation-box{font-size:calc(.92rem * max(var(--fit,1), .9))}   /* v11.197: 오늘의 한 걸음 글씨는 90% 아래로 줄이지 않음(너무 작아져 읽기 어려움) */
+.quote-slide .interpretation-box{font-size:calc(.92rem * max(var(--fit,1), .9))}
+.interpretation-title{justify-content:center;text-align:center}   /* v11.209: '오늘의 한 걸음' 제목도 문장처럼 가운데 */   /* v11.197: 오늘의 한 걸음 글씨는 90% 아래로 줄이지 않음(너무 작아져 읽기 어려움) */
 .card-header,.card-footer{flex-shrink:0}
 .quote-box-wrapper{flex-shrink:1;min-height:0}
 /* 2. 키보드가 올라오면 가운데 창(검색 등)을 보이는 화면 위쪽에 붙여 입력칸이 가리지 않게 */
@@ -1529,6 +1557,15 @@ body.share-view .quote-box.has-guide{padding-bottom:32px!important}
 .ai-name{font-family:'GJ Pen','Gowun Batang',serif;font-size:1.9rem;color:#2a211b;margin-top:8px}
 .ai-line{font-family:'Gowun Batang',serif;font-size:.92rem;color:#4b423b;margin-top:2px}
 .ai-desc{font-size:.9rem;line-height:1.7;color:#5f564e;margin:10px 0 0;word-break:keep-all}
+/* v11.210: 소개 세 줄 카드 (읽고·간직하고·나누는 곳) */
+.ai-rows{display:flex;flex-direction:column;gap:9px;margin:18px 0 4px;text-align:left}
+.ai-row{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:16px;background:#f7f2ea;border:1px solid #eadfce}
+.ai-ric{flex:none;width:40px;height:40px;border-radius:12px;background:linear-gradient(160deg,#8a6446,#6b4a32);display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(107,74,50,.28)}
+.ai-ric svg{width:22px;height:22px;fill:none;stroke:#fbf3e6;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ai-ric svg .ai-fill{fill:#fbf3e6;stroke:none}
+.app-intro .ai-row b{display:block;font-size:1rem;color:#2a211b!important;font-weight:800;line-height:1.3}
+.ai-row small{display:block;font-size:.84rem;color:#7a6e64;margin-top:2px;line-height:1.35;word-break:keep-all}
+.app-intro .ai-desc{margin-top:14px}
 #homeHeader .book-icon{cursor:pointer}
 .ai-tips{margin-top:4px}
 /* 버튼 안내: 하얀 상자 없이 화살표 + 글씨 */
@@ -1541,6 +1578,7 @@ body.share-view .quote-box.has-guide{padding-bottom:32px!important}
 #settingsPanel .profile-card{border-bottom:none!important}
 /* 읽기 설정 창 조금 작게 */
 #settingsPanel.read-sheet{min-height:min(440px,80vh)!important}
+#settingsPanel.read-sheet.fit-box{height:var(--read-sheet-h)!important;min-height:0!important;max-height:var(--read-sheet-h)!important}   /* v11.209: 명언 상자 아래까지만 */
 #settingsPanel.read-sheet .bg-options-list .theme-card,#settingsPanel.read-sheet .font-options-grid .theme-card{height:40px}
 #settingsPanel.read-sheet .bg-options-list,#settingsPanel.read-sheet .font-options-grid{gap:6px;margin:4px 0 8px}
 #settingsPanel.read-sheet .read-tabs{padding:4px 0 8px}
@@ -1571,6 +1609,13 @@ body.share-view .quote-box.has-guide{padding-bottom:32px!important}
 .adm-notice-go{width:100%;margin:8px 0 14px}
 .memo-confirm.adm-confirm{position:fixed;inset:0;border-radius:0;z-index:400}
 .adm-confirm p{word-break:keep-all}
+/* v11.209: 앱 공통 확인 창 (사진 저장·로그아웃·회원 탈퇴) — 메모 확인 창과 같은 모양 */
+.memo-confirm.app-confirm{position:fixed;inset:0;border-radius:0;z-index:400;background:rgba(42,33,27,.38)}
+.app-confirm .memo-confirm-box{width:min(300px,84%);padding:24px 20px 16px}
+.app-confirm .ac-ic{font-size:1.9rem;line-height:1;margin-bottom:10px}
+.app-confirm .memo-confirm-box p.ac-title{margin:0 0 8px;font-size:1.1rem}
+.app-confirm .ac-msg{margin:0 0 20px;font-size:.92rem;line-height:1.6;color:#6c645e;word-break:keep-all}
+.app-confirm .ac-msg b{color:#b5523b}
 .adm-add{display:flex;gap:8px;align-items:center;margin:10px 0}
 .adm-add .login-input{flex:1;min-width:0;margin:0}
 .adm-add .login-submit{width:auto;padding:0 18px;margin:0;height:46px}
@@ -1737,7 +1782,7 @@ button:active,.theme-card:active,.mood-opt:active,.toc-tile:active,.settings-nav
 .comment-sheet.half .sheet-quote{display:none}
 .sheet-overlay.clear{background:transparent}
 .pv.with-sheet .pv-track{overflow:hidden}
-.pv.with-sheet .pv-slide{align-items:flex-start;padding-bottom:calc(52dvh + 8px)}
+.pv.with-sheet .pv-slide{align-items:center;padding-bottom:calc(52dvh + 8px)}   /* v11.209: 세로 배치(v11.141)라 align-items:flex-start가 넓은 화면(폴드·태블릿)에서 명언을 왼쪽으로 붙이던 것 → 가운데 */
 .pv.with-sheet .pv-card{max-height:100%;padding:20px 18px 12px}
 .pv.with-sheet .pv-actions,.pv.with-sheet .pv-meta,.pv.with-sheet .pv-hint{display:none}
 .pv.with-sheet .pv-quote{font-size:1.15rem;line-height:1.7}
@@ -2141,7 +2186,7 @@ button,[role="button"],[role="tab"],.modal-list-item,.act-item,.avatar-opt{trans
 <script>
 /* ===== v11.175: 오류 기록 — 그냥 넘기던 오류를 이 기기에 최근 30개까지 남김 (같은 오류는 횟수만 늘림)
    설정 → 문의사항에서 '오류 기록'을 복사·이메일로 보낼 수 있음. 서버로는 보내지 않음(사용자가 직접 보낼 때만) ===== */
-const ERR_KEY = 'errLog', ERR_MAX = 30, APP_BUILD = 'v11.206';
+const ERR_KEY = 'errLog', ERR_MAX = 30, APP_BUILD = 'v11.211';
 let errLogMem = null, errSaveTimer = null;
 function errLogAll() {
   if (!errLogMem) { try { const a = JSON.parse(localStorage.getItem(ERR_KEY) || '[]'); errLogMem = Array.isArray(a) ? a : []; } catch (_) { errLogMem = []; } }
@@ -3579,6 +3624,7 @@ async function scheduleDailyNotifications(askPermission = false) {
 }
 async function setNotification(on) {
   if (on) {
+    if (!notiTimes.length) { notiTimes = ['08:00']; saveNotiTimes(); notiTime = '08:00'; }   // v11.209: 시간을 다 지운 뒤 다시 켜면 오전 8:00
     const ok = await scheduleDailyNotifications(true);
     isNotificationEnabled = ok;
     localStorage.setItem('appNotification', ok);
@@ -3609,7 +3655,14 @@ async function addNotiTime(t) {
 }
 async function removeNotiTime(t) {
   triggerHaptic();
-  if (notiTimes.length <= 1) { showToast('알림 시간은 하나 이상 있어야 해요.\n끄려면 위의 스위치를 꺼 주세요.'); return; }
+  if (notiTimes.length <= 1) {   // v11.209: 마지막 하나를 지우면 매일 알림을 끔 (다시 켜면 오전 8:00으로 시작)
+    notiTimes = []; saveNotiTimes(); notiTime = '08:00';
+    isNotificationEnabled = false; localStorage.setItem('appNotification', false);
+    const LN = getLN(); if (LN) { try { await LN.cancel({ notifications: notiAllIds() }); } catch (e) { logErr('removeNotiTime', e); } }
+    showToast('알림 시간이 모두 삭제되어 알림이 꺼졌습니다.');
+    if (document.getElementById('settingsPanel').classList.contains('open')) openSettingsModal();
+    return;
+  }
   notiTimes = notiTimes.filter(x => x !== t); await applyNotiTimes(`${formatTime(t)} 알림이 삭제되었습니다.`);
 }
 function togglePresetTime(t) { notiTimes.includes(t) ? removeNotiTime(t) : addNotiTime(t); }
@@ -5587,14 +5640,24 @@ function openProfile() {
   draftAvatar = draftPhoto = draftThumb = null; avatarPickOpen = false;
   openSettingsModal(authUser ? 'profile' : 'login');
 }
+/* v11.209: 앱 공통 확인 창 — appConfirm({ icon, title, msg, yes, no, danger }, 예를 눌렀을 때 할 일) */
+let appConfirmYes = null;
+function appConfirm(o, onYes) {
+  closeMemoConfirm(); triggerHaptic(); appConfirmYes = onYes;
+  document.body.insertAdjacentHTML('beforeend', `<div class="memo-confirm app-confirm" id="memoConfirm" onclick="if(event.target===this)closeMemoConfirm()">
+    <div class="memo-confirm-box" role="alertdialog" aria-label="${escapeHTML(o.title)}">
+      ${o.icon ? `<div class="ac-ic" aria-hidden="true">${o.icon}</div>` : ''}
+      <p class="ac-title">${escapeHTML(o.title)}</p>
+      ${o.msg ? `<div class="ac-msg">${o.msg}</div>` : ''}
+      <div class="memo-confirm-btns">
+        <button type="button" class="mc-no" onclick="closeMemoConfirm()">${o.no || '취소'}</button>
+        <button type="button" class="mc-yes ${o.danger ? '' : 'mc-ok'}" onclick="appConfirmGo()">${o.yes || '확인'}</button>
+      </div>
+    </div></div>`);
+}
+function appConfirmGo() { const f = appConfirmYes; appConfirmYes = null; closeMemoConfirm(); if (f) f(); }
 function askLogout() {
-  triggerHaptic();
-  prepModal('로그아웃');
-  document.getElementById('modalContent').innerHTML = `
-    <p style="font-size:.95rem;line-height:1.7;color:#cbd5e1;margin-bottom:18px;">로그아웃할까요?<br><small style="color:#8e8e93;">좋아요와 설정은 이 기기에 그대로 남아 있어요.</small></p>
-    <button type="button" class="share-option-btn primary" style="background:#ef4444;border-color:#ef4444;color:#fff;" onclick="doLogout()">로그아웃</button>
-    <button type="button" class="share-option-btn ghost" onclick="closeModal(); openSettingsModal('main')">취소</button>`;
-  showModalElement();
+  appConfirm({ icon: '👋', title: '로그아웃할까요?', msg: '다시 들어올 때는 로그인이 필요해요.<br>좋아요·메모와 읽기 설정은<br>이 휴대폰에 그대로 남아 있어요.', yes: '로그아웃' }, doLogout);   // v11.209: 앱 확인 창으로
 }
 async function doLogout() {
   try { await Auth.logout(); } catch (e) { logErr('doLogout', e); }
@@ -5604,13 +5667,7 @@ async function doLogout() {
   showGate();   // v11.66: 다시 로그인해야 들어갈 수 있음
 }
 function askDeleteAccount() {
-  triggerHaptic();
-  prepModal('회원 탈퇴');
-  document.getElementById('modalContent').innerHTML = `
-    <p style="font-size:.92rem;line-height:1.7;color:#cbd5e1;margin-bottom:18px;word-break:keep-all;">탈퇴하면 계정과 내가 쓴 <b>모든 댓글이 삭제</b>되고<br>되돌릴 수 없어요.</p>
-    <button type="button" class="share-option-btn primary" style="background:#ef4444;border-color:#ef4444;color:#fff;" onclick="doDeleteAccount()">탈퇴하기</button>
-    <button type="button" class="share-option-btn ghost" onclick="closeModal(); openSettingsModal('profile')">취소</button>`;
-  showModalElement();
+  appConfirm({ icon: '🍂', title: '정말 탈퇴할까요?', msg: '탈퇴하면 계정과 프로필, 내가 쓴<br><b>댓글과 명언 제작소 글이 모두 삭제</b>되고<br>되돌릴 수 없어요.', yes: '탈퇴하기', danger: true }, doDeleteAccount);   // v11.209: 앱 확인 창으로
 }
 async function doDeleteAccount() {
   try {
@@ -5802,7 +5859,7 @@ function settingsBgmHTML() {
 /* ===== 모달 ===== */
 function showModalElement() { document.getElementById('modalBackdrop').classList.add('show'); document.getElementById('infoModal').classList.add('show'); }
 function closeModal() {
-  document.getElementById('infoModal').classList.remove('compact', 'mood'); document.getElementById('modalBackdrop').classList.remove('show'); document.getElementById('infoModal').classList.remove('show'); document.getElementById('searchInput').style.display = 'none'; }
+  document.getElementById('infoModal').classList.remove('compact', 'mood', 'lib-mode', 'shelf-mode'); document.getElementById('modalBackdrop').classList.remove('show'); document.getElementById('infoModal').classList.remove('show'); document.getElementById('searchInput').style.display = 'none'; }
 function prepModal(title, withSearch = false) {
   closeSettingsPanel();   // 설정의 바로가기에서 열면 설정 패널은 닫고 목록을 띄움
   document.getElementById('infoModal').classList.remove('lib-mode', 'shelf-mode');
@@ -5835,12 +5892,17 @@ async function openNoticeModal() {
   await syncNotices(true); draw();
   if (noticeCache[0]) localStorage.setItem('noticeSeenAt', String(noticeCache[0].at || 0));
 }
-/* v11.103: 글자국 소개 (이용 팁 맨 위 · 홈 화면 아이콘을 누르면 단독으로) */
+/* v11.210: 읽고·간직하고·나누는 곳 세 줄 카드 · v11.208: 소개 문구 '발자국' → '하루' · v11.103: 글자국 소개 (이용 팁 맨 위 · 홈 화면 아이콘을 누르면 단독으로) */
 function appIntroHTML() {
   const ic = (document.querySelector('#homeHeader .book-icon') || {}).src || '';
   return `<div class="app-intro"><img class="ai-icon" src="${ic}" alt=""><div class="ai-name">글자국</div>
     <div class="ai-line">글 한 줄, 마음 한 걸음</div>
-    <p class="ai-desc">읽고, 간직하고, 나누는 곳.<br>오늘의 한 줄이 당신의 발자국이 돼요.</p></div>`;
+    <div class="ai-rows">   <!-- v11.210: 읽고 · 간직하고 · 나누는 곳 세 줄 카드 -->
+      <div class="ai-row"><span class="ai-ric"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10.3 5.3 7.9 4.8 4 5v13c3.9-.2 6.3.3 8 1.5 1.7-1.2 4.1-1.7 8-1.5V5c-3.9-.2-6.3.3-8 1.5z"/><path d="M12 6.5v13"/><path d="M6.6 9h2.8M6.6 12h2.8M14.6 9h2.8M14.6 12h2.8"/></svg></span><div><b>읽고</b><small>매일 새로운 명언 한 줄</small></div></div>
+      <div class="ai-row"><span class="ai-ric"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h10a1 1 0 0 1 1 1v16l-6-4-6 4v-16a1 1 0 0 1 1-1z"/><path class="ai-fill" d="M12 7.2l1.05 2.15 2.35.33-1.7 1.66.4 2.34L12 12.57l-2.1 1.11.4-2.34-1.7-1.66 2.35-.33z"/></svg></span><div><b>간직하고</b><small>마음에 남는 글은 보관함에</small></div></div>
+      <div class="ai-row"><span class="ai-ric"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/><path class="ai-fill" d="M12 18.2l-2.3-2.1a1.35 1.35 0 0 1 1.9-1.9l.4.4.4-.4a1.35 1.35 0 0 1 1.9 1.9z"/></svg></span><div><b>나누는 곳</b><small>좋은 글은 가족·친구와 함께</small></div></div>
+    </div>
+    <p class="ai-desc">오늘의 한 줄이 당신의 하루가 돼요.</p></div>`;
 }
 /* v11.110: 웹페이지는 휴대폰 브라우저로 열기 */
 function openExternal(url) { triggerHaptic(); try { window.open(url, '_blank'); } catch (e) { location.href = url; } }
@@ -5969,11 +6031,26 @@ function libMonthCount(L) {
   L.memos.forEach(id => { if (inMonth(memos[id].created) || inMonth(memos[id].at)) set.add(id); });
   return { month: set.size, all: new Set([...L.likes, ...L.shared, ...L.memos]).size };
 }
+/* v11.211: 책 표지 — 명언을 낱말 단위로 세로 두 줄에 나눠 담고, 넘치면 '…' (메모가 있으면 빨간 책갈피) */
+function bookCols(text, cap) {
+  const words = flat(text).split(/\s+/).filter(Boolean), cols = [''];
+  for (const w of words) {
+    const cur = cols[cols.length - 1], add = cur ? ' ' + w : w;
+    if ((cur + add).length <= cap) { cols[cols.length - 1] = cur + add; continue; }
+    if (cols.length === 2) { cols[1] = (cols[1].length + 1 <= cap ? cols[1] : cols[1].slice(0, cap - 1)) + '…'; return cols; }
+    if (!cur) { cols[0] = w.slice(0, cap); cols.push(w.slice(cap)); continue; }   // 아주 긴 낱말은 자름
+    cols.push(w.length <= cap ? w : w.slice(0, cap));
+    if (w.length > cap) { cols[1] = cols[1].slice(0, cap - 1) + '…'; return cols; }
+  }
+  return cols;
+}
 function bookHTML(id, tab) {
   const q = getQuote(id); if (!q) return '';
-  const len = flat(q.text).length, h = Math.round(128 + Math.min(1, len / 90) * 40 + (id % 3) * 5);
+  const len = flat(q.text).length, h = Math.round(212 + Math.min(1, len / 60) * 22 + (id % 3) * 7);
+  const cols = bookCols(q.text, Math.max(6, Math.floor((h - 66) / 15.5)));
+  const by = authorName(q.author);
   /* v11.202: 누르면 펼쳐 보기 창 없이 바로 그 명언 화면으로 */
-  return `<button type="button" class="lib-book" style="--bc:${BOOK_COLOR[toAppCat(q.cat)] || '#6b4a32'};--bh:${h}px" onclick="pressBook(this, ${id})" aria-label="${escapeHTML(flat(q.text))} — ${escapeHTML(q.author)}"><span class="lb-t">${escapeHTML(flat(q.text))}</span><span class="lb-f">#${escapeHTML(toAppCat(q.cat))}</span></button>`;
+  return `<button type="button" class="lib-book" style="--bc:${BOOK_COLOR[toAppCat(q.cat)] || '#6b4a32'};--bh:${h}px" onclick="pressBook(this, ${id})" aria-label="${escapeHTML(flat(q.text))} — ${escapeHTML(by)}">${memoOf(id) ? '<i class="lb-rib" aria-hidden="true"></i>' : ''}<span class="lb-t">${cols.map(c => `<span class="lb-c">${escapeHTML(c)}</span>`).join('')}</span><span class="lb-f">${escapeHTML(by)}</span></button>`;
 }
 function openLibraryModal(tab = libraryTab) {
   triggerHaptic();
@@ -5983,7 +6060,12 @@ function openLibraryModal(tab = libraryTab) {
   const tabs = document.getElementById('categoryTabs');
   tabs.classList.remove('split-tabs', 'three'); tabs.style.display = 'none'; tabs.innerHTML = '';
   const L = libLists(), ids = L[tab] || [];
-  const card = (k, n, label) => `<button type="button" class="lib-stat ${tab === k ? 'on' : ''}" aria-pressed="${tab === k}" onclick="openLibraryModal('${k}')"><b>${n}</b><span>${label}</span></button>`;
+  const LIB_IC = {   // v11.211: 숫자 카드 위 아이콘
+    likes: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+    memos: '<path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 8.5l3 3"/>',
+    shared: '<path d="M12 15V4"/><path d="M8 8l4-4 4 4"/><path d="M5 12v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/>'
+  };
+  const card = (k, n, label) => `<button type="button" class="lib-stat ${tab === k ? 'on' : ''}" aria-pressed="${tab === k}" onclick="openLibraryModal('${k}')"><svg class="ls-ic" viewBox="0 0 24 24" aria-hidden="true">${LIB_IC[k]}</svg><b>${n}</b><span>${label}</span></button>`;
   /* v11.201(댓글): 칸마다 문구 — 좋아요 '간직했어요', 공유 '공유했어요', 메모 '메모를 작성했어요' */
   const n = ids.length;
   const msg = {
@@ -5997,11 +6079,11 @@ function openLibraryModal(tab = libraryTab) {
     memos: emptyItem(`아직 적어 둔 메모가 없어요.<br><small style="margin-top:8px;line-height:1.6;">명언 화면의 ${MEMO_ICON.replace('tab-ico', 'inline-ico')} 버튼을 눌러<br>일기처럼 적어 보세요</small>`)
   }[tab];
   document.getElementById('modalContent').innerHTML = `
-    <div class="lib-stats">${card('likes', L.likes.length, '좋아요')}${card('shared', L.shared.length, '공유')}${card('memos', L.memos.length, '메모')}</div>
+    <div class="lib-stats">${card('likes', L.likes.length, '좋아요')}${card('memos', L.memos.length, '메모')}${card('shared', L.shared.length, '공유')}</div>
     <div class="lib-msg">${msg}</div>
     ${!ids.length ? empty : tab === 'memos'
       ? `<div class="lib-scroll lib-memos">${ids.map(memoCardHTML).join('')}</div>`
-      : `<div class="lib-scroll"><div class="lib-shelf">${ids.map(id => bookHTML(id, tab)).join('')}</div><div class="lib-hint">책을 누르면 그 명언으로 가요</div></div>`}`;
+      : `<div class="lib-scroll"><div class="lib-shelf">${ids.reduce((rows, id, k) => { if (k % 3 === 0) rows.push([]); rows[rows.length - 1].push(id); return rows; }, []).map(r => `<div class="lib-row">${r.map(id => bookHTML(id, tab)).join('')}</div><div class="lib-plank" aria-hidden="true"></div>`).join('')}</div><div class="lib-hint">책을 누르면 그 명언으로 가요</div></div>`}`;   // v11.211: 한 칸에 세 권씩, 칸마다 선반
   showModalElement();
 }
 function pressBook(el, id) { triggerHaptic(); el.classList.add('pulled'); setTimeout(() => scrollToQuote(id), 170); }   // v11.202: 눌리는 느낌
@@ -6049,9 +6131,9 @@ function openSearchModal() {
   const input = document.getElementById('searchInput');
   input.value = '';
   input.placeholder = '단어나 작가 이름으로 찾아보세요';
+  searchTab = 'word'; searchInitial = '';   // v11.209: 열 때마다 '단어'부터
   renderSearchResults('');
-  showModalElement();
-  setTimeout(() => input.focus(), 250);
+  showModalElement();   // v11.209: 키보드가 저절로 올라오지 않게 — 입력칸을 누를 때만
 }
 function searchFor(word) {
   const input = document.getElementById('searchInput');
@@ -6067,7 +6149,7 @@ function renderSearchResults(keyword) {
   box.innerHTML = f.length === 0 ? emptyItem('검색 결과가 없습니다.') : `<div class="search-count">${f.length}개의 문장</div>` + f.map(x => listItem(x)).join('');
 }
 /* v11.201: 검색 = 단어 · 작가 · 주제 세 칸. 작가는 가나다순(첫 자음으로 좁히기), 누르면 그 작가의 명언만 */
-let searchTab = 'author', searchInitial = '';
+let searchTab = 'word', searchInitial = '';   // v11.209: 기본 '단어'
 const authorName = a => String(a || '').replace(/\s*\([^)]*\)/g, '').trim() || '작자 미상';
 function initialOf(name) {
   const c = name.charCodeAt(0);
@@ -6680,13 +6762,18 @@ function openSettingsModal(page) {
 }
 /* v11.99: 읽기 창 위에 남은 공간 가운데로 글상자를 올림 (위쪽 버튼은 가리지 않게) */
 function fitReadShift() {
+  /* v11.209: 읽기 창은 명언 상자 바로 아래까지만 올라옴 — 상자를 머리 버튼 아래로 올린 뒤, 남은 높이만큼만 창을 띄움(너무 낮으면 최소 300px) */
   const sp = document.getElementById('settingsPanel'), r = document.documentElement.style;
-  const h = Math.round(sp.getBoundingClientRect().height || 0); r.setProperty('--read-h', h + 'px');
-  const sl = document.querySelectorAll('.quote-slide')[currentSlideIndex()]; if (!sl) return;
-  const w = sl.querySelector('.quote-box-wrapper'), hd = sl.querySelector('.card-header'); if (!w || !hd) return;
-  const wr = { height: w.offsetHeight }, origTop = sl.getBoundingClientRect().top + w.offsetTop;   // offsetTop은 이동(translate) 전 위치
-  const top = hd.getBoundingClientRect().bottom + 10, bottom = window.innerHeight - h - 10;
-  const newTop = Math.max(top, (top + bottom) / 2 - wr.height / 2);
+  const sl = document.querySelectorAll('.quote-slide')[currentSlideIndex()];
+  const w = sl && sl.querySelector('.quote-box-wrapper'), hd = sl && sl.querySelector('.card-header');
+  const H = window.innerHeight, maxH = Math.round(H * .86);
+  if (!w || !hd) { sp.classList.remove('fit-box'); r.setProperty('--read-h', Math.round(sp.getBoundingClientRect().height || 0) + 'px'); return; }
+  const origTop = sl.getBoundingClientRect().top + w.offsetTop;   // offsetTop은 이동(translate) 전 위치
+  const top = hd.getBoundingClientRect().bottom + 10;
+  const h = Math.max(300, Math.min(maxH, Math.round(H - top - w.offsetHeight - 12)));
+  r.setProperty('--read-sheet-h', h + 'px'); sp.classList.add('fit-box');
+  r.setProperty('--read-h', h + 'px');
+  const newTop = Math.max(top, H - h - 12 - w.offsetHeight);
   r.setProperty('--read-shift', Math.max(0, Math.round(origTop - newTop)) + 'px');
 }
 function settingsBack() { triggerHaptic(); openSettingsModal('main'); }
@@ -7013,7 +7100,10 @@ async function copyQuoteImage(id) {
 
 /* v11.199: 사진 저장 — 안드로이드 10 이상은 갤러리 '글자국' 앨범에 바로 저장(GjGallery, 권한 필요 없음).
    안드로이드 9 이하·예전 앱은 공유 창을 열어 '갤러리에 저장'을 고르게, 웹은 파일로 내려받기 */
-async function saveQuoteImage(id) {
+function saveQuoteImage(id) {   // v11.209: 저장 전에 한 번 더 물어봄
+  appConfirm({ icon: '🖼️', title: '사진을 저장할까요?', msg: isNativeApp() ? '이 명언 사진이 휴대폰 갤러리의<br>\'글자국\' 앨범에 저장돼요.' : '이 명언 사진이 기기에 저장돼요.', yes: '저장' }, () => doSaveQuoteImage(id));
+}
+async function doSaveQuoteImage(id) {
   triggerHaptic();
   const q = getQuote(id); if (!q) return;
   showLoading(true);
@@ -7321,8 +7411,7 @@ function renderBoard() {
       <div class="bk-by">${escapeHTML(pp.author || '익명')}</div>
       ${pp.note ? '<div class="bk-story">📖 담긴 이야기가 있어요</div>' : ''}
       <div class="bk-time">${timeAgo(pp.at)}${pp.edited ? ' · 수정됨' : ''}</div>
-      <div class="bk-seal" aria-hidden="true">${avatarHTML(pp.avatar || '🌿', pp.photo || '', '🌿')}</div>
-    </div>`;
+    </div>`;   // v11.209: 모서리 동그라미 프로필 사진(도장) 뺌
   }).join('') + '</div>' + (boardHasMore ? `<button type="button" class="load-more" id="boardMore" onclick="loadMorePosts()">${boardSort === 'likes' ? '명언 더 보기' : '이전 명언 더 보기'}</button>` : '');
   box.scrollTop = st;
 }
@@ -7919,7 +8008,7 @@ async function gpSubmit() {
     gp = { avatar: '', photo: '', thumb: '', confirm: false };
     triggerHaptic();
     refreshCommentCounts(); renderTopComment();
-    hideBuffer(); hideGate();
+    hideBuffer(); hideGate(); applyFirstLoginLook();   // v11.209: 처음 가입(프로필 만들기)할 때도 기본 모양으로 시작
     setTimeout(openWelcomeGuide, 560);
   } catch (e) {
     hideBuffer();
@@ -7995,8 +8084,12 @@ function applyFirstLoginLook() {
     localStorage.setItem(key, '1');
     currentBgStyle = 'image'; currentFont = 'myeongjo'; currentTextColor = '#ffffff'; fontScale = 100;
     localStorage.setItem('bgStyleMode', 'image'); localStorage.setItem('appFont', 'myeongjo'); localStorage.setItem('quoteTextColor', '#ffffff'); localStorage.setItem('fontScale', '100');
+    /* v11.209: 기본 모양 = 사진 배경 · 나눔명조 · 아이콘 기본 배열(모아보기 끔) · 글상자 보이기 */
+    iconDock = false; localStorage.setItem('iconDock', '0'); document.body.classList.remove('icon-dock'); closeDocks();
+    isBoxHidden = false; localStorage.setItem('hideQuoteBox', 'false');
     applyFontClass();
     applyVisualSettings();
+    slideLooks = new Map(); renderQuotes(); applySlideLooks();   // 이미 그려진 슬라이드도 새 모양으로
   } catch (e) { logErr('applyFirstLoginLook', e); }
 }
 
