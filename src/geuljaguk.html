@@ -1341,7 +1341,8 @@ body.bg-notepad-mode .quote-box.has-guide,body.bg-oldpaper-mode .quote-box.has-g
 /* 3. 긴 글·큰 글씨에서 글상자가 위아래 버튼을 덮지 않게 — JS가 슬라이드마다 --fit(글씨 비율)을 줄임 */
 .quote-slide .quote-text{font-size:calc(var(--quote-size,1.25rem) * var(--fit,1))!important}
 .quote-slide .quote-author{font-size:calc(.92rem * var(--fit,1))}
-.quote-slide .interpretation-box{font-size:calc(.92rem * max(var(--fit,1), .9))}   /* v11.197: 오늘의 한 걸음 글씨는 90% 아래로 줄이지 않음(너무 작아져 읽기 어려움) */
+.quote-slide .interpretation-box{font-size:calc(.92rem * max(var(--fit,1), .9))}
+.interpretation-title{justify-content:center;text-align:center}   /* v11.209: '오늘의 한 걸음' 제목도 문장처럼 가운데 */   /* v11.197: 오늘의 한 걸음 글씨는 90% 아래로 줄이지 않음(너무 작아져 읽기 어려움) */
 .card-header,.card-footer{flex-shrink:0}
 .quote-box-wrapper{flex-shrink:1;min-height:0}
 /* 2. 키보드가 올라오면 가운데 창(검색 등)을 보이는 화면 위쪽에 붙여 입력칸이 가리지 않게 */
@@ -1533,6 +1534,7 @@ body.share-view .quote-box.has-guide{padding-bottom:32px!important}
 #settingsPanel .profile-card{border-bottom:none!important}
 /* 읽기 설정 창 조금 작게 */
 #settingsPanel.read-sheet{min-height:min(440px,80vh)!important}
+#settingsPanel.read-sheet.fit-box{height:var(--read-sheet-h)!important;min-height:0!important;max-height:var(--read-sheet-h)!important}   /* v11.209: 명언 상자 아래까지만 */
 #settingsPanel.read-sheet .bg-options-list .theme-card,#settingsPanel.read-sheet .font-options-grid .theme-card{height:40px}
 #settingsPanel.read-sheet .bg-options-list,#settingsPanel.read-sheet .font-options-grid{gap:6px;margin:4px 0 8px}
 #settingsPanel.read-sheet .read-tabs{padding:4px 0 8px}
@@ -1563,6 +1565,13 @@ body.share-view .quote-box.has-guide{padding-bottom:32px!important}
 .adm-notice-go{width:100%;margin:8px 0 14px}
 .memo-confirm.adm-confirm{position:fixed;inset:0;border-radius:0;z-index:400}
 .adm-confirm p{word-break:keep-all}
+/* v11.209: 앱 공통 확인 창 (사진 저장·로그아웃·회원 탈퇴) — 메모 확인 창과 같은 모양 */
+.memo-confirm.app-confirm{position:fixed;inset:0;border-radius:0;z-index:400;background:rgba(42,33,27,.38)}
+.app-confirm .memo-confirm-box{width:min(300px,84%);padding:24px 20px 16px}
+.app-confirm .ac-ic{font-size:1.9rem;line-height:1;margin-bottom:10px}
+.app-confirm .memo-confirm-box p.ac-title{margin:0 0 8px;font-size:1.1rem}
+.app-confirm .ac-msg{margin:0 0 20px;font-size:.92rem;line-height:1.6;color:#6c645e;word-break:keep-all}
+.app-confirm .ac-msg b{color:#b5523b}
 .adm-add{display:flex;gap:8px;align-items:center;margin:10px 0}
 .adm-add .login-input{flex:1;min-width:0;margin:0}
 .adm-add .login-submit{width:auto;padding:0 18px;margin:0;height:46px}
@@ -1729,7 +1738,7 @@ button:active,.theme-card:active,.mood-opt:active,.toc-tile:active,.settings-nav
 .comment-sheet.half .sheet-quote{display:none}
 .sheet-overlay.clear{background:transparent}
 .pv.with-sheet .pv-track{overflow:hidden}
-.pv.with-sheet .pv-slide{align-items:flex-start;padding-bottom:calc(52dvh + 8px)}
+.pv.with-sheet .pv-slide{align-items:center;padding-bottom:calc(52dvh + 8px)}   /* v11.209: 세로 배치(v11.141)라 align-items:flex-start가 넓은 화면(폴드·태블릿)에서 명언을 왼쪽으로 붙이던 것 → 가운데 */
 .pv.with-sheet .pv-card{max-height:100%;padding:20px 18px 12px}
 .pv.with-sheet .pv-actions,.pv.with-sheet .pv-meta,.pv.with-sheet .pv-hint{display:none}
 .pv.with-sheet .pv-quote{font-size:1.15rem;line-height:1.7}
@@ -2133,7 +2142,7 @@ button,[role="button"],[role="tab"],.modal-list-item,.act-item,.avatar-opt{trans
 <script>
 /* ===== v11.175: 오류 기록 — 그냥 넘기던 오류를 이 기기에 최근 30개까지 남김 (같은 오류는 횟수만 늘림)
    설정 → 문의사항에서 '오류 기록'을 복사·이메일로 보낼 수 있음. 서버로는 보내지 않음(사용자가 직접 보낼 때만) ===== */
-const ERR_KEY = 'errLog', ERR_MAX = 30, APP_BUILD = 'v11.208';
+const ERR_KEY = 'errLog', ERR_MAX = 30, APP_BUILD = 'v11.209';
 let errLogMem = null, errSaveTimer = null;
 function errLogAll() {
   if (!errLogMem) { try { const a = JSON.parse(localStorage.getItem(ERR_KEY) || '[]'); errLogMem = Array.isArray(a) ? a : []; } catch (_) { errLogMem = []; } }
@@ -3571,6 +3580,7 @@ async function scheduleDailyNotifications(askPermission = false) {
 }
 async function setNotification(on) {
   if (on) {
+    if (!notiTimes.length) { notiTimes = ['08:00']; saveNotiTimes(); notiTime = '08:00'; }   // v11.209: 시간을 다 지운 뒤 다시 켜면 오전 8:00
     const ok = await scheduleDailyNotifications(true);
     isNotificationEnabled = ok;
     localStorage.setItem('appNotification', ok);
@@ -3601,7 +3611,14 @@ async function addNotiTime(t) {
 }
 async function removeNotiTime(t) {
   triggerHaptic();
-  if (notiTimes.length <= 1) { showToast('알림 시간은 하나 이상 있어야 해요.\n끄려면 위의 스위치를 꺼 주세요.'); return; }
+  if (notiTimes.length <= 1) {   // v11.209: 마지막 하나를 지우면 매일 알림을 끔 (다시 켜면 오전 8:00으로 시작)
+    notiTimes = []; saveNotiTimes(); notiTime = '08:00';
+    isNotificationEnabled = false; localStorage.setItem('appNotification', false);
+    const LN = getLN(); if (LN) { try { await LN.cancel({ notifications: notiAllIds() }); } catch (e) { logErr('removeNotiTime', e); } }
+    showToast('알림 시간이 모두 삭제되어 알림이 꺼졌습니다.');
+    if (document.getElementById('settingsPanel').classList.contains('open')) openSettingsModal();
+    return;
+  }
   notiTimes = notiTimes.filter(x => x !== t); await applyNotiTimes(`${formatTime(t)} 알림이 삭제되었습니다.`);
 }
 function togglePresetTime(t) { notiTimes.includes(t) ? removeNotiTime(t) : addNotiTime(t); }
@@ -5579,14 +5596,24 @@ function openProfile() {
   draftAvatar = draftPhoto = draftThumb = null; avatarPickOpen = false;
   openSettingsModal(authUser ? 'profile' : 'login');
 }
+/* v11.209: 앱 공통 확인 창 — appConfirm({ icon, title, msg, yes, no, danger }, 예를 눌렀을 때 할 일) */
+let appConfirmYes = null;
+function appConfirm(o, onYes) {
+  closeMemoConfirm(); triggerHaptic(); appConfirmYes = onYes;
+  document.body.insertAdjacentHTML('beforeend', `<div class="memo-confirm app-confirm" id="memoConfirm" onclick="if(event.target===this)closeMemoConfirm()">
+    <div class="memo-confirm-box" role="alertdialog" aria-label="${escapeHTML(o.title)}">
+      ${o.icon ? `<div class="ac-ic" aria-hidden="true">${o.icon}</div>` : ''}
+      <p class="ac-title">${escapeHTML(o.title)}</p>
+      ${o.msg ? `<div class="ac-msg">${o.msg}</div>` : ''}
+      <div class="memo-confirm-btns">
+        <button type="button" class="mc-no" onclick="closeMemoConfirm()">${o.no || '취소'}</button>
+        <button type="button" class="mc-yes ${o.danger ? '' : 'mc-ok'}" onclick="appConfirmGo()">${o.yes || '확인'}</button>
+      </div>
+    </div></div>`);
+}
+function appConfirmGo() { const f = appConfirmYes; appConfirmYes = null; closeMemoConfirm(); if (f) f(); }
 function askLogout() {
-  triggerHaptic();
-  prepModal('로그아웃');
-  document.getElementById('modalContent').innerHTML = `
-    <p style="font-size:.95rem;line-height:1.7;color:#cbd5e1;margin-bottom:18px;">로그아웃할까요?<br><small style="color:#8e8e93;">좋아요와 설정은 이 기기에 그대로 남아 있어요.</small></p>
-    <button type="button" class="share-option-btn primary" style="background:#ef4444;border-color:#ef4444;color:#fff;" onclick="doLogout()">로그아웃</button>
-    <button type="button" class="share-option-btn ghost" onclick="closeModal(); openSettingsModal('main')">취소</button>`;
-  showModalElement();
+  appConfirm({ icon: '👋', title: '로그아웃할까요?', msg: '다시 들어올 때는 로그인이 필요해요.<br>좋아요·메모와 읽기 설정은<br>이 휴대폰에 그대로 남아 있어요.', yes: '로그아웃' }, doLogout);   // v11.209: 앱 확인 창으로
 }
 async function doLogout() {
   try { await Auth.logout(); } catch (e) { logErr('doLogout', e); }
@@ -5596,13 +5623,7 @@ async function doLogout() {
   showGate();   // v11.66: 다시 로그인해야 들어갈 수 있음
 }
 function askDeleteAccount() {
-  triggerHaptic();
-  prepModal('회원 탈퇴');
-  document.getElementById('modalContent').innerHTML = `
-    <p style="font-size:.92rem;line-height:1.7;color:#cbd5e1;margin-bottom:18px;word-break:keep-all;">탈퇴하면 계정과 내가 쓴 <b>모든 댓글이 삭제</b>되고<br>되돌릴 수 없어요.</p>
-    <button type="button" class="share-option-btn primary" style="background:#ef4444;border-color:#ef4444;color:#fff;" onclick="doDeleteAccount()">탈퇴하기</button>
-    <button type="button" class="share-option-btn ghost" onclick="closeModal(); openSettingsModal('profile')">취소</button>`;
-  showModalElement();
+  appConfirm({ icon: '🍂', title: '정말 탈퇴할까요?', msg: '탈퇴하면 계정과 프로필, 내가 쓴<br><b>댓글과 명언 제작소 글이 모두 삭제</b>되고<br>되돌릴 수 없어요.', yes: '탈퇴하기', danger: true }, doDeleteAccount);   // v11.209: 앱 확인 창으로
 }
 async function doDeleteAccount() {
   try {
@@ -6041,9 +6062,9 @@ function openSearchModal() {
   const input = document.getElementById('searchInput');
   input.value = '';
   input.placeholder = '단어나 작가 이름으로 찾아보세요';
+  searchTab = 'word'; searchInitial = '';   // v11.209: 열 때마다 '단어'부터
   renderSearchResults('');
-  showModalElement();
-  setTimeout(() => input.focus(), 250);
+  showModalElement();   // v11.209: 키보드가 저절로 올라오지 않게 — 입력칸을 누를 때만
 }
 function searchFor(word) {
   const input = document.getElementById('searchInput');
@@ -6059,7 +6080,7 @@ function renderSearchResults(keyword) {
   box.innerHTML = f.length === 0 ? emptyItem('검색 결과가 없습니다.') : `<div class="search-count">${f.length}개의 문장</div>` + f.map(x => listItem(x)).join('');
 }
 /* v11.201: 검색 = 단어 · 작가 · 주제 세 칸. 작가는 가나다순(첫 자음으로 좁히기), 누르면 그 작가의 명언만 */
-let searchTab = 'author', searchInitial = '';
+let searchTab = 'word', searchInitial = '';   // v11.209: 기본 '단어'
 const authorName = a => String(a || '').replace(/\s*\([^)]*\)/g, '').trim() || '작자 미상';
 function initialOf(name) {
   const c = name.charCodeAt(0);
@@ -6672,13 +6693,18 @@ function openSettingsModal(page) {
 }
 /* v11.99: 읽기 창 위에 남은 공간 가운데로 글상자를 올림 (위쪽 버튼은 가리지 않게) */
 function fitReadShift() {
+  /* v11.209: 읽기 창은 명언 상자 바로 아래까지만 올라옴 — 상자를 머리 버튼 아래로 올린 뒤, 남은 높이만큼만 창을 띄움(너무 낮으면 최소 300px) */
   const sp = document.getElementById('settingsPanel'), r = document.documentElement.style;
-  const h = Math.round(sp.getBoundingClientRect().height || 0); r.setProperty('--read-h', h + 'px');
-  const sl = document.querySelectorAll('.quote-slide')[currentSlideIndex()]; if (!sl) return;
-  const w = sl.querySelector('.quote-box-wrapper'), hd = sl.querySelector('.card-header'); if (!w || !hd) return;
-  const wr = { height: w.offsetHeight }, origTop = sl.getBoundingClientRect().top + w.offsetTop;   // offsetTop은 이동(translate) 전 위치
-  const top = hd.getBoundingClientRect().bottom + 10, bottom = window.innerHeight - h - 10;
-  const newTop = Math.max(top, (top + bottom) / 2 - wr.height / 2);
+  const sl = document.querySelectorAll('.quote-slide')[currentSlideIndex()];
+  const w = sl && sl.querySelector('.quote-box-wrapper'), hd = sl && sl.querySelector('.card-header');
+  const H = window.innerHeight, maxH = Math.round(H * .86);
+  if (!w || !hd) { sp.classList.remove('fit-box'); r.setProperty('--read-h', Math.round(sp.getBoundingClientRect().height || 0) + 'px'); return; }
+  const origTop = sl.getBoundingClientRect().top + w.offsetTop;   // offsetTop은 이동(translate) 전 위치
+  const top = hd.getBoundingClientRect().bottom + 10;
+  const h = Math.max(300, Math.min(maxH, Math.round(H - top - w.offsetHeight - 12)));
+  r.setProperty('--read-sheet-h', h + 'px'); sp.classList.add('fit-box');
+  r.setProperty('--read-h', h + 'px');
+  const newTop = Math.max(top, H - h - 12 - w.offsetHeight);
   r.setProperty('--read-shift', Math.max(0, Math.round(origTop - newTop)) + 'px');
 }
 function settingsBack() { triggerHaptic(); openSettingsModal('main'); }
@@ -7005,7 +7031,10 @@ async function copyQuoteImage(id) {
 
 /* v11.199: 사진 저장 — 안드로이드 10 이상은 갤러리 '글자국' 앨범에 바로 저장(GjGallery, 권한 필요 없음).
    안드로이드 9 이하·예전 앱은 공유 창을 열어 '갤러리에 저장'을 고르게, 웹은 파일로 내려받기 */
-async function saveQuoteImage(id) {
+function saveQuoteImage(id) {   // v11.209: 저장 전에 한 번 더 물어봄
+  appConfirm({ icon: '🖼️', title: '사진을 저장할까요?', msg: isNativeApp() ? '이 명언 사진이 휴대폰 갤러리의<br>\'글자국\' 앨범에 저장돼요.' : '이 명언 사진이 기기에 저장돼요.', yes: '저장' }, () => doSaveQuoteImage(id));
+}
+async function doSaveQuoteImage(id) {
   triggerHaptic();
   const q = getQuote(id); if (!q) return;
   showLoading(true);
@@ -7313,8 +7342,7 @@ function renderBoard() {
       <div class="bk-by">${escapeHTML(pp.author || '익명')}</div>
       ${pp.note ? '<div class="bk-story">📖 담긴 이야기가 있어요</div>' : ''}
       <div class="bk-time">${timeAgo(pp.at)}${pp.edited ? ' · 수정됨' : ''}</div>
-      <div class="bk-seal" aria-hidden="true">${avatarHTML(pp.avatar || '🌿', pp.photo || '', '🌿')}</div>
-    </div>`;
+    </div>`;   // v11.209: 모서리 동그라미 프로필 사진(도장) 뺌
   }).join('') + '</div>' + (boardHasMore ? `<button type="button" class="load-more" id="boardMore" onclick="loadMorePosts()">${boardSort === 'likes' ? '명언 더 보기' : '이전 명언 더 보기'}</button>` : '');
   box.scrollTop = st;
 }
@@ -7911,7 +7939,7 @@ async function gpSubmit() {
     gp = { avatar: '', photo: '', thumb: '', confirm: false };
     triggerHaptic();
     refreshCommentCounts(); renderTopComment();
-    hideBuffer(); hideGate();
+    hideBuffer(); hideGate(); applyFirstLoginLook();   // v11.209: 처음 가입(프로필 만들기)할 때도 기본 모양으로 시작
     setTimeout(openWelcomeGuide, 560);
   } catch (e) {
     hideBuffer();
@@ -7987,8 +8015,12 @@ function applyFirstLoginLook() {
     localStorage.setItem(key, '1');
     currentBgStyle = 'image'; currentFont = 'myeongjo'; currentTextColor = '#ffffff'; fontScale = 100;
     localStorage.setItem('bgStyleMode', 'image'); localStorage.setItem('appFont', 'myeongjo'); localStorage.setItem('quoteTextColor', '#ffffff'); localStorage.setItem('fontScale', '100');
+    /* v11.209: 기본 모양 = 사진 배경 · 나눔명조 · 아이콘 기본 배열(모아보기 끔) · 글상자 보이기 */
+    iconDock = false; localStorage.setItem('iconDock', '0'); document.body.classList.remove('icon-dock'); closeDocks();
+    isBoxHidden = false; localStorage.setItem('hideQuoteBox', 'false');
     applyFontClass();
     applyVisualSettings();
+    slideLooks = new Map(); renderQuotes(); applySlideLooks();   // 이미 그려진 슬라이드도 새 모양으로
   } catch (e) { logErr('applyFirstLoginLook', e); }
 }
 
