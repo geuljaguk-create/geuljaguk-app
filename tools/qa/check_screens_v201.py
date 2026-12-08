@@ -26,7 +26,7 @@ with sync_playwright() as p:
     ok('오늘 생각' in pg.inner_text('.lm-card'), '메모 칸: 명언과 내가 쓴 메모')
     pg.evaluate("openLibraryModal('likes')"); pg.wait_for_timeout(300)
     ok('pressBook' in (pg.get_attribute('.lib-book', 'onclick') or ''), '책을 누르면 눌림 효과 뒤 바로 명언으로 (v11.202)')
-    ok(pg.evaluate("getComputedStyle(document.querySelector('.lb-t')).writingMode") == 'vertical-lr', '책 글씨는 왼쪽 줄부터 (v11.202)')
+    ok(pg.evaluate("getComputedStyle(document.querySelector('.lb-c')).writingMode") == 'vertical-lr', '책 글씨는 왼쪽 줄부터 (v11.202)')
     pg.evaluate("closeModal(); openSearchModal(); setSearchTab('author')"); pg.wait_for_timeout(400)
     n = pg.locator('.s-author').count(); ok(n > 50, f'검색 작가 목록 {n}명')
     pg.evaluate("setSearchInitial('ㄱ')"); pg.wait_for_timeout(200)
