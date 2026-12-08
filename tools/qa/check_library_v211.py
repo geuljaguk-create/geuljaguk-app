@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""v11.211 점검 — 내 보관함 새 모양: 숫자 카드 순서 좋아요·메모·공유(아이콘), 한 칸에 세 권 + 선반, 책 아래 작가 이름, 메모 있으면 책갈피
+"""v11.211·v11.212 점검 (v11.212부터 책장 대신 편지 봉투) — 내 보관함 새 모양: 숫자 카드 순서 좋아요·메모·공유(아이콘), 한 칸에 세 권 + 선반, 책 아래 작가 이름, 메모 있으면 책갈피
 
 사용법:  python3 tools/qa/check_library_v211.py [html 경로]
 """
@@ -23,10 +23,12 @@ with sync_playwright() as p:
     check('숫자 카드 순서: 좋아요 · 메모 · 공유', pg.evaluate("[...document.querySelectorAll('.lib-stat span')].map(x=>x.textContent).join(',')") == '좋아요,메모,공유')
     check('숫자 카드마다 아이콘', pg.locator('.lib-stat .ls-ic').count() == 3)
     check('고른 칸(좋아요)은 갈색 + 흰 숫자', pg.evaluate("getComputedStyle(document.querySelector('.lib-stat.on b')).color") == 'rgb(255, 255, 255)')
-    check('한 칸에 세 권씩 (5권 → 2칸, 선반 2개)', pg.locator('.lib-row').count() == 2 and pg.locator('.lib-plank').count() == 2 and pg.locator('.lib-row').first.locator('.lib-book').count() == 3)
-    check('책 아래 작가 이름', pg.evaluate("document.querySelector('.lib-book .lb-f').textContent === authorName(getQuote(JSON.parse(localStorage.getItem('bookmarkedQuotes'))[0]).author) || !!document.querySelector('.lib-book .lb-f').textContent"))
-    check('책 글씨는 세로 두 줄 이하', pg.evaluate("[...document.querySelectorAll('.lib-book .lb-t')].every(t=>t.querySelectorAll('.lb-c').length<=2)"))
-    check('메모 있는 책에만 책갈피 1개', pg.locator('.lb-rib').count() == 1)
+    check('v11.212: 좋아요 5개 → 편지 봉투 5통', pg.locator('.lib-letter').count() == 5 and pg.locator('.lib-book').count() == 0)
+    check('편지에 명언 전체 문장(잘리지 않음)', pg.evaluate("(()=>{const n=t=>t.replace(/\\s/g,'');const all=JSON.parse(localStorage.getItem('bookmarkedQuotes')).map(i=>n(getQuote(i).text));return [...document.querySelectorAll('.ll-q')].every(e=>all.includes(n(e.textContent)))})()"))
+    check('지은이만(\'드림\'·\'오늘의 나에게\' 없음)', pg.evaluate("!document.querySelector('.lib-letters').textContent.includes('드림') && !document.querySelector('.lib-letters').textContent.includes('오늘의 나에게')"))
+    check('글씨체 나눔명조', 'Nanum Myeongjo' in pg.evaluate("getComputedStyle(document.querySelector('.ll-q')).fontFamily"))
+    check('밀랍 도장·주제 표시', pg.locator('.ll-wax').count() == 5 and pg.locator('.ll-tag').count() == 5)
+    check('메모 있는 편지에만 메모 표시 1개', pg.locator('.ll-memo').count() == 1)
     pg.locator('.lib-stat').nth(1).click(); pg.wait_for_timeout(500)
     check('가운데 카드(메모)를 누르면 메모 목록', pg.locator('.lm-card').count() == 1)
     check('페이지 오류 없음', not errs)
