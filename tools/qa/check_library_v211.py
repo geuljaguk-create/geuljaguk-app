@@ -28,6 +28,7 @@ with sync_playwright() as p:
     check('지은이만(\'드림\'·\'오늘의 나에게\' 없음)', pg.evaluate("!document.querySelector('.lib-letters').textContent.includes('드림') && !document.querySelector('.lib-letters').textContent.includes('오늘의 나에게')"))
     check('글씨체 나눔명조', 'Nanum Myeongjo' in pg.evaluate("getComputedStyle(document.querySelector('.ll-q')).fontFamily"))
     check('밀랍 도장·주제 표시', pg.locator('.ll-wax').count() == 5 and pg.locator('.ll-tag').count() == 5)
+    check('v11.213: 밀랍 도장 색이 여러 가지', pg.evaluate("new Set([...document.querySelectorAll('.ll-wax')].map(e=>getComputedStyle(e).backgroundImage)).size") >= 3)
     check('메모 있는 편지에만 메모 표시 1개', pg.locator('.ll-memo').count() == 1)
     pg.locator('.lib-stat').nth(1).click(); pg.wait_for_timeout(500)
     check('가운데 카드(메모)를 누르면 메모 목록', pg.locator('.lm-card').count() == 1)
