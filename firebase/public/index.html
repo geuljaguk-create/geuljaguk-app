@@ -791,6 +791,33 @@ body.kb-open .modal.show{top:calc(var(--vvt,0px) + var(--vvh,100vh) / 2);max-hei
 .lb-t{flex:1;min-height:0;width:42px;overflow:hidden;writing-mode:vertical-lr;font-family:'Gowun Batang',serif;font-size:.8rem;line-height:1.6;letter-spacing:.06em;white-space:normal;word-break:keep-all;text-align:start}
 .lb-f{font-size:.62rem;opacity:.85;margin-top:5px;white-space:nowrap}
 .lib-hint{text-align:center;font-size:.78rem;color:#9a8f86;margin:4px 0 6px}
+/* ===== v11.214: 내 보관함 — 한 줄 탭 + 날짜별 한 줄 목록 (깔끔·단순) ===== */
+.lx-tabs{display:flex;background:#f3eee8;border-radius:12px;padding:4px;margin:2px 0 6px}
+.lx-tab{flex:1;border:none;background:none;font-family:inherit;font-size:.92rem;font-weight:600;color:#8a7f76;padding:9px 0;border-radius:9px;cursor:pointer}
+.lx-tab b{color:#8a6446;margin-left:4px;font-weight:800}
+.lx-tab.on{background:#fff;color:#2a211b;font-weight:800;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.lx-list{padding:0 2px 10px}
+.lx-day{font-size:.84rem;font-weight:800;color:#8a6446;margin:18px 0 2px}
+.lx-day span{color:#b3a79c;font-weight:600;margin-left:8px}
+.lx-item{display:block;width:100%;text-align:left;border:none;background:none;font-family:inherit;padding:13px 2px 14px;border-bottom:1px solid #f0ebe5;cursor:pointer;color:#2a211b;transition:background .15s}
+.lx-item:active,.lx-item.pulled{background:#faf6f0}
+.lx-item:last-child{border-bottom:none}
+.lx-q{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-family:'Gowun Batang',serif;font-size:1rem;line-height:1.6;word-break:keep-all}
+.lx-m{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:.8rem;color:#9a8f86}
+.lx-m em{font-style:normal;color:#b5523b;font-weight:700}
+.lx-memo{display:block;margin-top:9px;background:#efe8df;border-radius:10px;padding:9px 11px;font-size:.88rem;line-height:1.55;color:#5f564e;word-break:keep-all}
+.lx-memo b{color:#8a6446;font-size:.78rem;margin-right:6px}
+/* v11.214(박스): 명언을 명언 제작소 카드 모양으로 */
+.lx-item.lx-card{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;margin:0 0 12px;padding:22px 18px 16px;border:none;border-radius:6px;background:#fffdf7;
+  box-shadow:0 1px 0 #d8cfc2,0 6px 16px rgba(60,40,20,.10)}
+.lx-item.lx-card:last-child{border-bottom:none}
+.lx-item.lx-card::before{content:'';position:absolute;inset:7px;border:1px solid #dccdb8;border-radius:3px;pointer-events:none}
+.lx-item.lx-card:active,.lx-item.lx-card.pulled{background:#f8f2e6}
+.lx-card .lx-q{display:block;-webkit-line-clamp:unset;overflow:visible;font-family:'Nanum Myeongjo',serif;font-weight:800;font-size:1rem;line-height:1.6;color:#2a211b;padding:0 4px}
+.lx-card .lx-by{display:inline-block;max-width:90%;margin-top:10px;font-family:'Gowun Batang',serif;font-weight:700;font-size:.82rem;color:#2a211b;border-bottom:1.2px solid #2a211b;padding:0 8px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lx-card .lx-memo{align-self:stretch;text-align:left;margin:12px 4px 0;background:#f5eee2;border-radius:6px}
+.lx-card .lx-tag{position:absolute;right:16px;bottom:13px;font-style:normal;font-size:.72rem;font-weight:700;color:#a0442c}
+.lx-list .lx-day{margin:18px 0 10px}
 /* ===== v11.211: 내 보관함 새 모양 — 아이콘 숫자 카드(고른 칸은 갈색), 베이지 책장에 세 권씩, 금색 두 줄 테두리 책, 작가 이름, 메모 책갈피 ===== */
 .lib-stats{gap:10px}
 .lib-stat{padding:12px 0 10px;border-radius:18px;border:1.5px solid #eadfd2;gap:1px;transition:transform .12s ease}
@@ -1550,6 +1577,19 @@ body.share-view .quote-box.has-guide{padding-bottom:32px!important}
 #infoModal.mood .mood-opt{padding-left:6px!important;padding-right:6px!important}
 #infoModal.mood .mood-opt b,#infoModal.mood .mood-opt small{white-space:normal;overflow:visible;text-overflow:clip;word-break:keep-all;text-wrap:balance;line-height:1.35}
 
+
+/* ===== v11.212: 내 보관함 — 편지 봉투 (명언 전체, 나눔명조, 밀랍 도장) ===== */
+.lib-letters{padding:4px 4px 6px}
+.lib-letter{position:relative;display:block;width:100%;margin:0 0 20px;padding:0;border:none;background:none;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .16s ease}
+.lib-letter.pulled,.lib-letter:active{transform:translateY(-4px) scale(1.01)}
+.ll-paper{position:relative;z-index:1;margin:0 14px;padding:18px 18px 56px;border-radius:4px;background:#fffdf7;box-shadow:0 2px 6px rgba(0,0,0,.1);background-image:repeating-linear-gradient(#fffdf7 0 29px,#efe6d6 29px 30px);background-position:0 17px}
+.ll-q{font-family:'Nanum Myeongjo','Gowun Batang',serif;font-weight:700;font-size:1.02rem;line-height:30px;color:#2a211b;word-break:keep-all;overflow-wrap:anywhere}
+.ll-a{font-family:'Nanum Myeongjo','Gowun Batang',serif;font-size:.86rem;line-height:30px;color:#6b5f55;text-align:right}
+.ll-pocket{position:relative;z-index:2;display:block;margin-top:-48px;height:72px;border-radius:0 0 10px 10px;background:var(--ec);clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);box-shadow:inset 0 -10px 18px rgba(0,0,0,.12)}
+.ll-pocket::before{content:'';position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.2),transparent 50%)}
+.ll-wax{position:absolute;z-index:3;left:50%;bottom:15px;margin-left:-19px;width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--w1,#d06a52),var(--w2,#9e3a26) 70%);box-shadow:0 2px 4px rgba(0,0,0,.3),inset 0 0 0 4px rgba(0,0,0,.08);color:rgba(255,245,230,.9);font-family:'GJ Pen',serif;font-size:.85rem;display:grid;place-items:center}
+.ll-tag{position:absolute;z-index:3;right:16px;bottom:11px;font-size:.72rem;color:rgba(255,255,255,.92);letter-spacing:.08em}
+.ll-memo{position:absolute;z-index:3;left:16px;bottom:11px;font-size:.72rem;color:rgba(255,255,255,.92)}
 /* ===== v11.103 ===== */
 /* 글자국 소개: 칸 없이 아이콘·이름 */
 .app-intro{text-align:center;padding:6px 4px 14px;margin-bottom:6px}
@@ -2186,7 +2226,7 @@ button,[role="button"],[role="tab"],.modal-list-item,.act-item,.avatar-opt{trans
 <script>
 /* ===== v11.175: 오류 기록 — 그냥 넘기던 오류를 이 기기에 최근 30개까지 남김 (같은 오류는 횟수만 늘림)
    설정 → 문의사항에서 '오류 기록'을 복사·이메일로 보낼 수 있음. 서버로는 보내지 않음(사용자가 직접 보낼 때만) ===== */
-const ERR_KEY = 'errLog', ERR_MAX = 30, APP_BUILD = 'v11.211';
+const ERR_KEY = 'errLog', ERR_MAX = 30, APP_BUILD = 'v11.214';
 let errLogMem = null, errSaveTimer = null;
 function errLogAll() {
   if (!errLogMem) { try { const a = JSON.parse(localStorage.getItem(ERR_KEY) || '[]'); errLogMem = Array.isArray(a) ? a : []; } catch (_) { errLogMem = []; } }
@@ -3544,11 +3584,12 @@ const notiAllIds = () => notiIds().concat(Array.from({ length: NOTI_DAYS * 10 },
 /* v11.82: 알림이 안 뜨던 문제 —
    ① 안드로이드 8 이상은 '알림 채널'의 중요도가 낮으면 소리·팝업 없이 숨어 버림 → 중요도 높음 채널을 따로 만듦
    ② 안드로이드 12 이상은 '정확한 시간 알람' 허용이 없으면 절전 중에 한참 늦게(또는 안) 울림 → 허용 화면으로 안내 + 절전 중에도 울리게 */
-/* v11.181: 알림 소리 = 휴대폰 기본 알림음 (채널은 한 번 만들면 소리를 못 바꿔서 새 채널로) */
-const NOTI_CHANNEL = 'daily_line_v3';
-const OLD_NOTI_CHANNELS = ['daily_line', 'daily_line_sound', 'comment_alerts'];
+/* v11.181: 알림 소리 = 휴대폰 기본 알림음 (채널은 한 번 만들면 소리를 못 바꿔서 새 채널로)
+   v11.214: 매일 명언 알림 = 글자국 알림음 '칼림바'(res/raw/gj_kalimba.ogg, 1초) → 새 채널 daily_line_v4 */
+const NOTI_CHANNEL = 'daily_line_v4', NOTI_SOUND = 'gj_kalimba.ogg';
+const OLD_NOTI_CHANNELS = ['daily_line', 'daily_line_sound', 'comment_alerts', 'daily_line_v3'];
 async function ensureNotiChannel(LN) {
-  try { if (LN.createChannel) await LN.createChannel({ id: NOTI_CHANNEL, name: '오늘의 한 줄', description: '매일 정한 시간에 오는 명언 알림', importance: 4, visibility: 1, vibration: true, lights: true }); } catch (e) { logErr('ensureNotiChannel', e); }
+  try { if (LN.createChannel) await LN.createChannel({ id: NOTI_CHANNEL, name: '오늘의 한 줄', description: '매일 정한 시간에 오는 명언 알림', importance: 4, visibility: 1, vibration: true, lights: true, sound: NOTI_SOUND }); } catch (e) { logErr('ensureNotiChannel', e); }
   for (const id of OLD_NOTI_CHANNELS) { try { if (LN.deleteChannel) await LN.deleteChannel({ id }); } catch (e) { logErr('ensureNotiChannel', e); } }   // 예전 채널(자체 알림음) 정리
 }
 /* v11.132: 쓰지 않던 정확한 알람 권한 요청(askExactAlarm) 삭제 — 매니페스트에서 권한을 뺐으므로 */
@@ -3593,7 +3634,7 @@ async function testNotification() {
     await ensureNotiChannel(LN);
     const q = baseQuotes[dayIndex(new Date()) % baseQuotes.length];
     const tz = notiTease(new Date());
-    await LN.schedule({ notifications: [{ id: 99, title: tz.title, body: tz.body, largeBody: tz.largeBody, channelId: NOTI_CHANNEL, smallIcon: 'ic_stat_geuljaguk', schedule: { at: new Date(Date.now() + 10000), allowWhileIdle: true } }] });
+    await LN.schedule({ notifications: [{ id: 99, title: tz.title, body: tz.body, largeBody: tz.largeBody, channelId: NOTI_CHANNEL, sound: NOTI_SOUND, smallIcon: 'ic_stat_geuljaguk', schedule: { at: new Date(Date.now() + 10000), allowWhileIdle: true } }] });
     showToast('10초 뒤에 시험 알림이 와요. 앱을 닫고 기다려 보세요.');
   } catch (e) { showToast(`알림을 보내지 못했어요. (${errCode(e)})`); }
 }
@@ -3616,7 +3657,7 @@ async function scheduleDailyNotifications(askPermission = false) {
       if (at <= now) return;
       const q = baseQuotes[(dayIndex(at) * times.length + j) % baseQuotes.length];   // 같은 날 다른 시간엔 다른 글귀
       const { title, body, largeBody } = notiTease(at, j);   // v11.121: 명언 전체 대신 짧은 안내 문구
-      list.push({ id: 1000 + i * 10 + j, title, body, largeBody, channelId: NOTI_CHANNEL, smallIcon: 'ic_stat_geuljaguk', extra: { qid: q.id }, schedule: { at, allowWhileIdle: true } });
+      list.push({ id: 1000 + i * 10 + j, title, body, largeBody, channelId: NOTI_CHANNEL, sound: NOTI_SOUND, smallIcon: 'ic_stat_geuljaguk', extra: { qid: q.id }, schedule: { at, allowWhileIdle: true } });
     });
     if (list.length) await LN.schedule({ notifications: list });
     return true;
@@ -6052,6 +6093,17 @@ function bookHTML(id, tab) {
   /* v11.202: 누르면 펼쳐 보기 창 없이 바로 그 명언 화면으로 */
   return `<button type="button" class="lib-book" style="--bc:${BOOK_COLOR[toAppCat(q.cat)] || '#6b4a32'};--bh:${h}px" onclick="pressBook(this, ${id})" aria-label="${escapeHTML(flat(q.text))} — ${escapeHTML(by)}">${memoOf(id) ? '<i class="lb-rib" aria-hidden="true"></i>' : ''}<span class="lb-t">${cols.map(c => `<span class="lb-c">${escapeHTML(c)}</span>`).join('')}</span><span class="lb-f">${escapeHTML(by)}</span></button>`;
 }
+/* v11.212: 편지 봉투 — 명언 전체·지은이(나눔명조), 봉투 색은 주제별, 누르면 그 명언으로 */
+const ENV_COLORS = ['#c9a27a', '#a9b8a0', '#c4a6a0', '#9fb0c4', '#b9a3c0', '#c7b289', '#a7bdbb'];
+function envColor(cat) { let h = 0; for (const ch of String(cat)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return ENV_COLORS[h % ENV_COLORS.length]; }
+const WAX_COLORS = [['#d06a52', '#9e3a26'], ['#3f5f8a', '#24395a'], ['#c9a14a', '#8a6a24'], ['#4f7a52', '#2e4d33'], ['#8a4a78', '#5a2c4e'], ['#a8433f', '#6e2422'], ['#5a6f7a', '#34444d']];   // v11.213: 밀랍 도장 색 여러 가지(빨강·남색·금색·초록·자주·포도주·회청)
+function letterHTML(id, i = 0) {
+  const q = getQuote(id); if (!q) return '';
+  const cat = toAppCat(q.cat);
+  return `<button type="button" class="lib-letter" style="--ec:${envColor(cat)}" onclick="pressBook(this, ${id})" aria-label="${escapeHTML(flat(q.text))} — ${escapeHTML(authorName(q.author))}">
+    <span class="ll-paper" style="display:block"><span class="ll-q" style="display:block">${escapeHTML(q.text).split('\n').map(keepTail).join('<br>')}</span><span class="ll-a" style="display:block">${escapeHTML(authorName(q.author))}</span></span>
+    <span class="ll-pocket" aria-hidden="true"></span><span class="ll-wax" style="--w1:${WAX_COLORS[i % WAX_COLORS.length][0]};--w2:${WAX_COLORS[i % WAX_COLORS.length][1]}" aria-hidden="true">글</span>${memoOf(id) ? '<span class="ll-memo">✏️ 메모</span>' : ''}<span class="ll-tag">#${escapeHTML(cat)}</span></button>`;
+}
 function openLibraryModal(tab = libraryTab) {
   triggerHaptic();
   libraryTab = tab;
@@ -6060,31 +6112,43 @@ function openLibraryModal(tab = libraryTab) {
   const tabs = document.getElementById('categoryTabs');
   tabs.classList.remove('split-tabs', 'three'); tabs.style.display = 'none'; tabs.innerHTML = '';
   const L = libLists(), ids = L[tab] || [];
-  const LIB_IC = {   // v11.211: 숫자 카드 위 아이콘
-    likes: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
-    memos: '<path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 8.5l3 3"/>',
-    shared: '<path d="M12 15V4"/><path d="M8 8l4-4 4 4"/><path d="M5 12v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/>'
-  };
-  const card = (k, n, label) => `<button type="button" class="lib-stat ${tab === k ? 'on' : ''}" aria-pressed="${tab === k}" onclick="openLibraryModal('${k}')"><svg class="ls-ic" viewBox="0 0 24 24" aria-hidden="true">${LIB_IC[k]}</svg><b>${n}</b><span>${label}</span></button>`;
-  /* v11.201(댓글): 칸마다 문구 — 좋아요 '간직했어요', 공유 '공유했어요', 메모 '메모를 작성했어요' */
-  const n = ids.length;
-  const msg = {
-    likes: n ? `<b>${n}개</b>의 명언을 간직했어요. 📚` : '마음에 드는 명언을 간직해 보세요. 📚',
-    shared: n ? `<b>${n}개</b>의 명언을 공유했어요. 💌` : '좋은 명언을 나눠 보세요. 💌',
-    memos: n ? `<b>${n}개</b>의 명언에 메모를 작성했어요. ✏️` : '명언을 읽고 메모를 남겨 보세요. ✏️'
-  }[tab];
+  /* v11.214: 한 줄 목록 + 날짜별 — 위는 한 줄 탭(좋아요·메모·공유), 간직한(메모는 쓴) 날짜마다 묶어서 명언·지은이 */
+  const seg = (k, n, label) => `<button type="button" class="lx-tab ${tab === k ? 'on' : ''}" aria-pressed="${tab === k}" onclick="openLibraryModal('${k}')">${label}<b>${n}</b></button>`;
   const empty = {
     likes: emptyItem('아직 좋아요 누른 문장이 없어요.<br><small style="margin-top:8px;line-height:1.6;">명언 카드의 하트를 누르거나<br>화면을 두 번 톡톡 눌러 보세요</small>'),
     shared: emptyItem(`아직 공유한 한 줄이 없어요.<br><small style="margin-top:8px;line-height:1.6;">${LINK_ICON.replace('tab-ico', 'inline-ico')} 버튼으로 소중한 사람에게<br>공유해보세요</small>`),
     memos: emptyItem(`아직 적어 둔 메모가 없어요.<br><small style="margin-top:8px;line-height:1.6;">명언 화면의 ${MEMO_ICON.replace('tab-ico', 'inline-ico')} 버튼을 눌러<br>일기처럼 적어 보세요</small>`)
   }[tab];
+  const when = id => tab === 'memos' ? (memos[id] && memos[id].at) || 0 : (libAt[tab] && libAt[tab][id]) || 0;
+  let list = '', last = null;
+  ids.forEach(id => {
+    const [a, b] = libDayLabel(when(id), tab);
+    if (a + b !== last) { list += `<div class="lx-day">${a}${b ? `<span>${b}</span>` : ''}</div>`; last = a + b; }
+    list += libItemHTML(id, tab);
+  });
   document.getElementById('modalContent').innerHTML = `
-    <div class="lib-stats">${card('likes', L.likes.length, '좋아요')}${card('memos', L.memos.length, '메모')}${card('shared', L.shared.length, '공유')}</div>
-    <div class="lib-msg">${msg}</div>
-    ${!ids.length ? empty : tab === 'memos'
-      ? `<div class="lib-scroll lib-memos">${ids.map(memoCardHTML).join('')}</div>`
-      : `<div class="lib-scroll"><div class="lib-shelf">${ids.reduce((rows, id, k) => { if (k % 3 === 0) rows.push([]); rows[rows.length - 1].push(id); return rows; }, []).map(r => `<div class="lib-row">${r.map(id => bookHTML(id, tab)).join('')}</div><div class="lib-plank" aria-hidden="true"></div>`).join('')}</div><div class="lib-hint">책을 누르면 그 명언으로 가요</div></div>`}`;   // v11.211: 한 칸에 세 권씩, 칸마다 선반
+    <div class="lx-tabs" role="tablist">${seg('likes', L.likes.length, '좋아요')}${seg('memos', L.memos.length, '메모')}${seg('shared', L.shared.length, '공유')}</div>
+    ${!ids.length ? empty : `<div class="lib-scroll lx-list">${list}</div>`}`;
   showModalElement();
+}
+/* v11.214: 날짜 이름 — 오늘·어제·'12월 3일 수요일'(올해가 아니면 연도도), 날짜 기록이 없던 예전 것은 한 묶음 */
+function libDayLabel(t, tab) {
+  if (!t) return [tab === 'shared' ? '예전에 공유한 글' : '예전에 간직한 글', ''];
+  const d = new Date(t), n = new Date(), day = x => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
+  const diff = Math.round((day(n) - day(d)) / 864e5), md = `${d.getMonth() + 1}월 ${d.getDate()}일`;
+  if (diff === 0) return ['오늘', md];
+  if (diff === 1) return ['어제', md];
+  return [(d.getFullYear() !== n.getFullYear() ? `${d.getFullYear()}년 ` : '') + md, `${WEEK[d.getDay()]}요일`];
+}
+function libItemHTML(id, tab) {   // v11.214(박스): 명언을 명언 제작소 카드처럼 — 상아색 종이·안쪽 테두리·가운데 나눔명조·밑줄 지은이
+  const q = getQuote(id); if (!q) return '';
+  const m = memoOf(id) ? memos[id] : null;
+  return `<button type="button" class="lx-item lx-card" onclick="pressBook(this, ${id})">
+    <span class="lx-q">${escapeHTML(flat(q.text))}</span>
+    <span class="lx-by">${escapeHTML(authorName(q.author))}</span>
+    ${tab === 'memos' && m && m.text ? `<span class="lx-memo"><b>✏️ 내 메모</b>${escapeHTML(m.text).replace(/\n/g, '<br>')}</span>` : ''}
+    ${tab !== 'memos' && m ? '<em class="lx-tag">✏️ 메모</em>' : ''}
+  </button>`;
 }
 function pressBook(el, id) { triggerHaptic(); el.classList.add('pulled'); setTimeout(() => scrollToQuote(id), 170); }   // v11.202: 눌리는 느낌
 /* v11.202: 메모 칸 — 명언과 내가 쓴 메모만 담백하게 (누르면 그 명언으로 — 고치기는 그 명언 화면의 메모 단추로, v11.203에서 '고치기' 단추 없앰) */
@@ -7668,8 +7732,8 @@ const Push = {
   ready: false, token: '',
   async init() {
     const FM = getFM(); if (!FM || this.ready) return; this.ready = true;
-    try { await FM.createChannel({ id: 'comment_alerts_v2', name: '댓글 알림', description: '내 댓글에 달린 답글과 공감', importance: 4, vibration: true, visibility: 1 }); } catch (e) { logErr('init', e); }   // v11.181: 휴대폰 기본 알림음
-    try { if (FM.deleteChannel) await FM.deleteChannel({ id: 'comment_alerts' }); } catch (e) { logErr('init', e); }
+    try { await FM.createChannel({ id: 'comment_alerts_v3', name: '댓글 알림', description: '내 댓글에 달린 답글과 공감', importance: 4, vibration: true, visibility: 1, sound: 'gj_letter.ogg' }); } catch (e) { logErr('init', e); }   // v11.214: 댓글·공감 알림음 '편지 도착'(res/raw/gj_letter.ogg) — 서버도 comment_alerts_v3로 보냄
+    for (const id of ['comment_alerts', 'comment_alerts_v2']) { try { if (FM.deleteChannel) await FM.deleteChannel({ id }); } catch (e) { logErr('init', e); } }
     try {
       FM.addListener('tokenReceived', e => { if (e && e.token) { this.token = e.token; this.save(); } });
       FM.addListener('notificationReceived', e => { const n = (e && e.notification) || {}; if (n.title) showToast(n.body ? `${n.title}\n${n.body}` : n.title); });
