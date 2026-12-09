@@ -44,4 +44,4 @@
 - v11.173·v11.174는 AAB 84로 나감. v11.175(차단 기능, 오류 기록)·v11.176~193(프로필 만들기 새 디자인, 아이콘 모아 보기 등)은 원본에만 있음 → 다음 AAB(85)에 함께 나감.
 - **v11.191부터 명언 제작소 공감에 dayKey·dayLikedBy를 함께 씀 → 이 버전이 담긴 AAB를 올리기 전에 반드시 Firebase(보안 규칙) 재배포가 먼저**(안 하면 공감이 거절됨).
 - 오류 기록: 빈 `catch`는 쓰지 말고 `catch (e) { logErr('어디', e); }`. 기기에만 최근 30개 저장(`errLog`), 문의사항 화면에서 사용자가 복사·이메일로 보냄. 서버로 보내지 않음(보내게 바꾸면 개인정보처리방침·Play 데이터 보안 '진단' 항목 수정 필요).
-- 업로드 키는 `/home/claude/release/geuljaguk-upload-2026.jks`(alias upload, 비밀번호는 사용자에게 물어볼 것 — 파일에 적지 않음). 출시용 AAB: `GJ_KEYSTORE_*` 환경변수 + `GRADLE=gradle bash tools/build.sh release`, 다음 versionCode 90(Play에 80·81·82·84 사용함, 83은 테스트 APK test84에 씀).
+- 업로드 키는 `/home/claude/release/geuljaguk-upload-2026.jks`(alias upload, 비밀번호는 사용자에게 물어볼 것 — 파일에 적지 않음). 출시용 AAB: `GJ_KEYSTORE_*` 환경변수 + `GRADLE=gradle bash tools/build.sh release`, 다음 versionCode 91(Play에 80·81·82·84 사용함, 83은 테스트 APK test84에 씀).
