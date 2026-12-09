@@ -40,8 +40,8 @@ with sync_playwright() as p:
     shown = "getComputedStyle(document.getElementById('infoModal')).display"
     # 가) 책을 눌러 명언으로
     pg.evaluate("openLibraryModal('likes')"); pg.wait_for_timeout(500)
-    check('보관함 열림(책 보임)', pg.locator('.lib-letter').count() > 0 and pg.evaluate(shown) != 'none')
-    pg.locator('.lib-letter').first.click(); pg.wait_for_timeout(1200)
+    check('보관함 열림(목록 보임)', pg.locator('.lx-item').count() > 0 and pg.evaluate(shown) != 'none')
+    pg.locator('.lx-item').first.click(); pg.wait_for_timeout(1200)
     check('책을 눌러 명언으로 간 뒤 보관함이 사라짐', pg.evaluate(shown) == 'none')
     check('명언 화면을 덮는 보관함 없음', pg.evaluate(covered) == 0)
     # 나) 그냥 닫기
@@ -53,7 +53,7 @@ with sync_playwright() as p:
     pg.evaluate("closeModal()"); pg.wait_for_timeout(300)
     # 라) 명언 화면에서 읽기 설정 단추가 제대로 눌림
     pg.evaluate("()=>{const ac=document.getElementById('appContainer'); ac.scrollTo(0, ac.clientHeight)}"); pg.wait_for_timeout(800)
-    pg.evaluate("openLibraryModal('likes')"); pg.wait_for_timeout(300); pg.locator('.lib-letter').first.click(); pg.wait_for_timeout(1200)
+    pg.evaluate("openLibraryModal('likes')"); pg.wait_for_timeout(300); pg.locator('.lx-item').first.click(); pg.wait_for_timeout(1200)
     bb = pg.evaluate("""(()=>{const s=document.querySelectorAll('.quote-slide')[currentSlideIndex()]; const btn=s&&[...s.querySelectorAll('[aria-label="읽기 설정"]')].find(x=>x.getBoundingClientRect().width>0);
         if(!btn) return null; const r=btn.getBoundingClientRect(); return [r.x+r.width/2, r.y+r.height/2]})()""")
     if bb:
