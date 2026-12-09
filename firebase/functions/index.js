@@ -97,7 +97,7 @@ async function pushTo(uid, title, body, data) {
       token: snap.get('token'),
       notification: body ? { title, body } : { title },   // v11.196: 제목 한 줄만 보내기도 함
       data,
-      android: { priority: 'high', notification: { channelId: 'comment_alerts_v2', sound: 'default', icon: 'ic_stat_geuljaguk', color: '#6b4a32', tag: `c-${data.cid}` } }   // v11.181: 휴대폰 기본 알림음
+      android: { priority: 'high', notification: { channelId: 'comment_alerts_v3', sound: 'gj_letter', icon: 'ic_stat_geuljaguk', color: '#6b4a32', tag: `c-${data.cid}` } }   // v11.214: 글자국 알림음 '편지 도착'(앱의 res/raw/gj_letter.ogg)
     });
   } catch (e) {
     // 앱을 지웠거나 주소가 바뀐 기기 → 주소 정리

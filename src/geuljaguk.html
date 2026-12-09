@@ -3575,11 +3575,12 @@ const notiAllIds = () => notiIds().concat(Array.from({ length: NOTI_DAYS * 10 },
 /* v11.82: 알림이 안 뜨던 문제 —
    ① 안드로이드 8 이상은 '알림 채널'의 중요도가 낮으면 소리·팝업 없이 숨어 버림 → 중요도 높음 채널을 따로 만듦
    ② 안드로이드 12 이상은 '정확한 시간 알람' 허용이 없으면 절전 중에 한참 늦게(또는 안) 울림 → 허용 화면으로 안내 + 절전 중에도 울리게 */
-/* v11.181: 알림 소리 = 휴대폰 기본 알림음 (채널은 한 번 만들면 소리를 못 바꿔서 새 채널로) */
-const NOTI_CHANNEL = 'daily_line_v3';
-const OLD_NOTI_CHANNELS = ['daily_line', 'daily_line_sound', 'comment_alerts'];
+/* v11.181: 알림 소리 = 휴대폰 기본 알림음 (채널은 한 번 만들면 소리를 못 바꿔서 새 채널로)
+   v11.214: 매일 명언 알림 = 글자국 알림음 '칼림바'(res/raw/gj_kalimba.ogg, 1초) → 새 채널 daily_line_v4 */
+const NOTI_CHANNEL = 'daily_line_v4', NOTI_SOUND = 'gj_kalimba.ogg';
+const OLD_NOTI_CHANNELS = ['daily_line', 'daily_line_sound', 'comment_alerts', 'daily_line_v3'];
 async function ensureNotiChannel(LN) {
-  try { if (LN.createChannel) await LN.createChannel({ id: NOTI_CHANNEL, name: '오늘의 한 줄', description: '매일 정한 시간에 오는 명언 알림', importance: 4, visibility: 1, vibration: true, lights: true }); } catch (e) { logErr('ensureNotiChannel', e); }
+  try { if (LN.createChannel) await LN.createChannel({ id: NOTI_CHANNEL, name: '오늘의 한 줄', description: '매일 정한 시간에 오는 명언 알림', importance: 4, visibility: 1, vibration: true, lights: true, sound: NOTI_SOUND }); } catch (e) { logErr('ensureNotiChannel', e); }
   for (const id of OLD_NOTI_CHANNELS) { try { if (LN.deleteChannel) await LN.deleteChannel({ id }); } catch (e) { logErr('ensureNotiChannel', e); } }   // 예전 채널(자체 알림음) 정리
 }
 /* v11.132: 쓰지 않던 정확한 알람 권한 요청(askExactAlarm) 삭제 — 매니페스트에서 권한을 뺐으므로 */
@@ -3624,7 +3625,7 @@ async function testNotification() {
     await ensureNotiChannel(LN);
     const q = baseQuotes[dayIndex(new Date()) % baseQuotes.length];
     const tz = notiTease(new Date());
-    await LN.schedule({ notifications: [{ id: 99, title: tz.title, body: tz.body, largeBody: tz.largeBody, channelId: NOTI_CHANNEL, smallIcon: 'ic_stat_geuljaguk', schedule: { at: new Date(Date.now() + 10000), allowWhileIdle: true } }] });
+    await LN.schedule({ notifications: [{ id: 99, title: tz.title, body: tz.body, largeBody: tz.largeBody, channelId: NOTI_CHANNEL, sound: NOTI_SOUND, smallIcon: 'ic_stat_geuljaguk', schedule: { at: new Date(Date.now() + 10000), allowWhileIdle: true } }] });
     showToast('10초 뒤에 시험 알림이 와요. 앱을 닫고 기다려 보세요.');
   } catch (e) { showToast(`알림을 보내지 못했어요. (${errCode(e)})`); }
 }
@@ -3647,7 +3648,7 @@ async function scheduleDailyNotifications(askPermission = false) {
       if (at <= now) return;
       const q = baseQuotes[(dayIndex(at) * times.length + j) % baseQuotes.length];   // 같은 날 다른 시간엔 다른 글귀
       const { title, body, largeBody } = notiTease(at, j);   // v11.121: 명언 전체 대신 짧은 안내 문구
-      list.push({ id: 1000 + i * 10 + j, title, body, largeBody, channelId: NOTI_CHANNEL, smallIcon: 'ic_stat_geuljaguk', extra: { qid: q.id }, schedule: { at, allowWhileIdle: true } });
+      list.push({ id: 1000 + i * 10 + j, title, body, largeBody, channelId: NOTI_CHANNEL, sound: NOTI_SOUND, smallIcon: 'ic_stat_geuljaguk', extra: { qid: q.id }, schedule: { at, allowWhileIdle: true } });
     });
     if (list.length) await LN.schedule({ notifications: list });
     return true;
@@ -7722,8 +7723,8 @@ const Push = {
   ready: false, token: '',
   async init() {
     const FM = getFM(); if (!FM || this.ready) return; this.ready = true;
-    try { await FM.createChannel({ id: 'comment_alerts_v2', name: '댓글 알림', description: '내 댓글에 달린 답글과 공감', importance: 4, vibration: true, visibility: 1 }); } catch (e) { logErr('init', e); }   // v11.181: 휴대폰 기본 알림음
-    try { if (FM.deleteChannel) await FM.deleteChannel({ id: 'comment_alerts' }); } catch (e) { logErr('init', e); }
+    try { await FM.createChannel({ id: 'comment_alerts_v3', name: '댓글 알림', description: '내 댓글에 달린 답글과 공감', importance: 4, vibration: true, visibility: 1, sound: 'gj_letter.ogg' }); } catch (e) { logErr('init', e); }   // v11.214: 댓글·공감 알림음 '편지 도착'(res/raw/gj_letter.ogg) — 서버도 comment_alerts_v3로 보냄
+    for (const id of ['comment_alerts', 'comment_alerts_v2']) { try { if (FM.deleteChannel) await FM.deleteChannel({ id }); } catch (e) { logErr('init', e); } }
     try {
       FM.addListener('tokenReceived', e => { if (e && e.token) { this.token = e.token; this.save(); } });
       FM.addListener('notificationReceived', e => { const n = (e && e.notification) || {}; if (n.title) showToast(n.body ? `${n.title}\n${n.body}` : n.title); });
