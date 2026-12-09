@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""v11.214 점검 — 알림음: 매일 명언 = 칼림바(gj_kalimba), 댓글·공감 = 편지 도착(gj_letter)
+"""v11.215 점검 — 알림음: 매일 명언 = 칼림바(gj_kalimba), 댓글·공감 = 편지 도착(gj_letter)
 원본·서버 함수·매니페스트·소리 파일이 서로 맞는지 글자로 확인 (기기에서 실제 소리는 APK로 확인)"""
 import os, re, sys, subprocess, json
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

@@ -2217,7 +2217,7 @@ button,[role="button"],[role="tab"],.modal-list-item,.act-item,.avatar-opt{trans
 <script>
 /* ===== v11.175: 오류 기록 — 그냥 넘기던 오류를 이 기기에 최근 30개까지 남김 (같은 오류는 횟수만 늘림)
    설정 → 문의사항에서 '오류 기록'을 복사·이메일로 보낼 수 있음. 서버로는 보내지 않음(사용자가 직접 보낼 때만) ===== */
-const ERR_KEY = 'errLog', ERR_MAX = 30, APP_BUILD = 'v11.214';
+const ERR_KEY = 'errLog', ERR_MAX = 30, APP_BUILD = 'v11.215';
 let errLogMem = null, errSaveTimer = null;
 function errLogAll() {
   if (!errLogMem) { try { const a = JSON.parse(localStorage.getItem(ERR_KEY) || '[]'); errLogMem = Array.isArray(a) ? a : []; } catch (_) { errLogMem = []; } }
@@ -3576,7 +3576,7 @@ const notiAllIds = () => notiIds().concat(Array.from({ length: NOTI_DAYS * 10 },
    ① 안드로이드 8 이상은 '알림 채널'의 중요도가 낮으면 소리·팝업 없이 숨어 버림 → 중요도 높음 채널을 따로 만듦
    ② 안드로이드 12 이상은 '정확한 시간 알람' 허용이 없으면 절전 중에 한참 늦게(또는 안) 울림 → 허용 화면으로 안내 + 절전 중에도 울리게 */
 /* v11.181: 알림 소리 = 휴대폰 기본 알림음 (채널은 한 번 만들면 소리를 못 바꿔서 새 채널로)
-   v11.214: 매일 명언 알림 = 글자국 알림음 '칼림바'(res/raw/gj_kalimba.ogg, 1초) → 새 채널 daily_line_v4 */
+   v11.215: 매일 명언 알림 = 글자국 알림음 '칼림바'(res/raw/gj_kalimba.ogg, 1초) → 새 채널 daily_line_v4 */
 const NOTI_CHANNEL = 'daily_line_v4', NOTI_SOUND = 'gj_kalimba.ogg';
 const OLD_NOTI_CHANNELS = ['daily_line', 'daily_line_sound', 'comment_alerts', 'daily_line_v3'];
 async function ensureNotiChannel(LN) {
@@ -7723,7 +7723,7 @@ const Push = {
   ready: false, token: '',
   async init() {
     const FM = getFM(); if (!FM || this.ready) return; this.ready = true;
-    try { await FM.createChannel({ id: 'comment_alerts_v3', name: '댓글 알림', description: '내 댓글에 달린 답글과 공감', importance: 4, vibration: true, visibility: 1, sound: 'gj_letter.ogg' }); } catch (e) { logErr('init', e); }   // v11.214: 댓글·공감 알림음 '편지 도착'(res/raw/gj_letter.ogg) — 서버도 comment_alerts_v3로 보냄
+    try { await FM.createChannel({ id: 'comment_alerts_v3', name: '댓글 알림', description: '내 댓글에 달린 답글과 공감', importance: 4, vibration: true, visibility: 1, sound: 'gj_letter.ogg' }); } catch (e) { logErr('init', e); }   // v11.215: 댓글·공감 알림음 '편지 도착'(res/raw/gj_letter.ogg) — 서버도 comment_alerts_v3로 보냄
     for (const id of ['comment_alerts', 'comment_alerts_v2']) { try { if (FM.deleteChannel) await FM.deleteChannel({ id }); } catch (e) { logErr('init', e); } }
     try {
       FM.addListener('tokenReceived', e => { if (e && e.token) { this.token = e.token; this.save(); } });

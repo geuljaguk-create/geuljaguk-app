@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- v11.214: 이름으로만 부르는 알림음·위젯 데이터 — 코드 줄이기(shrinkResources)를 켜도 지워지지 않게 -->
+<!-- v11.215: 이름으로만 부르는 알림음·위젯 데이터 — 코드 줄이기(shrinkResources)를 켜도 지워지지 않게 -->
 <resources xmlns:tools="http://schemas.android.com/tools"
     tools:keep="@raw/gj_kalimba,@raw/gj_letter,@raw/widget_data" />
