@@ -798,16 +798,19 @@ body.kb-open .modal.show{top:calc(var(--vvt,0px) + var(--vvh,100vh) / 2);max-hei
 .lx-m em{font-style:normal;color:#b5523b;font-weight:700}
 .lx-memo{display:block;margin-top:9px;background:#efe8df;border-radius:10px;padding:9px 11px;font-size:.88rem;line-height:1.55;color:#5f564e;word-break:keep-all}
 .lx-memo b{color:#8a6446;font-size:.78rem;margin-right:6px}
-/* v11.214(박스): 명언을 명언 제작소 카드 모양으로 */
-.lx-item.lx-card{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;margin:0 0 12px;padding:22px 18px 16px;border:none;border-radius:6px;background:#fffdf7;
-  box-shadow:0 1px 0 #d8cfc2,0 6px 16px rgba(60,40,20,.10)}
+/* v11.216: 명언을 첫 로그인 화면(책 표지) 모양으로 — 상아색 종이·왼쪽 책등 그림자·둥근 오른쪽 모서리·안쪽 테두리·빨간 책갈피, 주제는 왼쪽 위에 작게 */
+.lx-item.lx-card{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;margin:0 0 14px;padding:0;border:none;border-radius:3px 16px 16px 3px;background:#fbfaf6;
+  box-shadow:inset 12px 0 14px -10px rgba(60,40,20,.30),0 1px 0 #d8cfc2,0 6px 16px rgba(60,40,20,.12)}
 .lx-item.lx-card:last-child{border-bottom:none}
-.lx-item.lx-card::before{content:'';position:absolute;inset:7px;border:1px solid #dccdb8;border-radius:3px;pointer-events:none}
-.lx-item.lx-card:active,.lx-item.lx-card.pulled{background:#f8f2e6}
-.lx-card .lx-q{display:block;-webkit-line-clamp:unset;overflow:visible;font-family:'Nanum Myeongjo',serif;font-weight:800;font-size:1rem;line-height:1.6;color:#2a211b;padding:0 4px}
-.lx-card .lx-by{display:inline-block;max-width:90%;margin-top:10px;font-family:'Gowun Batang',serif;font-weight:700;font-size:.82rem;color:#2a211b;border-bottom:1.2px solid #2a211b;padding:0 8px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lx-card .lx-memo{align-self:stretch;text-align:left;margin:12px 4px 0;background:#f5eee2;border-radius:6px}
-.lx-card .lx-tag{position:absolute;right:16px;bottom:13px;font-style:normal;font-size:.72rem;font-weight:700;color:#a0442c}
+.lx-item.lx-card::after{content:'';position:absolute;top:10px;right:10px;bottom:10px;left:14px;border:1px solid rgba(107,74,50,.25);border-radius:2px 9px 9px 2px;pointer-events:none}
+.lx-item.lx-card>*{position:relative;z-index:1}
+.lx-item.lx-card:active,.lx-item.lx-card.pulled{background:#f6f1e7}
+.lx-card .lx-rib{position:absolute;top:-5px;right:26px;width:16px;height:44px;background:#b5523b;clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);z-index:2}
+.lx-card .lx-cat{display:block;align-self:flex-start;margin:20px 0 0 30px;font-family:'Gowun Batang',serif;color:#a39a92;letter-spacing:3px;font-size:.62rem}
+.lx-card .lx-q{display:block;-webkit-line-clamp:unset;overflow:visible;font-family:'Nanum Myeongjo',serif;font-weight:800;font-size:1rem;line-height:1.6;color:#2a211b;margin:10px 26px 0;padding:0}
+.lx-card .lx-by{display:inline-block;max-width:80%;margin:12px 0 22px;font-family:'Gowun Batang',serif;font-weight:700;font-size:.82rem;color:#2a211b;border-bottom:1.2px solid #2a211b;padding:0 8px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lx-card .lx-memo{align-self:stretch;text-align:left;margin:0 24px 22px;background:#f5eee2;border-radius:6px}
+.lx-card .lx-tag{position:absolute;right:24px;bottom:18px;font-style:normal;font-size:.72rem;font-weight:700;color:#a0442c}
 .lx-list .lx-day{margin:18px 0 10px}
 /* ===== v11.211: 내 보관함 새 모양 — 아이콘 숫자 카드(고른 칸은 갈색), 베이지 책장에 세 권씩, 금색 두 줄 테두리 책, 작가 이름, 메모 책갈피 ===== */
 .lib-stats{gap:10px}
@@ -2123,7 +2126,7 @@ button,[role="button"],[role="tab"],.modal-list-item,.act-item,.avatar-opt{trans
 </head>
 <body class="font-default bg-image-mode">
 <!-- v11.174: role="img" 제거 — 안에 있는 로그인 버튼·닉네임 입력칸이 화면 낭독기·자동 테스트에 그대로 읽히도록 -->
-<div id="intro"><div class="in-cover" aria-hidden="true"><i class="in-frame"></i><i class="in-ribbon"></i></div><div class="in-orn">― 하루 한 줄 ―</div><img id="introIcon" alt=""><div class="in-name">글자국</div><div class="in-line">글 한 줄, 마음 한 걸음</div><div class="in-gate" id="introGate"></div></div>
+<div id="intro"><div class="in-cover" aria-hidden="true"><i class="in-frame"></i><i class="in-ribbon"></i></div><div class="in-orn">― 하루 한 줄 ―</div><img id="introIcon" alt=""><div class="in-name">글자국</div><div class="in-line">오늘의 한 줄, 내일의 한 걸음</div><div class="in-gate" id="introGate"></div></div>
 <script>/* v11.56: 안전장치 — 아래 코드가 멈춰도 시작 화면에 갇히지 않게 */setTimeout(function(){var i=document.getElementById("intro");if(i&&!i.classList.contains("gone")&&!i.classList.contains("gate")&&!window.__introHideAt){i.classList.add("hide");setTimeout(function(){i.classList.add("gone")},500);}},6000);</script>
 <div class="progress-container"><div class="progress-bar" id="progressBar"></div></div>
 <div class="modal-backdrop" id="modalBackdrop" onclick="closeModal()"></div>
@@ -2211,13 +2214,13 @@ button,[role="button"],[role="tab"],.modal-list-item,.act-item,.avatar-opt{trans
 </div>
 <div class="ptr" id="ptr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg></div>
 <div class="loading-overlay" id="loadingOverlay"><div class="spinner"></div></div>
-<div id="bufferScreen" role="status" aria-live="polite"><img id="bufferIcon" alt=""><div class="bf-name">글자국</div><div class="bf-line">글 한 줄, 마음 한 걸음</div><div class="bf-steps" aria-hidden="true"><span class="bf-ink"><i></i><i></i><i></i></span></div><div class="bf-msg" id="bufferMsg"></div></div>
+<div id="bufferScreen" role="status" aria-live="polite"><img id="bufferIcon" alt=""><div class="bf-name">글자국</div><div class="bf-line">오늘의 한 줄, 내일의 한 걸음</div><div class="bf-steps" aria-hidden="true"><span class="bf-ink"><i></i><i></i><i></i></span></div><div class="bf-msg" id="bufferMsg"></div></div>
 <div class="toast" id="toast">알림 메시지</div>
 
 <script>
 /* ===== v11.175: 오류 기록 — 그냥 넘기던 오류를 이 기기에 최근 30개까지 남김 (같은 오류는 횟수만 늘림)
    설정 → 문의사항에서 '오류 기록'을 복사·이메일로 보낼 수 있음. 서버로는 보내지 않음(사용자가 직접 보낼 때만) ===== */
-const ERR_KEY = 'errLog', ERR_MAX = 30, APP_BUILD = 'v11.215';
+const ERR_KEY = 'errLog', ERR_MAX = 30, APP_BUILD = 'v11.216';
 let errLogMem = null, errSaveTimer = null;
 function errLogAll() {
   if (!errLogMem) { try { const a = JSON.parse(localStorage.getItem(ERR_KEY) || '[]'); errLogMem = Array.isArray(a) ? a : []; } catch (_) { errLogMem = []; } }
@@ -5928,7 +5931,7 @@ async function openNoticeModal() {
 function appIntroHTML() {
   const ic = (document.querySelector('#homeHeader .book-icon') || {}).src || '';
   return `<div class="app-intro"><img class="ai-icon" src="${ic}" alt=""><div class="ai-name">글자국</div>
-    <div class="ai-line">글 한 줄, 마음 한 걸음</div>
+    <div class="ai-line">오늘의 한 줄, 내일의 한 걸음</div>
     <div class="ai-rows">   <!-- v11.210: 읽고 · 간직하고 · 나누는 곳 세 줄 카드 -->
       <div class="ai-row"><span class="ai-ric"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10.3 5.3 7.9 4.8 4 5v13c3.9-.2 6.3.3 8 1.5 1.7-1.2 4.1-1.7 8-1.5V5c-3.9-.2-6.3.3-8 1.5z"/><path d="M12 6.5v13"/><path d="M6.6 9h2.8M6.6 12h2.8M14.6 9h2.8M14.6 12h2.8"/></svg></span><div><b>읽고</b><small>매일 새로운 명언 한 줄</small></div></div>
       <div class="ai-row"><span class="ai-ric"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h10a1 1 0 0 1 1 1v16l-6-4-6 4v-16a1 1 0 0 1 1-1z"/><path class="ai-fill" d="M12 7.2l1.05 2.15 2.35.33-1.7 1.66.4 2.34L12 12.57l-2.1 1.11.4-2.34-1.7-1.66 2.35-.33z"/></svg></span><div><b>간직하고</b><small>마음에 남는 글은 보관함에</small></div></div>
@@ -6131,10 +6134,11 @@ function libDayLabel(t, tab) {
   if (diff === 1) return ['어제', md];
   return [(d.getFullYear() !== n.getFullYear() ? `${d.getFullYear()}년 ` : '') + md, `${WEEK[d.getDay()]}요일`];
 }
-function libItemHTML(id, tab) {   // v11.214(박스): 명언을 명언 제작소 카드처럼 — 상아색 종이·안쪽 테두리·가운데 나눔명조·밑줄 지은이
+function libItemHTML(id, tab) {   // v11.216: 책 표지 카드(주제·책갈피), v11.214(박스): 명언을 명언 제작소 카드처럼 — 상아색 종이·안쪽 테두리·가운데 나눔명조·밑줄 지은이
   const q = getQuote(id); if (!q) return '';
   const m = memoOf(id) ? memos[id] : null;
   return `<button type="button" class="lx-item lx-card" onclick="pressBook(this, ${id})">
+    <i class="lx-rib" aria-hidden="true"></i><span class="lx-cat">― ${escapeHTML(toAppCat(q.cat))}</span>
     <span class="lx-q">${escapeHTML(flat(q.text))}</span>
     <span class="lx-by">${escapeHTML(authorName(q.author))}</span>
     ${tab === 'memos' && m && m.text ? `<span class="lx-memo"><b>✏️ 내 메모</b>${escapeHTML(m.text).replace(/\n/g, '<br>')}</span>` : ''}
@@ -7219,7 +7223,7 @@ function startLanding() {
     <div class="web-landing">
       <img class="wl-icon" src="${appIconSrc()}" alt="">
       <div class="wl-name">글자국</div>
-      <div class="wl-line">글 한 줄, 마음 한 걸음</div>
+      <div class="wl-line">오늘의 한 줄, 내일의 한 걸음</div>
       <ul class="wl-feat"><li>📖 하루 한 줄, 마음에 남는 명언</li><li>💬 명언마다 나누는 공감과 댓글</li><li>🔔 원하는 시간에 오늘의 한 줄 알림</li></ul>
       <div class="wl-btns">${storeButtonsHTML()}</div>
     </div>`);
